@@ -8,6 +8,8 @@ Convert HSPICE netlists into textbook-style schematics (SVG / HTML), or draw a c
 - 兩種課本風格：Sedra/Smith (`--book smith`，預設) 與 Razavi (`--book razavi`)。
 - 產生的 HTML 都是自含式，不需要網路 / CDN。
 
+📖 **說明頁**：[`index.html`](index.html)（開啟 GitHub Pages 後在 https://pycilin.github.io/hspice2sch/ ，可直接試用畫圖頁與範例集）
+
 ## 用法
 
 ```bash
