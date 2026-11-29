@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>編輯: 04_transmission_gate.sp</title>
+<style>
+body{font-family:-apple-system,Segoe UI,sans-serif;margin:0;background:#f3f4f6;color:#222}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:8px 12px;
+     display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+#bar b{font-size:14px;margin-right:6px}
+#bar button,#bar select{font-size:12px;padding:4px 9px;border:1px solid #c8ccd4;border-radius:6px;background:#fff;cursor:pointer}
+#bar button:hover{background:#eef3ff}
+#bar button:disabled{opacity:.4;cursor:default}
+#bar label{font-size:12px;color:#444;margin-left:4px}
+.sep{width:1px;height:20px;background:#ddd;margin:0 4px}
+#help{font-size:12px;color:#666;padding:6px 14px;line-height:1.7}
+#help kbd{background:#fff;border:1px solid #ccc;border-radius:3px;padding:0 4px;font-size:11px}
+#wrap{overflow:auto;padding:0 14px 30px}
+#cv{background:#fff;border:1px solid #ddd;display:block;user-select:none;touch-action:none}
+#info{color:#1f6feb;font-size:12px;min-width:120px}
+#ed{position:fixed;z-index:20;font-size:13px;padding:2px 4px;border:1px solid #1f6feb;border-radius:3px;outline:none;display:none;width:120px}
+</style></head><body>
+<div id="bar"><b>04_transmission_gate.sp</b>
+<select id="circ"></select>
+<span class="sep"></span>
+<button id="b-rot" title="R">旋轉 ⟳</button>
+<button id="b-flip" title="F">鏡像 ⇋</button>
+<button id="b-undo" title="⌘/Ctrl+Z">復原 ↶</button>
+<button id="b-redo" title="⌘/Ctrl+Shift+Z">重做 ↷</button>
+<span class="sep"></span>
+<button id="b-text" title="Enter / 雙擊">改文字</button>
+<button id="b-shape" title="S">端點樣式</button>
+<button id="b-io" title="I">輸入/輸出</button>
+<button id="b-add" title="L">加 Label</button>
+<button id="b-split" title="G">輸入: 各自標示 / 連線</button>
+<button id="b-del" title="Delete">刪除 / 線改回自動</button>
+<span class="sep"></span>
+<select id="allshape" title="所有 I/O 端點樣式">
+ <option value="">全部 I/O 樣式…</option><option value="o">○ 圓圈</option><option value="flag">▷ 箭頭標籤</option><option value="text">文字</option>
+</select>
+<button id="b-autow">全部線自動繞</button>
+<button id="b-reset">重設排版</button>
+<span class="sep"></span>
+<button id="b-zo">−</button><button id="b-zi">+</button>
+<label><input type="checkbox" id="o-grid" checked>格點</label>
+<label><input type="checkbox" id="o-nodes" checked>內部節點名</label>
+<span class="sep"></span>
+<button id="b-svg">匯出 SVG</button>
+<button id="b-todraw" title="把目前的電路 (含排版與連線) 搬到畫圖頁: 可以加元件、改連線, 再產生 HSPICE netlist" style="border-color:#1f6feb;color:#1f6feb">→ 畫圖頁 (改電路)</button>
+<button id="b-json">匯出排版 JSON</button>
+<button id="b-load">匯入排版 JSON</button>
+<input type="file" id="f-load" accept=".json,application/json" style="display:none">
+<span id="info"></span>
+</div>
+<div id="help">
+<b>元件</b>：拖曳移動，<kbd>R</kbd> 旋轉 (<kbd>Shift</kbd>+<kbd>R</kbd> 反轉)、<kbd>F</kbd> 鏡像，雙擊名稱可改字。
+<b>連線</b>：拖曳線段可平移 (拖靠近元件的那段會自動加轉折)，<kbd>Delete</kbd> 讓該線改回自動繞。
+<b>VDD/VSS</b>：可拖曳 (自動拉線)，<kbd>F</kbd> 換方向、<kbd>Delete</kbd> 回原位。
+<b>I/O label</b>：拖曳 ○ 或文字移動，雙擊或 <kbd>Enter</kbd> 改文字、<kbd>S</kbd> 換樣式 (○ / ▷ 標籤 / 文字)、<kbd>I</kbd> 切換輸入/輸出、<kbd>F</kbd> 換方向；
+選取線或端點後按 <kbd>L</kbd> 新增 label (可 <kbd>Delete</kbd>)、<kbd>G</kbd> 切換輸入「每個 gate 各自標示 / 用線連起來」。
+方向鍵微調、<kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> 復原。排版自動存在這台電腦的瀏覽器。</div>
+<div id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif"></svg></div>
+<input id="ed" type="text">
+<script>
+const DATA = {"file": "04_transmission_gate.sp", "circuits": [{"name": "tgate", "title": ".subckt tgate a b en enb vdd vss", "devs": [{"draw": {"key": "nmos", "props": {"name": "MN", "model": "nch", "w": "1u", "l": "0.18u", "bulk": "vss", "extra": ""}}, "name": "MN", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"20,20 13.5526,22.7259 13.5526,17.2741\"/>", "pins": [{"x": 25, "y": -40, "dir": "u", "net": "a", "gp": ""}, {"x": -40, "y": 0, "dir": "l", "net": "en", "gp": "n"}, {"x": 25, "y": 40, "dir": "d", "net": "b", "gp": ""}, null], "hw": 40, "hh": 40, "labs": [{"x": 32, "y": 5, "a": "start", "h": "<text class=\"tn\" x=\"0\" y=\"0\" text-anchor=\"start\">M<tspan class=\"sub\" dy=\"3.5\">N<\/tspan><\/text>"}], "x": 260.0, "y": 250.0, "sx": 1, "rot": 270}, {"draw": {"key": "pmos", "props": {"name": "MP", "model": "pch", "w": "2u", "l": "0.18u", "bulk": "vdd", "extra": ""}}, "name": "MP", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"11,-20 17.4474,-22.7259 17.4474,-17.2741\"/>", "pins": [{"x": 25, "y": 40, "dir": "d", "net": "a", "gp": ""}, {"x": -40, "y": 0, "dir": "l", "net": "enb", "gp": "p"}, {"x": 25, "y": -40, "dir": "u", "net": "b", "gp": ""}, null], "hw": 40, "hh": 40, "labs": [{"x": 32, "y": 5, "a": "start", "h": "<text class=\"tn\" x=\"0\" y=\"0\" text-anchor=\"start\">M<tspan class=\"sub\" dy=\"3.5\">P<\/tspan><\/text>"}], "x": 260.0, "y": 130.0, "sx": 1, "rot": 90}], "nets": {"a": {"p": "", "port": true, "disp": "a", "lab": "", "lbl": true}, "en": {"p": "", "port": true, "disp": "en", "lab": "", "lbl": true}, "b": {"p": "", "port": true, "disp": "b", "lab": "", "lbl": true}, "enb": {"p": "", "port": true, "disp": "enb", "lab": "", "lbl": true}}, "ports": ["a", "b", "en", "enb", "vdd", "vss"], "extra": []}], "draw": "hspice_draw.html"};
+const BOOK = 'razavi';
+const CSS = `
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+
+.tn,.tport,.tpw,.tnode,.texpr{font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-style:italic}
+.tn{font-size:13px}.tport{font-size:14px}.tpw{font-size:13px}.tnode{font-size:12px}.texpr{font-size:16px}
+.sub{font-style:normal}
+
+.w{stroke:#111}
+.hit{fill:transparent;stroke:none}
+.whit{stroke:transparent;stroke-width:9;fill:none}
+.term text{pointer-events:all}
+.sel{fill:none;stroke:#1f6feb;stroke-width:1.2;stroke-dasharray:4 3}
+.wsel{stroke:#1f6feb;stroke-width:3;fill:none;opacity:.6}
+.flag{fill:white;stroke:#111;stroke-width:1.4;stroke-linejoin:round}
+.dev,.lab,.term,.nl,.pws{cursor:move}
+.pws:hover text{fill:#1f6feb}
+.lab:hover text,.nl:hover text,.term:hover text{fill:#1f6feb}`;
+const STUB = 15, GRID = 5;
+const DV = {u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0]};
+const VD = (dx, dy) => Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy < 0 ? 'u' : 'd');
+const svg = document.getElementById('cv');
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const snap = v => Math.round(v / GRID) * GRID;
+const h2 = v => Math.round(v * 2) / 2;
+const termDir = {};
+let fitAll = true, C, S, sel = null, undo = [], redo = [], drag = null, zoom = 1, lastView = null, paths = {};
+const opts = {grid: true, nodes: true};
+let GEO = null;     // 「→ 畫圖頁」時收集畫出來的線段 / 電源符號
+
+function rot(x, y, r) { const k = ((r / 90) % 4 + 4) % 4; for (let i = 0; i < k; i++) { const t = x; x = -y; y = t; } return [x, y]; }
+function tf(d, x, y) { const [a, b] = rot(x, y, d.rot); return [h2(d.x + d.sx * a), h2(d.y + b)]; }
+function tdir(d, dir) { const [a, b] = rot(DV[dir][0], DV[dir][1], d.rot); return VD(d.sx * a, b); }
+function box(d) {
+  const p = tf(d, -d.hw, -d.hh), q = tf(d, d.hw, d.hh);
+  return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])];
+}
+function devs() { return C.devs.map((c, i) => Object.assign({}, c, S.devs[i])); }
+const findTerm = id => S.terms.find(t => t.id === id);
+
+// ---------------------------------------------------------------- state
+function key() { return 'hspice2sch:' + DATA.file + ':' + C.name; }
+function guessIO(n) {
+  // 只接到 gate / 方塊左側輸入 pin -> 輸入, 其他 -> 輸出
+  let gateOnly = true;
+  C.devs.forEach(d => d.pins.forEach(p => { if (p && p.net === n && p.dir !== 'l') gateOnly = false; }));
+  return gateOnly ? 'in' : 'out';
+}
+function freshState() {
+  const st = {devs: C.devs.map(d => ({x: d.x, y: d.y, rot: d.rot, sx: d.sx, lx: 0, ly: 0})),
+              terms: [], nl: {}, wo: {}, pw: {}, rc: {}, uid: 1};
+  st.split = {};
+  S = st;
+  const np = pinPoints(devs());
+  for (const n in C.nets) {
+    const info = C.nets[n];
+    if (!info.port || info.p || !np[n]) continue;
+    // 只接 gate 的輸入: 有 PMOS/NMOS gate 成對 (同側或上下) 就用線相連, 否則每個 gate 各自標示
+    if (np[n].length > 1 && guessIO(n) === 'in' && !hasPNPair(np[n])) { st.split[n] = true; st.terms.push(...pinTerms(n, np)); }
+    else st.terms.push(portTerm(n, np));
+  }
+  return st;
+}
+function portTerm(n, np) {      // 一個 net 一個端點 (輸出在右邊, 只接 gate 的在左邊)
+  const pts = np[n];
+  let q, dir;
+  if (pts.length === 1) { q = pts[0]; dir = q.dir; }
+  else {
+    const nonl = pts.filter(p => p.dir !== 'l');
+    if (nonl.length) { q = nonl.reduce((a, b) => (b.x > a.x || (b.x === a.x && b.y < a.y)) ? b : a); dir = 'r'; }
+    else { q = pts.reduce((a, b) => (b.x < a.x || (b.x === a.x && b.y < a.y)) ? b : a); dir = 'l'; }
+  }
+  return {id: 'p:' + n, net: n, x: q.x + DV[dir][0] * 16, y: q.y + DV[dir][1] * 16, dir, text: n, shape: 'o', io: guessIO(n)};
+}
+function pinTerms(n, np) {      // 課本畫法: 每個 gate 各自一個輸入端點 (A o—|), 不拉長線
+  return np[n].map(q => ({id: 'g:' + q.id, net: n, pin: q.id, x: q.x, y: q.y, dir: q.dir, text: n, shape: 'o', io: 'in'}));
+}
+function toggleSplit() {
+  const n = selNet(); if (!n || C.nets[n].p) return;
+  snapshot();
+  const np = pinPoints(devs());
+  if (S.split[n]) {
+    delete S.split[n];
+    S.terms = S.terms.filter(t => !(t.net === n && t.pin));
+    if (C.nets[n].port && !findTerm('p:' + n)) S.terms.push(portTerm(n, np));
+  } else {
+    S.split[n] = true;
+    S.terms = S.terms.filter(t => t.id !== 'p:' + n);
+    S.terms.push(...pinTerms(n, np));
+  }
+  sel = null; commit();
+}
+function exportState() {
+  const o = {devs: {}, terms: S.terms, nl: S.nl, wo: S.wo, pw: S.pw, uid: S.uid, split: S.split, rc: S.rc};
+  C.devs.forEach((d, i) => o.devs[d.name] = S.devs[i]);
+  return o;
+}
+function importState(o) {
+  const st = freshState();
+  if (o && o.devs) C.devs.forEach((d, i) => { if (o.devs[d.name]) Object.assign(st.devs[i], o.devs[d.name]); });
+  if (o && o.terms) {
+    if (Array.isArray(o.terms)) {
+      st.terms = o.terms.filter(t => C.nets[t.net]);
+      for (const t of freshState().terms) if (!findTermIn(st.terms, t.id)) st.terms.push(t);
+    } else {   // 舊格式 {net: {x,y,dir}}
+      for (const t of st.terms) if (o.terms[t.net]) Object.assign(t, o.terms[t.net]);
+    }
+  }
+  if (o && o.nl) st.nl = o.nl;
+  if (o && o.wo) st.wo = o.wo;
+  if (o && o.uid) st.uid = o.uid;
+  if (o && o.pw) st.pw = o.pw;
+  if (o && o.split) st.split = o.split;
+  if (o && o.rc) st.rc = o.rc;
+  // 端點要跟「各自標示 / 連線」設定一致
+  st.terms = st.terms.filter(t => !((t.pin && !st.split[t.net]) || (t.id === 'p:' + t.net && st.split[t.net])));
+  S = st;
+}
+function findTermIn(list, id) { return list.find(t => t.id === id); }
+function save() { try { localStorage.setItem(key(), JSON.stringify(exportState())); } catch (e) {} }
+function snapshot() { undo.push(JSON.stringify(S)); if (undo.length > 200) undo.shift(); redo = []; }
+function doUndo() { if (!undo.length) return; redo.push(JSON.stringify(S)); S = JSON.parse(undo.pop()); commit(); }
+function doRedo() { if (!redo.length) return; undo.push(JSON.stringify(S)); S = JSON.parse(redo.pop()); commit(); }
+
+// ---------------------------------------------------------------- routing
+function pinPoints(M) {
+  const np = {};
+  M.forEach(d => d.pins.forEach((p, k) => {
+    if (!p) return;
+    const [px, py] = tf(d, p.x, p.y), dir = tdir(d, p.dir), [dx, dy] = DV[dir];
+    (np[p.net] = np[p.net] || []).push({id: d.name + ':' + k, x: px + dx * STUB, y: py + dy * STUB, dir, px, py, gp: p.gp || ''});
+  }));
+  return np;
+}
+function hitsBox(s, b) {
+  const [x1, y1, x2, y2] = s;
+  if (x1 === x2) { const lo = Math.min(y1, y2), hi = Math.max(y1, y2); return b[0] < x1 && x1 < b[2] && lo < b[3] && hi > b[1]; }
+  const lo = Math.min(x1, x2), hi = Math.max(x1, x2); return b[1] < y1 && y1 < b[3] && lo < b[2] && hi > b[0];
+}
+function overlap(a, b) {
+  if (a[1] === a[3] && b[1] === b[3] && a[1] === b[1])
+    return Math.min(Math.max(a[0], a[2]), Math.max(b[0], b[2])) - Math.max(Math.min(a[0], a[2]), Math.min(b[0], b[2])) > 0.5;
+  if (a[0] === a[2] && b[0] === b[2] && a[0] === b[0])
+    return Math.min(Math.max(a[1], a[3]), Math.max(b[1], b[3])) - Math.max(Math.min(a[1], a[3]), Math.min(b[1], b[3])) > 0.5;
+  return false;
+}
+function crosses(a, b) {
+  let h = null, v = null;
+  if (a[1] === a[3] && b[0] === b[2]) { h = a; v = b; } else if (a[0] === a[2] && b[1] === b[3]) { h = b; v = a; } else return false;
+  return Math.min(h[0], h[2]) < v[0] && v[0] < Math.max(h[0], h[2]) && Math.min(v[1], v[3]) < h[1] && h[1] < Math.max(v[1], v[3]);
+}
+function thru(s, p) {
+  const [x1, y1, x2, y2] = s;
+  if (x1 === x2 && x1 === p[0]) return Math.min(y1, y2) < p[1] && p[1] < Math.max(y1, y2);
+  if (y1 === y2 && y1 === p[1]) return Math.min(x1, x2) < p[0] && p[0] < Math.max(x1, x2);
+  return false;
+}
+function clean(c) {
+  const p = [c[0]];
+  for (const q of c.slice(1)) { const l = p[p.length - 1]; if (q[0] !== l[0] || q[1] !== l[1]) p.push(q); }
+  for (let k = p.length - 2; k >= 1; k--) {      // 去掉共線的中間點
+    const a = p[k - 1], b = p[k], c2 = p[k + 1];
+    if ((a[0] === b[0] && b[0] === c2[0]) || (a[1] === b[1] && b[1] === c2[1])) p.splice(k, 1);
+  }
+  return p;
+}
+// 手動線: {h: 第一段是否水平, cs: 各轉折座標}; 與元件位置無關, 端點跟著 pin 走
+function pathToOv(path) {
+  const p = clean(path);
+  if (p.length < 2) return {h: true, cs: []};
+  const h = p[0][1] === p[1][1], cs = [];
+  for (let k = 0; k + 3 <= p.length - 1; k++) {
+    const hz = (k % 2 === 0) === h;
+    cs.push(hz ? p[k + 1][0] : p[k + 1][1]);
+  }
+  return {h, cs};
+}
+function ovToPath(p1, p2, ov) {
+  const pts = [p1]; let cur = p1, hz = ov.h;
+  for (const c of ov.cs) { cur = hz ? [c, cur[1]] : [cur[0], c]; pts.push(cur); hz = !hz; }
+  pts.push(hz ? [p2[0], cur[1]] : [cur[0], p2[1]]);
+  pts.push(p2);
+  return clean(pts);
+}
+function bestRoute(p1, p2, boxes, used, net, pinPts) {
+  const [x1, y1] = p1, [x2, y2] = p2;
+  const cands = [[[x1, y1], [x2, y1], [x2, y2]], [[x1, y1], [x1, y2], [x2, y2]]];
+  const xs = new Set(), ys = new Set();
+  const mx = snap((x1 + x2) / 2), my = snap((y1 + y2) / 2);
+  for (const o of [0, -10, 10, -20, 20]) { xs.add(mx + o); ys.add(my + o); }
+  for (const b of boxes) { xs.add(b[0] - 12); xs.add(b[2] + 12); ys.add(b[1] - 12); ys.add(b[3] + 12); }
+  const lox = Math.min(x1, x2) - 120, hix = Math.max(x1, x2) + 120, loy = Math.min(y1, y2) - 120, hiy = Math.max(y1, y2) + 120;
+  for (const xc of xs) if (xc > lox && xc < hix) cands.push([[x1, y1], [xc, y1], [xc, y2], [x2, y2]]);
+  for (const yc of ys) if (yc > loy && yc < hiy) cands.push([[x1, y1], [x1, yc], [x2, yc], [x2, y2]]);
+  const others = used.filter(u => u[0] !== net).map(u => u.slice(1));
+  const pins = pinPts.filter(q => q[0] !== net).map(q => [q[1], q[2]]);
+  let best = null;
+  for (const c of cands) {
+    const path = clean(c), cost = pathCost(path, boxes, others, pins);
+    if (!best || cost < best[0]) best = [cost, path];
+  }
+  return best[1];
+}
+function pathHits(path, boxes) {
+  for (let k = 0; k + 1 < path.length; k++)
+    for (const b of boxes) if (hitsBox([path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]], b)) return true;
+  return false;
+}
+function pathCost(path, boxes, others, pins) {
+  let hits = 0, ovl = 0, crs = 0, len = 0, ns = 0;
+  for (let k = 0; k + 1 < path.length; k++) {
+    const s = [path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]; ns++;
+    len += Math.abs(s[2] - s[0]) + Math.abs(s[3] - s[1]);
+    for (const b of boxes) if (hitsBox(s, b)) hits++;
+    for (const o of others) { if (overlap(s, o)) ovl++; else if (crosses(s, o)) crs++; }
+    for (const p of pins) if (thru(s, p)) ovl++;
+  }
+  return hits * 10000 + ovl * 8000 + crs * 40 + len + 15 * ns;
+}
+function pnGate(a, b) {
+  return !!a.gp && !!b.gp && a.gp !== b.gp && (a.dir === b.dir || a.x === b.x);
+}
+function hasPNPair(pts) {
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (pnGate(pts[i], pts[j])) return true;
+  return false;
+}
+function spanTree(pts, net) {
+  // Kruskal: 先放手動調過的線, 再依距離補齊
+  const par = pts.map((_, i) => i), f = i => par[i] === i ? i : (par[i] = f(par[i]));
+  const idx = {}; pts.forEach((p, i) => idx[p.id] = i);
+  const edges = [];
+  for (const k in S.wo) {
+    const [n, a, b] = k.split('|');
+    if (n !== net || idx[a] === undefined || idx[b] === undefined) continue;
+    const ra = f(idx[a]), rb = f(idx[b]);
+    if (ra !== rb) { par[ra] = rb; edges.push([idx[a], idx[b]]); }
+  }
+  const all = [];
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    let w = Math.abs(pts[i].x - pts[j].x) + Math.abs(pts[i].y - pts[j].y);
+    if (pnGate(pts[i], pts[j])) w *= 0.15;   // PMOS 與 NMOS 的 gate 同側或上下對齊: 優先直接相連
+    all.push([w, i, j]);
+  }
+  all.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  for (const [, i, j] of all) { const ri = f(i), rj = f(j); if (ri !== rj) { par[ri] = rj; edges.push([i, j]); } }
+  return edges.map(([i, j]) => pts[i].id < pts[j].id ? [i, j] : [j, i]);
+}
+function netGeometry(segs, req) {
+  // 把同一個 net 的線段在所有轉折/端點切開、去重, 再反覆剪掉不是 pin/端點的線頭;
+  // 黑點: 3 條以上線交會, 或 pin 上除了引線外還分出 2 條線
+  const key = (x, y) => x + ',' + y;
+  const need = new Map(); req.forEach(([x, y, isPin]) => need.set(key(x, y), isPin));
+  const P = new Map();
+  for (const s of segs) { P.set(key(s[0], s[1]), [s[0], s[1]]); P.set(key(s[2], s[3]), [s[2], s[3]]); }
+  req.forEach(([x, y]) => P.set(key(x, y), [x, y]));
+  const pts = [...P.values()];
+  const pieces = new Map(), adj = new Map();
+  const add = (a, b) => {
+    const ka = key(...a), kb = key(...b), k = ka < kb ? ka + '|' + kb : kb + '|' + ka;
+    if (ka === kb || pieces.has(k)) return;
+    pieces.set(k, [a[0], a[1], b[0], b[1]]);
+    (adj.get(ka) || adj.set(ka, new Set()).get(ka)).add(k);
+    (adj.get(kb) || adj.set(kb, new Set()).get(kb)).add(k);
+  };
+  for (const s of segs) {
+    if (s[0] === s[2] && s[1] === s[3]) continue;
+    const hz = s[1] === s[3], lo = hz ? Math.min(s[0], s[2]) : Math.min(s[1], s[3]), hi = hz ? Math.max(s[0], s[2]) : Math.max(s[1], s[3]);
+    const on = pts.filter(p => hz ? (p[1] === s[1] && p[0] >= lo && p[0] <= hi) : (p[0] === s[0] && p[1] >= lo && p[1] <= hi))
+                  .sort((a, b) => hz ? a[0] - b[0] : a[1] - b[1]);
+    for (let i = 0; i + 1 < on.length; i++) add(on[i], on[i + 1]);
+  }
+  let again = true;
+  while (again) {
+    again = false;
+    for (const [k, set] of adj) {
+      if (set.size === 1 && !need.has(k)) {
+        const pk = [...set][0], [x1, y1, x2, y2] = pieces.get(pk);
+        pieces.delete(pk); set.clear();
+        const other = key(x1, y1) === k ? key(x2, y2) : key(x1, y1);
+        adj.get(other).delete(pk); again = true;
+      }
+    }
+  }
+  const dots = [];
+  for (const [k, set] of adj) {
+    const isPin = need.get(k) === 1;
+    if (set.size >= 3 || (isPin && set.size >= 2)) dots.push(k.split(',').map(Number));
+  }
+  return {pieces: [...pieces.values()], dots};
+}
+const ln = (x1, y1, x2, y2, c) => `<line class="${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const tx = (x, y, s, a, c) => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${esc(s)}</text>`;
+function powerSym(x, y, dir, info) {
+  const [dx, dy] = DV[dir], px = -dy, py = dx;
+  let s = '';
+  if (info.p === 'g') {         // 接地符號 (vss/gnd 不標字)
+    const ex = x + dx * 8, ey = y + dy * 8;
+    s += ln(x, y, ex, ey, 'w pw');
+    [10, 6.5, 3].forEach((h, k) => { const cx = ex + dx * k * 4, cy = ey + dy * k * 4; s += ln(cx - px * h, cy - py * h, cx + px * h, cy + py * h, 'w pw'); });
+    if (info.lbl) s += dx === 0 ? tx(ex + 14, ey + dy * 8 + 4, info.disp, 'start', 'tpw') : tx(ex + dx * 4, ey + 22, info.disp, 'middle', 'tpw');
+  } else if (BOOK === 'razavi') {   // Razavi: 短線 + 粗橫槓
+    const bx = x + dx * 10, by = y + dy * 10;
+    s += ln(x, y, bx, by, 'w pw') + ln(bx - px * 11, by - py * 11, bx + px * 11, by + py * 11, 'w pwb');
+    const lx = dx === 0 ? bx + 13 : bx + dx * 5, ly = dx === 0 ? (dy < 0 ? by - 3 : by + 15) : by + 18;
+    s += `<text class="tpw" x="${lx}" y="${ly}" text-anchor="${dx === 0 || dx > 0 ? 'start' : 'end'}">${info.lab || esc(info.disp)}</text>`;
+  } else {                      // 電源: 箭頭 + V_DD
+    const tx_ = x + dx * 18, ty_ = y + dy * 18, a = Math.atan2(dy, dx);
+    s += ln(x, y, tx_, ty_, 'w pw');
+    s += `<polygon class="f" points="${tx_},${ty_} ${tx_ - 8 * Math.cos(a - 0.4)},${ty_ - 8 * Math.sin(a - 0.4)} ${tx_ - 8 * Math.cos(a + 0.4)},${ty_ - 8 * Math.sin(a + 0.4)}"/>`;
+    const lx = dx === 0 ? tx_ : tx_ + dx * 5, ly = dx === 0 ? (dy < 0 ? ty_ - 8 : ty_ + 16) : ty_ + 4;
+    s += `<text class="tpw" x="${lx}" y="${ly}" text-anchor="${dx === 0 ? 'middle' : (dx > 0 ? 'start' : 'end')}">${info.lab || esc(info.disp)}</text>`;
+  }
+  return s;
+}
+const textW = s => [...String(s)].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 13 : /[A-Z]/.test(ch) ? 8.7 : 7), 0);
+function termSvg(t) {
+  const [dx, dy] = DV[t.dir], x = t.x, y = t.y;
+  if (t.shape === 'flag') {
+    const w = textW(t.text) + 18;
+    if (dx !== 0) {   // 水平箭頭標籤: 輸入箭頭指向電路, 輸出箭頭指離電路
+      const P = t.io === 'in' ? [[0, 0], [8, -8], [w, -8], [w, 8], [8, 8]] : [[0, -8], [w - 8, -8], [w, 0], [w - 8, 8], [0, 8]];
+      const pts = P.map(([u, v]) => `${x + dx * u},${y + v}`).join(' ');
+      const cx = x + dx * (w / 2 + (t.io === 'in' ? 4 : -4));
+      return `<polygon class="flag" points="${pts}"/>` + tx(cx, y + 4.5, t.text, 'middle', 'tport');
+    }
+    const top = dy > 0 ? y + 6 : y - 24;
+    return ln(x, y, x, dy > 0 ? y + 6 : y - 6, 'w') + `<rect class="flag" x="${x - w / 2}" y="${top}" width="${w}" height="18" rx="2"/>` +
+      tx(x, top + 13.5, t.text, 'middle', 'tport');
+  }
+  if (t.shape === 'text') {
+    return dx !== 0 ? tx(x + dx * 3, y + 4.5, t.text, dx > 0 ? 'start' : 'end', 'tport')
+                    : tx(x, y + (dy > 0 ? 14 : -5), t.text, 'middle', 'tport');
+  }
+  let s = `<circle cx="${x}" cy="${y}" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/>`;
+  return s + (dx !== 0 ? tx(x + dx * 7, y + 5, t.text, dx > 0 ? 'start' : 'end', 'tport')
+                       : tx(x, y + (dy > 0 ? 18 : -8), t.text, 'middle', 'tport'));
+}
+
+// ---------------------------------------------------------------- render
+function render(exp) {
+  const M = devs(), boxes = M.map(box), np = pinPoints(M);
+  for (const t of S.terms) if (np[t.net]) np[t.net].push({id: 'T' + t.id, x: t.x, y: t.y, term: true, pin: t.pin});
+  const pinPts = [], used = [];
+  for (const n in np) for (const q of np[n]) if (!q.term) { pinPts.push([n, q.x, q.y]); used.push([n, q.px, q.py, q.x, q.y]); }
+  const wires = [], whits = [], marks = [], rcNew = {};
+  paths = {};
+  const order = Object.keys(np).sort((a, b) => np[a].length - np[b].length || (a < b ? -1 : 1));
+  for (const n of order) {
+    const pts = np[n], info = C.nets[n];
+    const nsegs = [];   // 訊號 net: 先收集所有線段, 最後合併、去掉多餘的線頭
+    const stubOf = {};
+    for (const q of pts) if (!q.term) { if (info.p) { wires.push(ln(q.px, q.py, q.x, q.y, 'w pw')); if (GEO) GEO.w.push([n, q.px, q.py, q.x, q.y]); } else { stubOf[q.id] = [q.px, q.py, q.x, q.y]; nsegs.push(stubOf[q.id]); } }
+    if (info.p) for (const q of pts) if (!q.term) {
+      // 電源符號: 預設在 pin 線頭, 可拖到別處 (自動拉線過去)
+      const w = S.pw[q.id], x = w ? w.x : q.x, y = w ? w.y : q.y, dir = w ? w.dir : q.dir;
+      if (x !== q.x || y !== q.y) {
+        const path = bestRoute([q.x, q.y], [x, y], boxes, used, n, pinPts);
+        for (let k = 0; k + 1 < path.length; k++) used.push([n, path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+        wires.push(`<polyline class="w pw" points="${path.map(z => z.join(',')).join(' ')}"/>`);
+        if (GEO) for (let k = 0; k + 1 < path.length; k++) GEO.w.push([n, path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+      }
+      if (GEO) GEO.pw.push({x, y, dir, net: n, p: info.p});
+      let sy = powerSym(x, y, dir, info);
+      const [ddx, ddy] = DV[dir];
+      if (!exp) sy = `<circle class="hit" cx="${x + ddx * 8}" cy="${y + ddy * 8}" r="14"/>` + sy;
+      marks.push(`<g class="pws" data-t="pw" data-n="${esc(q.id)}">${sy}</g>`);
+      if (!exp && sel && sel.t === 'pw' && sel.n === q.id)
+        marks.push(`<rect class="sel" x="${x + ddx * 8 - 14}" y="${y + ddy * 8 - 14}" width="28" height="28"/>`);
+    }
+    const P = info.p ? pts : pts.filter(q => !q.term);
+    if (P.length > 1 && !(info.p && !pts.some(q => q.term))) {
+      const pts = P;
+      const deg = {};
+      const list = (info.p || S.split[n]) ? [] : spanTree(pts, n);
+      if (info.p) {   // 電源 net 上的 label: 接到最近的 pin
+        pts.forEach((q, i) => { if (!q.term) return;
+          let b = -1, bd = 1e9; pts.forEach((r, j) => { if (!r.term) { const dd = Math.abs(r.x - q.x) + Math.abs(r.y - q.y); if (dd < bd) { bd = dd; b = j; } } });
+          if (b >= 0) list.push(pts[i].id < pts[b].id ? [i, b] : [b, i]); });
+      }
+      for (const [a, b] of list) {
+        const ek = n + '|' + pts[a].id + '|' + pts[b].id;
+        const p1 = [pts[a].x, pts[a].y], p2 = [pts[b].x, pts[b].y];
+        // 穩定繞線: 兩端都沒動的線沿用上次的路徑, 只有動到的線重新繞
+        const c = S.rc && S.rc[ek];
+        let path;
+        if (S.wo[ek]) path = ovToPath(p1, p2, S.wo[ek]);
+        else if (c && c.a[0] === p1[0] && c.a[1] === p1[1] && c.b[0] === p2[0] && c.b[1] === p2[1] && !pathHits(c.p, boxes)) path = c.p;
+        else path = bestRoute(p1, p2, boxes, used, n, pinPts);
+        if (!S.wo[ek] && !info.p) rcNew[ek] = {a: p1, b: p2, p: path};
+        paths[ek] = path;
+        for (let k = 0; k + 1 < path.length; k++) {
+          used.push([n, path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+          if (!exp) {
+            const hz = path[k][1] === path[k + 1][1];
+            whits.push(`<line class="whit" data-t="seg" data-e="${esc(ek)}" data-k="${k}" style="cursor:${hz ? 'ns-resize' : 'ew-resize'}" x1="${path[k][0]}" y1="${path[k][1]}" x2="${path[k + 1][0]}" y2="${path[k + 1][1]}"/>`);
+          }
+        }
+        if (info.p) { wires.push(`<polyline class="w" points="${path.map(q => q.join(',')).join(' ')}"/>`); if (GEO) for (let k = 0; k + 1 < path.length; k++) GEO.w.push([n, path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]); }
+        else for (let k = 0; k + 1 < path.length; k++) nsegs.push([path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+        if (!exp && sel && sel.t === 'seg' && sel.e === ek)
+          marks.push(`<polyline class="wsel" points="${path.map(q => q.join(',')).join(' ')}"/>`);
+        deg[a] = (deg[a] || 0) + 1; deg[b] = (deg[b] || 0) + 1;
+      }
+    }
+    if (!info.p) {
+      // I/O label: 接到這個 net 現有線上「最順」的一點 (優先一條直線拉過去)
+      const others = used.filter(u => u[0] !== n).map(u => u.slice(1));
+      const opins = pinPts.filter(q => q[0] !== n).map(q => [q[1], q[2]]);
+      for (const q of pts) {
+        if (!q.term || !nsegs.length) continue;
+        if (q.pin && !stubOf[q.pin]) continue;
+        let best = null;
+        for (const s of (q.pin ? [stubOf[q.pin]] : nsegs)) {
+          const hz = s[1] === s[3];
+          const A = hz ? [Math.min(Math.max(q.x, Math.min(s[0], s[2])), Math.max(s[0], s[2])), s[1]]
+                       : [s[0], Math.min(Math.max(q.y, Math.min(s[1], s[3])), Math.max(s[1], s[3]))];
+          const T0 = [q.x, q.y];
+          const cands = (A[0] === q.x || A[1] === q.y) ? [[T0, A]] : [[T0, [A[0], q.y], A], [T0, [q.x, A[1]], A]];
+          for (const c of cands) {
+            const path = clean(c), cost = pathCost(path, boxes, others, opins) + (path.length > 2 ? 150 : 0);   // 課本畫法: 盡量一條直線接上
+            if (!best || cost < best[0]) best = [cost, path];
+          }
+        }
+        const path = best[1], ek = n + '|*|' + q.id;
+        paths[ek] = path;
+        if (path.length > 1) termDir[q.id.slice(1)] = VD(q.x - path[1][0], q.y - path[1][1]);
+        for (let k = 0; k + 1 < path.length; k++) {
+          used.push([n, path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+          nsegs.push([path[k][0], path[k][1], path[k + 1][0], path[k + 1][1]]);
+          if (!exp) {
+            const hz = path[k][1] === path[k + 1][1];
+            whits.push(`<line class="whit" data-t="seg" data-e="${esc(ek)}" data-k="${k}" style="cursor:${hz ? 'ns-resize' : 'ew-resize'}" x1="${path[k][0]}" y1="${path[k][1]}" x2="${path[k + 1][0]}" y2="${path[k + 1][1]}"/>`);
+          }
+        }
+        if (!exp && sel && sel.t === 'seg' && sel.e === ek)
+          marks.push(`<polyline class="wsel" points="${path.map(z => z.join(',')).join(' ')}"/>`);
+      }
+      const req = pts.map(q => q.term ? [q.x, q.y, 0] : [q.px, q.py, 1]);
+      const g = netGeometry(nsegs, req);
+      for (const [x1, y1, x2, y2] of g.pieces) { wires.push(ln(x1, y1, x2, y2, 'w')); if (GEO) GEO.w.push([n, x1, y1, x2, y2]); }
+      for (const [x, y] of g.dots) marks.push(`<circle cx="${x}" cy="${y}" r="3" fill="#111"/>`);
+    }
+    if (!info.p && !info.port && opts.nodes && !S.terms.some(t => t.net === n)) {
+      const q = pts[0], [dx, dy] = DV[q.dir], o = S.nl[n] || [0, 0];
+      let x, y, a;
+      if (dx === 0) { x = q.x + 4; y = q.y + (dy > 0 ? 12 : -4); a = 'start'; }
+      else { x = q.x + dx * 4; y = q.y - 4; a = dx > 0 ? 'start' : 'end'; }
+      marks.push(`<g class="nl" data-t="nl" data-n="${esc(n)}" transform="translate(${o[0]},${o[1]})">${tx(x, y, n, a, 'tnode')}</g>`);
+    }
+  }
+  for (const t of S.terms) {
+    if (!np[t.net]) continue;
+    let s = termSvg(t);
+    if (!exp) s = `<circle class="hit" cx="${t.x}" cy="${t.y}" r="13"/>` + s;
+    marks.push(`<g class="term" data-t="term" data-n="${esc(t.id)}">${s}</g>`);
+    if (!exp && sel && sel.t === 'term' && sel.n === t.id) marks.push(`<rect class="sel" x="${t.x - 9}" y="${t.y - 9}" width="18" height="18"/>`);
+  }
+  const body = [], labs = [];
+  M.forEach((d, i) => {
+    const [ga] = rot(1, 0, d.rot), flipX = d.sx * ga < 0;
+    const inner = d.svg.replace(/<text class="([^"]*)" x="([^"]*)" y="([^"]*)" text-anchor="([^"]*)"/g, (m, c, x, y, a) => {
+      if (flipX && a !== 'middle') a = a === 'start' ? 'end' : 'start';
+      return `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}" transform="translate(${x},${y}) rotate(${-d.rot}) scale(${d.sx},1) translate(${-x},${-y})"`;
+    });
+    const hit = exp ? '' : `<rect class="hit" x="${-d.hw}" y="${-d.hh}" width="${2 * d.hw}" height="${2 * d.hh}"/>`;
+    body.push(`<g class="dev" data-t="dev" data-i="${i}" transform="translate(${d.x},${d.y}) scale(${d.sx},1) rotate(${d.rot})">${hit}${inner}</g>`);
+    d.labs.forEach((l, li) => {
+      const [ax, ay] = tf(d, l.x, l.y);
+      let a = l.a;
+      if (a !== 'middle') a = (ax - d.x) < 0 || ((ax - d.x) === 0 && flipX) ? 'end' : 'start';
+      let h = l.h.replace(/text-anchor="(start|end)"/g, `text-anchor="${a}"`);
+      if (li === 0 && d.txt !== undefined) h = h.replace(/(<text class="tn"[^>]*>)[\s\S]*?(<\/text>)/, (m, g, e) => g + esc(d.txt) + e);
+      labs.push(`<g class="lab" data-t="lab" data-i="${i}" transform="translate(${ax + d.lx},${ay + d.ly})">${h}</g>`);
+    });
+    if (!exp && sel && sel.t === 'dev' && sel.i === i) {
+      const b = boxes[i];
+      body.push(`<rect class="sel" x="${b[0] - 5}" y="${b[1] - 5}" width="${b[2] - b[0] + 10}" height="${b[3] - b[1] + 10}"/>`);
+    }
+  });
+  if (!exp) S.rc = rcNew;
+  return `<g id="content">${wires.join('')}${whits.join('')}${body.join('')}${marks.join('')}${labs.join('')}</g>`;
+}
+function draw() {
+  const grid = opts.grid ? `<defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="0.7" fill="#c9ced8"/></pattern></defs><rect x="-4000" y="-4000" width="10000" height="10000" fill="url(#gp)"/>` : '';
+  svg.innerHTML = `<style>${CSS}</style>${grid}<text class="ttl" x="12" y="22" text-anchor="start">${esc(C.title)}</text>` + render(false);
+  if (!lastView) fit();
+  setView();
+}
+function shiftAll(dx, dy) {
+  S.devs.forEach(d => { d.x += dx; d.y += dy; });
+  for (const t of S.terms) { t.x += dx; t.y += dy; }
+  for (const k in S.pw) { S.pw[k].x += dx; S.pw[k].y += dy; }
+  for (const k in S.wo) {
+    const o = S.wo[k]; let hz = o.h;
+    o.cs = o.cs.map(c => { const v = c + (hz ? dx : dy); hz = !hz; return v; });
+  }
+}
+function fit() {
+  const bb = document.getElementById('content').getBBox();
+  // 剛載入時把電路移到左上角; 之後拖出邊界只把畫布往外擴, 不移動電路
+  if (fitAll) {
+    const dx = snap(40 - bb.x), dy = snap(60 - bb.y);
+    if (dx || dy) { shiftAll(dx, dy); document.getElementById('content').outerHTML = render(false); }
+  }
+  fitAll = false;
+  const b2 = document.getElementById('content').getBBox();
+  const x0 = Math.min(0, snap(b2.x - 40)), y0 = Math.min(0, snap(b2.y - 45));
+  lastView = [x0, y0, Math.max(600, b2.x + b2.width + 220) - x0, Math.max(420, b2.y + b2.height + 160) - y0];
+}
+function setView() {
+  svg.setAttribute('viewBox', lastView.join(' '));
+  const tt = svg.querySelector('text.ttl');
+  if (tt) { tt.setAttribute('x', lastView[0] + 12); tt.setAttribute('y', lastView[1] + 22); }
+  svg.setAttribute('width', lastView[2] * zoom);
+  svg.setAttribute('height', lastView[3] * zoom);
+}
+function commit() { save(); lastView = null; draw(); updBtns(); }
+function selNet() {
+  if (!sel) return null;
+  if (sel.t === 'seg') return sel.e.split('|')[0];
+  if (sel.t === 'term') { const t = findTerm(sel.n); return t && t.net; }
+  if (sel.t === 'nl') return sel.n;
+  return null;
+}
+function updBtns() {
+  const $ = id => document.getElementById(id);
+  // 復原後選取的東西可能已不存在
+  if (sel && ((sel.t === 'term' && !findTerm(sel.n)) || (sel.t === 'seg' && !paths[sel.e]))) { sel = null; draw(); }
+  $('b-undo').disabled = !undo.length;
+  $('b-redo').disabled = !redo.length;
+  $('b-rot').disabled = !(sel && sel.t === 'dev');
+  $('b-flip').disabled = !(sel && (sel.t === 'dev' || sel.t === 'term' || sel.t === 'pw'));
+  $('b-text').disabled = !(sel && (sel.t === 'term' || sel.t === 'lab'));
+  $('b-shape').disabled = $('b-io').disabled = !(sel && sel.t === 'term');
+  $('b-add').disabled = !selNet();
+  $('b-split').disabled = !(selNet() && !C.nets[selNet()].p);
+  $('b-del').disabled = !(sel && ((sel.t === 'term' && !sel.n.startsWith('p:')) || (sel.t === 'seg' && S.wo[sel.e]) || (sel.t === 'pw' && S.pw[sel.n])));
+  $('info').textContent = !sel ? '' :
+    sel.t === 'dev' ? '元件: ' + C.devs[sel.i].name :
+    sel.t === 'term' ? (t => 'label: ' + t.text + ' (' + (t.io === 'in' ? '輸入' : '輸出') + ', net ' + t.net + ')')(findTerm(sel.n)) :
+    sel.t === 'lab' ? '名稱: ' + C.devs[sel.i].name :
+    sel.t === 'pw' ? '電源符號: ' + sel.n.split(':')[0] + (S.pw[sel.n] ? ' (已移動, Delete 回原位)' : '') :
+    sel.t === 'seg' ? '連線: ' + sel.e.split('|')[0] + (S.wo[sel.e] ? ' (手動)' : ' (自動)') : '節點: ' + sel.n;
+}
+
+// ---------------------------------------------------------------- interaction
+function svgPt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+function pwOf(id) {
+  if (S.pw[id]) return S.pw[id];
+  const np = pinPoints(devs());
+  for (const n in np) for (const q of np[n]) if (q.id === id) return {x: q.x, y: q.y, dir: q.dir};
+  return {x: 0, y: 0, dir: 'u'};
+}
+function getPos(t) {
+  if (t.t === 'pw') { const w = pwOf(t.n); return [w.x, w.y]; }
+  if (t.t === 'dev') return [S.devs[t.i].x, S.devs[t.i].y];
+  if (t.t === 'lab') return [S.devs[t.i].lx, S.devs[t.i].ly];
+  if (t.t === 'term') { const m = findTerm(t.n); return [m.x, m.y]; }
+  return (S.nl[t.n] || [0, 0]).slice();
+}
+function setPos(t, x, y) {
+  if (t.t === 'dev') { S.devs[t.i].x = x; S.devs[t.i].y = y; }
+  else if (t.t === 'lab') { S.devs[t.i].lx = x; S.devs[t.i].ly = y; }
+  else if (t.t === 'term') { const m = findTerm(t.n); m.x = x; m.y = y; }
+  else if (t.t === 'pw') S.pw[t.n] = Object.assign({}, pwOf(t.n), {x, y});
+  else S.nl[t.n] = [x, y];
+}
+function moveSeg(e, k, base, delta) {
+  // 平移第 k 段; 接到元件 pin 的第一/最後段先插一個轉折;
+  // 接到 I/O label 的那一端則把 label 一起移動
+  const [, ida, idb] = e.split('|');
+  if (ida === '*') {       // I/O label 的線: 平移 = 把 label 往垂直方向推
+    const t = findTerm(idb.slice(1)), hz = base[k][1] === base[k + 1][1];
+    if (hz) t.y = base[0][1] + delta; else t.x = base[0][0] + delta;
+    return;
+  }
+  const ta = ida.startsWith('T') ? findTerm(ida.slice(1)) : null;
+  const tb = idb.startsWith('T') ? findTerm(idb.slice(1)) : null;
+  let p = base.map(q => q.slice());
+  if (k === 0 && !ta) { p.unshift(p[0].slice()); k = 1; }
+  if (k === p.length - 2 && !tb) { p.push(p[p.length - 1].slice()); }
+  const hz = p[k][1] === p[k + 1][1], ax = hz ? 1 : 0;
+  let c = p[k][ax] + delta;
+  // 接到元件 pin 的那端: 最多拉到 pin 本身, 不能拉進元件裡
+  const pinOf = id => { for (const q of (pinPoints(devs())[e.split('|')[0]] || [])) if (q.id === id) return q; return null; };
+  for (const [id, end] of [[ida, base[0]], [idb, base[base.length - 1]]]) {
+    const q = !id.startsWith('T') && pinOf(id);
+    if (!q || q.x !== end[0] || q.y !== end[1]) continue;
+    const dv = DV[q.dir][ax];
+    if (dv !== 0 && ((k === 1 && end === base[0]) || (k === p.length - 3 && end === base[base.length - 1]))) {
+      const lim = ax ? q.py : q.px;
+      if ((c - lim) * dv < 0) c = lim;
+    }
+  }
+  p[k][ax] = c; p[k + 1][ax] = c;
+  if (ta && k === 0) { ta.x = p[0][0]; ta.y = p[0][1]; }
+  if (tb && k + 1 === p.length - 1) { tb.x = p[k + 1][0]; tb.y = p[k + 1][1]; }
+  S.wo[e] = pathToOv(p);
+}
+let lastDown = null;
+svg.addEventListener('pointerdown', e => {
+  hideEd(true);
+  const g = e.target.closest('[data-t]');
+  if (!g) { sel = null; draw(); updBtns(); return; }
+  const t = {t: g.dataset.t, i: g.dataset.i !== undefined ? +g.dataset.i : undefined, n: g.dataset.n, e: g.dataset.e, k: +g.dataset.k};
+  // 雙擊 (畫面每次重畫, 所以自己判斷): 編輯文字
+  const id = JSON.stringify(t), now = Date.now();
+  if (lastDown && lastDown.id === id && now - lastDown.time < 400 && (t.t === 'term' || t.t === 'lab')) {
+    lastDown = null; sel = t; draw(); updBtns(); editText(); e.preventDefault(); return;
+  }
+  lastDown = {id, time: now};
+  sel = t;
+  const p = svgPt(e);
+  drag = {t, p0: [p.x, p.y], before: JSON.stringify(S), moved: false};
+  if (t.t === 'seg') { drag.base = paths[t.e].map(q => q.slice()); drag.hz = drag.base[t.k][1] === drag.base[t.k + 1][1]; }
+  else drag.o = getPos(t);
+  svg.setPointerCapture(e.pointerId);
+  draw(); updBtns();
+  e.preventDefault();
+});
+svg.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = svgPt(e);
+  if (drag.t.t === 'seg') {
+    const d = snap(drag.hz ? p.y - drag.p0[1] : p.x - drag.p0[0]);
+    if (d === drag.last || (!drag.moved && d === 0)) return;
+    drag.last = d; drag.moved = true;
+    S = JSON.parse(drag.before);
+    moveSeg(drag.t.e, drag.t.k, drag.base, d);
+    draw(); updBtns();
+    return;
+  }
+  const x = snap(drag.o[0] + p.x - drag.p0[0]), y = snap(drag.o[1] + p.y - drag.p0[1]);
+  const cur = getPos(drag.t);
+  if (cur[0] === x && cur[1] === y) return;
+  drag.moved = true;
+  setPos(drag.t, x, y);
+  draw();
+  if (drag.t.t === 'term' && autoDir(drag.t.n)) draw();
+});
+function endDrag() {
+  if (!drag) return;
+  if (drag.moved) { undo.push(drag.before); redo = []; commit(); }
+  drag = null;
+}
+svg.addEventListener('pointerup', endDrag);
+svg.addEventListener('pointercancel', endDrag);
+function autoDir(id) {
+  // 文字放在 label 線的反方向 (由上一次繞線結果決定)
+  const t = findTerm(id), d = termDir[id];
+  if (d && d !== t.dir) { t.dir = d; return true; }
+  return false;
+}
+function rotSel(dr) {
+  if (!sel || sel.t !== 'dev') return;
+  snapshot(); const d = S.devs[sel.i]; d.rot = ((d.rot + dr) % 360 + 360) % 360; commit();
+}
+function flipSel() {
+  if (!sel) return;
+  if (sel.t === 'dev') { snapshot(); S.devs[sel.i].sx *= -1; commit(); }
+  else if (sel.t === 'term') { snapshot(); const t = findTerm(sel.n); t.dir = {r: 'd', d: 'l', l: 'u', u: 'r'}[t.dir]; commit(); }
+  else if (sel.t === 'pw') { snapshot(); const w = Object.assign({}, pwOf(sel.n)); w.dir = {u: 'r', r: 'd', d: 'l', l: 'u'}[w.dir]; S.pw[sel.n] = w; commit(); }
+}
+function cycleShape() {
+  if (!sel || sel.t !== 'term') return;
+  snapshot(); const t = findTerm(sel.n); t.shape = {o: 'flag', flag: 'text', text: 'o'}[t.shape] || 'o'; commit();
+}
+function toggleIO() {
+  if (!sel || sel.t !== 'term') return;
+  snapshot(); const t = findTerm(sel.n); t.io = t.io === 'in' ? 'out' : 'in'; if (t.shape === 'o') t.shape = 'flag'; commit();
+}
+function addLabel() {
+  const n = selNet(); if (!n) return;
+  snapshot();
+  let x, y, dir = 'r';
+  if (sel.t === 'seg') {
+    const p = paths[sel.e], a = p[sel.k], b = p[sel.k + 1];
+    if (a[1] === b[1]) { x = snap((a[0] + b[0]) / 2); y = a[1] - 30; dir = 'u'; }
+    else { x = a[0] + 30; y = snap((a[1] + b[1]) / 2); dir = 'r'; }
+  } else if (sel.t === 'term') { const t = findTerm(sel.n); x = t.x; y = t.y + 40; dir = t.dir; }
+  else { const q = pinPoints(devs())[n][0]; x = q.x + 30; y = q.y - 30; }
+  const t = {id: 'u' + (S.uid++), net: n, x, y, dir, text: n, shape: 'flag',
+             io: C.nets[n].port ? guessIO(n) : 'out'};
+  S.terms.push(t);
+  sel = {t: 'term', n: t.id};
+  commit();
+}
+function delSel() {
+  if (!sel) return;
+  if (sel.t === 'term' && !sel.n.startsWith('p:')) { snapshot(); S.terms = S.terms.filter(t => t.id !== sel.n); sel = null; commit(); }
+  else if (sel.t === 'seg' && S.wo[sel.e]) { snapshot(); delete S.wo[sel.e]; commit(); }
+  else if (sel.t === 'pw' && S.pw[sel.n]) { snapshot(); delete S.pw[sel.n]; commit(); }
+}
+// ---- 文字編輯 (頁面內輸入框)
+const ed = document.getElementById('ed');
+let edTarget = null;
+function editText() {
+  if (!sel || (sel.t !== 'term' && sel.t !== 'lab')) return;
+  const g = sel.t === 'term' ? svg.querySelector(`.term[data-n="${window.CSS.escape(sel.n)}"]`)
+                             : svg.querySelector(`.lab[data-i="${sel.i}"]`);
+  if (!g) return;
+  const r = g.getBoundingClientRect();
+  edTarget = Object.assign({}, sel);
+  ed.value = sel.t === 'term' ? findTerm(sel.n).text : (S.devs[sel.i].txt !== undefined ? S.devs[sel.i].txt : C.devs[sel.i].name);
+  ed.style.left = Math.max(4, r.left - 4) + 'px'; ed.style.top = (r.top + r.height / 2 - 13) + 'px';
+  ed.style.display = 'block'; ed.focus(); ed.select();
+}
+function hideEd(apply) {
+  if (ed.style.display !== 'block') return;
+  ed.style.display = 'none';
+  const tg = edTarget; edTarget = null;
+  if (!apply || !tg) return;
+  const v = ed.value.trim(); if (!v) return;
+  snapshot();
+  if (tg.t === 'term') findTerm(tg.n).text = v; else S.devs[tg.i].txt = v;
+  commit();
+}
+ed.addEventListener('keydown', e => {
+  e.stopPropagation();
+  if (e.key === 'Enter') hideEd(true); else if (e.key === 'Escape') hideEd(false);
+});
+ed.addEventListener('blur', () => hideEd(true));
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if ((e.metaKey || e.ctrlKey) && k === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+  if ((e.metaKey || e.ctrlKey) && k === 'y') { e.preventDefault(); doRedo(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (k === 'r') rotSel(e.shiftKey ? -90 : 90);
+  else if (k === 'f' || k === 'm') flipSel();
+  else if (k === 's') cycleShape();
+  else if (k === 'i') toggleIO();
+  else if (k === 'l') addLabel();
+  else if (k === 'g') toggleSplit();
+  else if (k === 'enter') { e.preventDefault(); editText(); }
+  else if (k === 'delete' || k === 'backspace') { e.preventDefault(); delSel(); }
+  else if (k === 'escape') { sel = null; draw(); updBtns(); }
+  else if (sel && k.startsWith('arrow') && sel.t !== 'seg') {
+    e.preventDefault();
+    const st = e.shiftKey ? 20 : GRID, v = {arrowup: [0, -st], arrowdown: [0, st], arrowleft: [-st, 0], arrowright: [st, 0]}[k];
+    snapshot(); const p = getPos(sel); setPos(sel, p[0] + v[0], p[1] + v[1]); commit();
+  }
+});
+
+// ---------------------------------------------------------------- toolbar
+const $ = id => document.getElementById(id);
+$('b-rot').onclick = () => rotSel(90);
+$('b-flip').onclick = flipSel;
+$('b-undo').onclick = doUndo;
+$('b-redo').onclick = doRedo;
+$('b-text').onclick = editText;
+$('b-shape').onclick = cycleShape;
+$('b-io').onclick = toggleIO;
+$('b-add').onclick = addLabel;
+$('b-split').onclick = toggleSplit;
+$('b-del').onclick = delSel;
+$('allshape').onchange = e => {
+  const v = e.target.value; e.target.value = ''; if (!v) return;
+  snapshot(); for (const t of S.terms) t.shape = v; commit();
+};
+$('b-autow').onclick = () => { snapshot(); S.wo = {}; S.rc = {}; commit(); };
+$('b-reset').onclick = () => { snapshot(); freshState(); sel = null; fitAll = true; commit(); };
+$('b-zi').onclick = () => { zoom = Math.min(3, zoom * 1.2); setView(); };
+$('b-zo').onclick = () => { zoom = Math.max(0.3, zoom / 1.2); setView(); };
+$('o-grid').onchange = e => { opts.grid = e.target.checked; draw(); };
+$('o-nodes').onchange = e => { opts.nodes = e.target.checked; draw(); };
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const base = () => DATA.file.replace(/\.[^.]*$/, '') + (DATA.circuits.length > 1 ? '_' + C.name : '');
+$('b-svg').onclick = () => {
+  const bb = document.getElementById('content').getBBox();
+  const x0 = Math.floor(bb.x - 20), y0 = 0, W = Math.ceil(bb.width + 40), H = Math.ceil(bb.y + bb.height + 20);
+  const out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${x0} ${y0} ${W} ${H}" font-family="Helvetica, Arial, sans-serif"><style>${CSS}</style><rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="white"/><text class="ttl" x="${x0 + 12}" y="22" text-anchor="start">${esc(C.title)}</text>${render(true)}</svg>`;
+  download(base() + '.svg', out, 'image/svg+xml');
+};
+$('b-json').onclick = () => download(base() + '_layout.json', JSON.stringify({file: DATA.file, circuit: C.name, layout: exportState()}, null, 1), 'application/json');
+$('b-load').onclick = () => $('f-load').click();
+$('f-load').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { const o = JSON.parse(t); snapshot(); importState(o.layout || o); fitAll = true; commit(); } catch (err) { alert('JSON 格式錯誤: ' + err); } });
+  e.target.value = '';
+};
+// ---------------------------------------------------------------- → 畫圖頁 (反向: 改電路後產生 netlist)
+const PWROT = {v: {u: 0, r: 90, d: 180, l: 270}, g: {d: 0, l: 90, u: 180, r: 270}};
+function checkDraw(wires, expect) {
+  // 用畫圖頁同樣的規則 (端點相碰 / T 字接到線中間 / 同名相連) 檢查: 有沒有短路或斷開
+  const par = new Map(), K = (x, y) => x + ',' + y;
+  const f = k => { if (!par.has(k)) par.set(k, k); while (par.get(k) !== k) { par.set(k, par.get(par.get(k))); k = par.get(k); } return k; };
+  const uni = (a, b) => { a = f(a); b = f(b); if (a !== b) par.set(a, b); };
+  const pts = expect.map(e => [e[0], e[1]]);
+  wires.forEach(w => { uni(K(w[0], w[1]), K(w[2], w[3])); pts.push([w[0], w[1]], [w[2], w[3]]); });
+  const on = (w, x, y) => (w[1] === w[3] && y === w[1] && x > Math.min(w[0], w[2]) && x < Math.max(w[0], w[2])) ||
+                          (w[0] === w[2] && x === w[0] && y > Math.min(w[1], w[3]) && y < Math.max(w[1], w[3]));
+  wires.forEach(w => pts.forEach(([x, y]) => { if (on(w, x, y)) uni(K(x, y), K(w[0], w[1])); }));
+  expect.forEach(([x, y, n, named]) => { f(K(x, y)); if (named) uni(K(x, y), 'name:' + n.toLowerCase()); });
+  const byRoot = new Map(), roots = new Map();
+  expect.forEach(([x, y, n]) => {
+    const r = f(K(x, y));
+    (byRoot.get(r) || byRoot.set(r, new Set()).get(r)).add(n);
+    (roots.get(n) || roots.set(n, new Set()).get(n)).add(r);
+  });
+  const shorted = new Set(), split = new Set();
+  byRoot.forEach(set => { if (set.size > 1) set.forEach(n => shorted.add(n)); });
+  roots.forEach((set, n) => { if (set.size > 1) split.add(n); });
+  return {shorted, split};
+}
+function mergeRuns(segs) {
+  // 同一條 net 在直線中間被切成兩段 (例如在別條線經過的地方) -> 合回一段, 交叉才不會被當成相連
+  let ws = segs.map(w => w.slice());
+  for (let changed = true; changed;) {
+    changed = false;
+    const ends = new Map();
+    ws.forEach((w, i) => [w[0] + ',' + w[1], w[2] + ',' + w[3]].forEach(k => (ends.get(k) || ends.set(k, []).get(k)).push(i)));
+    for (const [k, ids] of ends) {
+      if (ids.length !== 2) continue;
+      const a = ws[ids[0]], b = ws[ids[1]], ha = a[1] === a[3], hb = b[1] === b[3];
+      if (ha !== hb) continue;
+      const [x, y] = k.split(',').map(Number);
+      const xs = [a[0], a[2], b[0], b[2]], ys = [a[1], a[3], b[1], b[3]];
+      const m = ha ? [Math.min(...xs), y, Math.max(...xs), y] : [x, Math.min(...ys), x, Math.max(...ys)];
+      ws = ws.filter((_, i) => i !== ids[0] && i !== ids[1]); ws.push(m); changed = true; break;
+    }
+  }
+  return ws;
+}
+function toDraw() {
+  GEO = {w: [], pw: []};
+  let geo;
+  try { render(true); } finally { geo = GEO; GEO = null; }
+  const byNet = new Map();
+  geo.w.forEach(w => { if (!(w[1] === w[3] && w[2] === w[4])) (byNet.get(w[0]) || byNet.set(w[0], []).get(w[0])).push(w.slice(1)); });
+  geo.w = [];
+  byNet.forEach((segs, n) => mergeRuns(segs).forEach(w => geo.w.push([n, ...w])));
+  const M = devs(), np = pinPoints(M);
+  const pins = [];      // 每個看得到的 pin: 位置 / net / 朝外方向
+  M.forEach(d => d.pins.forEach(pn => { if (!pn) return; const [px, py] = tf(d, pn.x, pn.y); pins.push({x: px, y: py, net: pn.net, dir: tdir(d, pn.dir)}); }));
+  const build = (bad, lab) => {
+    const parts = M.map(d => {
+      const dr = d.draw || {key: 'raw', props: {name: d.name}};
+      const p = {key: dr.key, x: d.x, y: d.y, rot: ((d.rot % 360) + 360) % 360, sx: d.sx, p: JSON.parse(JSON.stringify(dr.props))};
+      if (dr.sym) p.sym = dr.sym;
+      return p;
+    });
+    const wires = geo.w.filter(w => !bad.has(w[0])).map(w => w.slice(1));
+    const expect = pins.map(q => [q.x, q.y, q.net, false]);
+    const add = (key, x, y, r, props, net) => { parts.push({key, x, y, rot: r, sx: 1, p: props}); expect.push([x, y, net, true]); };
+    const pwPart = (info, net, x, y, dir) => add(info.p === 'v' ? 'vdd' : 'gnd', x, y, PWROT[info.p][dir] || 0,
+                                                 info.p === 'v' ? {name: net, volt: '1.8'} : {name: net}, net);
+    geo.pw.forEach(s => { if (!bad.has(s.net)) pwPart(C.nets[s.net], s.net, s.x, s.y, s.dir); });
+    const termNets = new Set();
+    S.terms.forEach(t => {
+      const info = C.nets[t.net];
+      if (!np[t.net] || !info || info.p || bad.has(t.net)) return;
+      termNets.add(t.net);
+      add('port', t.x, t.y, 0, {name: t.net, dir: t.io === 'out' ? 'out' : 'in'}, t.net);
+    });
+    const first = new Set();
+    pins.forEach(q => {
+      const n = q.net, info = C.nets[n];
+      if (bad.has(n)) {               // 這條 net 改用標示: 每個 pin 放電源符號 / port / net 名稱
+        if (info.p) pwPart(info, n, q.x, q.y, q.dir);
+        else if (info.port && !first.has(n)) add('port', q.x, q.y, 0, {name: n, dir: guessIO(n) === 'out' ? 'out' : 'in'}, n);
+        else add('label', q.x, q.y, 0, {name: n}, n);
+      } else if (lab.has(n)) add('label', q.x, q.y, 0, {name: n}, n);
+      else if (!info.p && !info.port && !termNets.has(n) && !first.has(n)) add('label', q.x, q.y, 0, {name: n}, n);   // 保留內部 net 的名稱
+      first.add(n);
+    });
+    return {parts, wires, expect};
+  };
+  const bad = new Set(), lab = new Set();
+  let res;
+  for (let it = 0; it < 8; it++) {
+    res = build(bad, lab);
+    const c = checkDraw(res.wires, res.expect);
+    if (!c.shorted.size && !c.split.size) break;
+    c.shorted.forEach(n => bad.add(n)); c.split.forEach(n => lab.add(n));
+  }
+  const top = C.name === 'TOP';
+  return {
+    from: DATA.file + (DATA.circuits.length > 1 ? ' : ' + C.name : ''), fixed: [...bad, ...lab],
+    parts: res.parts, wires: res.wires,
+    opt: {name: top ? DATA.file.replace(/\.[^.]*$/, '') : C.name, mode: top ? 'top' : 'subckt',
+          ports: top ? '' : (C.ports || []).join(' '), pp: true, vs: false, extra: top ? (C.extra || []).join('\n') : ''}};
+}
+function sendToDraw(replace) {
+  const o = toDraw();
+  o.id = Date.now() + ':' + Math.random();
+  const js = JSON.stringify(o);
+  // 三種管道 (瀏覽器對本機檔案的限制不同): localStorage / window.name / postMessage
+  try { localStorage.setItem('hspice2sch:draw:import', js); } catch (e) {}
+  if (o.fixed.length) console.log('改用 net 名稱標示 (避免線碰在一起造成短路):', o.fixed.join(', '));
+  if (!DATA.draw) { download(base() + '_draw.json', js, 'application/json'); return; }
+  if (replace) { window.name = 'hspice2sch:' + js; location.replace(DATA.draw); return; }
+  const w = window.open(DATA.draw, '_blank');
+  if (!w) { download(base() + '_draw.json', js, 'application/json'); alert('瀏覽器擋住了新分頁: 已下載 JSON, 請在畫圖頁按「開啟 (JSON)」'); return; }
+  let n = 0;
+  const t = setInterval(() => { try { w.postMessage({type: 'hspice2sch-import', data: js}, '*'); } catch (e) {} if (++n > 40) clearInterval(t); }, 250);
+  window.addEventListener('message', e => { if (e.data && e.data.type === 'hspice2sch-ack' && e.data.id === o.id) clearInterval(t); });
+}
+$('b-todraw').onclick = () => sendToDraw(false);
+function loadCircuit(k) {
+  C = DATA.circuits[k]; fitAll = true; sel = null; undo = []; redo = []; lastView = null;
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(key()) || 'null'); } catch (e) {}
+  importState(o);
+  draw(); updBtns();
+}
+DATA.circuits.forEach((c, k) => { const op = document.createElement('option'); op.value = k; op.textContent = c.name + ' (' + c.devs.length + ')'; $('circ').appendChild(op); });
+$('circ').style.display = DATA.circuits.length > 1 ? '' : 'none';
+$('circ').onchange = e => loadCircuit(+e.target.value);
+let autoDone = true;
+try { autoDone = !DATA.auto || localStorage.getItem('hspice2sch:auto') === DATA.auto.token; } catch (e) {}
+if (!autoDone) {        // 從面板 / draw('x.sp') 開: 直接把電路搬到畫圖頁 (只做一次)
+  try { localStorage.setItem('hspice2sch:auto', DATA.auto.token); } catch (e) {}
+  $('circ').value = DATA.auto.cell; loadCircuit(DATA.auto.cell);
+  sendToDraw(true);
+} else loadCircuit(0);
+</script></body></html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>opamp.sp</title>
+<style>body{font-family:-apple-system,Segoe UI,sans-serif;background:#f6f7f9;margin:20px}
+section{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px 16px;margin-bottom:20px}
+h1{font-size:20px}h2{font-size:16px;margin:4px 0}p{color:#777;font-size:12px;margin:2px 0 8px}
+.sch{overflow:auto}</style></head><body><h1>Schematic: opamp.sp</h1><section><h2>inv</h2><p>2 個元件</p><div class="sch"><svg xmlns="http://www.w3.org/2000/svg" width="354" height="390" viewBox="0 0 354 390" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">.subckt inv in out vdd vss</text>
+<g transform="translate(65,50)" class="gate">
+<line class="s" x1="18" y1="115" x2="2" y2="115"/><line class="s" x1="18" y1="225" x2="2" y2="225"/><line class="s" x1="2" y1="115" x2="2" y2="225"/><line class="s" x1="-24.8" y1="170" x2="2" y2="170"/>
+<line class="s" x1="95" y1="170" x2="151.8" y2="170"/>
+<g transform="translate(70,115)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/></g>
+<line class="s" x1="95" y1="60" x2="95" y2="75"/>
+<line class="s" x1="95" y1="155" x2="95" y2="170"/>
+<line class="s" x1="30" y1="115" x2="18" y2="115"/>
+<text class="tn" x="103" y="120" text-anchor="start">Q<tspan class="sub" dy="3.5">P</tspan></text>
+<g transform="translate(0,0)"><g transform="translate(70,225)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/></g><line class="s" x1="95" y1="170" x2="95" y2="185"/><line class="s" x1="95" y1="265" x2="95" y2="280"/><line class="s" x1="30" y1="225" x2="18" y2="225"/><text class="tn" x="103" y="230" text-anchor="start">Q<tspan class="sub" dy="3.5">N</tspan></text></g>
+<circle cx="2" cy="170" r="3" fill="#111"/>
+<circle cx="-28" cy="170" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/>
+<text class="tport" x="-35" y="175" text-anchor="end">in</text>
+<line class="w pw" x1="95" y1="60" x2="95" y2="42"/><polygon class="f" points="95,42 98.1153,49.3685 91.8847,49.3685"/><text class="tpw" x="95" y="34" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="95" y1="280" x2="95" y2="288"/><line class="w pw" x1="105" y1="288" x2="85" y2="288"/><line class="w pw" x1="101.5" y1="292" x2="88.5" y2="292"/><line class="w pw" x1="98" y1="296" x2="92" y2="296"/>
+<circle cx="155" cy="170" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/>
+<text class="tport" x="162" y="175">out</text>
+<circle cx="95" cy="170" r="3" fill="#111"/>
+<text class="texpr" x="205" y="176">out = <tspan text-decoration="overline">in</tspan></text>
+</g></svg></div></section>
+<section><h2>opamp</h2><p>9 個元件</p><div class="sch"><svg xmlns="http://www.w3.org/2000/svg" width="630" height="870" viewBox="0 0 630 870" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">.subckt opamp inp inn out vdd vss vb</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="105" y1="510" x2="90" y2="510"/>
+<line class="w" style="stroke:#111" x1="275" y1="510" x2="260" y2="510"/>
+<line class="w" style="stroke:#111" x1="485" y1="550" x2="485" y2="565"/>
+<line class="w" style="stroke:#111" x1="275" y1="690" x2="260" y2="690"/>
+<line class="w" style="stroke:#111" x1="445" y1="690" x2="430" y2="690"/>
+<line class="w pw" x1="340" y1="730" x2="340" y2="745"/>
+<line class="w pw" x1="340" y1="745" x2="340" y2="753"/><line class="w pw" x1="350" y1="753" x2="330" y2="753"/><line class="w pw" x1="346.5" y1="757" x2="333.5" y2="757"/><line class="w pw" x1="343" y1="761" x2="337" y2="761"/>
+<line class="w pw" x1="510" y1="730" x2="510" y2="745"/>
+<line class="w pw" x1="510" y1="745" x2="510" y2="753"/><line class="w pw" x1="520" y1="753" x2="500" y2="753"/><line class="w pw" x1="516.5" y1="757" x2="503.5" y2="757"/><line class="w pw" x1="513" y1="761" x2="507" y2="761"/>
+<line class="w" style="stroke:#111" x1="170" y1="550" x2="170" y2="565"/>
+<line class="w" style="stroke:#111" x1="340" y1="550" x2="340" y2="565"/>
+<line class="w" style="stroke:#111" x1="340" y1="650" x2="340" y2="635"/>
+<polyline class="w" style="stroke:#111" points="170,565 340,565"/>
+<polyline class="w" style="stroke:#111" points="340,565 340,635"/>
+<line class="w pw" x1="170" y1="110" x2="170" y2="95"/>
+<line class="w pw" x1="170" y1="95" x2="170" y2="77"/><polygon class="f" points="170,77 173.115,84.3685 166.885,84.3685"/><text class="tpw" x="170" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="340" y1="110" x2="340" y2="95"/>
+<line class="w pw" x1="340" y1="95" x2="340" y2="77"/><polygon class="f" points="340,77 343.115,84.3685 336.885,84.3685"/><text class="tpw" x="340" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="510" y1="110" x2="510" y2="95"/>
+<line class="w pw" x1="510" y1="95" x2="510" y2="77"/><polygon class="f" points="510,77 513.115,84.3685 506.885,84.3685"/><text class="tpw" x="510" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w" style="stroke:#111" x1="170" y1="470" x2="170" y2="455"/>
+<line class="w" style="stroke:#111" x1="170" y1="190" x2="170" y2="205"/>
+<line class="w" style="stroke:#111" x1="105" y1="150" x2="90" y2="150"/>
+<line class="w" style="stroke:#111" x1="275" y1="150" x2="260" y2="150"/>
+<polyline class="w" style="stroke:#111" points="170,455 170,205"/>
+<polyline class="w" style="stroke:#111" points="170,205 90,205 90,150"/>
+<polyline class="w" style="stroke:#111" points="170,205 260,205 260,150"/>
+<line class="w" style="stroke:#111" x1="340" y1="470" x2="340" y2="455"/>
+<line class="w" style="stroke:#111" x1="340" y1="190" x2="340" y2="205"/>
+<line class="w" style="stroke:#111" x1="445" y1="150" x2="430" y2="150"/>
+<line class="w" style="stroke:#111" x1="485" y1="290" x2="485" y2="275"/>
+<polyline class="w" style="stroke:#111" points="340,455 340,205"/>
+<polyline class="w" style="stroke:#111" points="340,205 430,205 430,150"/>
+<polyline class="w" style="stroke:#111" points="430,150 430,275 485,275"/>
+<line class="w" style="stroke:#111" x1="510" y1="190" x2="510" y2="205"/>
+<line class="w" style="stroke:#111" x1="510" y1="650" x2="510" y2="635"/>
+<line class="w" style="stroke:#111" x1="485" y1="370" x2="485" y2="385"/>
+<line class="w" style="stroke:#111" x1="485" y1="470" x2="485" y2="455"/>
+<polyline class="w" style="stroke:#111" points="510,205 510,385 485,385"/>
+<polyline class="w" style="stroke:#111" points="485,385 485,455"/>
+<polyline class="w" style="stroke:#111" points="485,455 510,455 510,635"/>
+<g transform="translate(145,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">1</tspan></text></g>
+<g transform="translate(315,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">2</tspan></text></g>
+<g transform="translate(145,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">3</tspan></text></g>
+<g transform="translate(315,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">4</tspan></text></g>
+<g transform="translate(315,690)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">5</tspan></text></g>
+<g transform="translate(485,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">6</tspan></text></g>
+<g transform="translate(485,690)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">7</tspan></text></g>
+<g transform="translate(485,330)"><line class="s" x1="0" y1="-40" x2="0" y2="-5"/><line class="sb" x1="-15" y1="-5" x2="15" y2="-5"/><line class="sb" x1="-15" y1="5" x2="15" y2="5"/><line class="s" x1="0" y1="5" x2="0" y2="40"/><text class="tn" x="20" y="-6" text-anchor="start">C<tspan class="sub" dy="3.5">C</tspan></text><text class="tv" x="20" y="6" text-anchor="start">1p</text></g>
+<g transform="translate(485,510)"><polyline class="s" points="0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40"/><text class="tn" x="14" y="-6" text-anchor="start">R<tspan class="sub" dy="3.5">Z</tspan></text><text class="tv" x="14" y="6" text-anchor="start">2k</text></g>
+<line class="w" style="stroke:#111" x1="90" y1="510" x2="76" y2="510"/><circle cx="76" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="69" y="515" text-anchor="end">inn</text>
+<line class="w" style="stroke:#111" x1="260" y1="510" x2="246" y2="510"/><circle cx="246" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="515" text-anchor="end">inp</text>
+<text class="tnode" x="489" y="577" text-anchor="start">nz</text>
+<line class="w" style="stroke:#111" x1="260" y1="690" x2="246" y2="690"/><circle cx="246" cy="690" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="695" text-anchor="end">vb</text>
+<line class="w" style="stroke:#111" x1="430" y1="690" x2="416" y2="690"/><circle cx="416" cy="690" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="409" y="695" text-anchor="end">vb</text>
+<circle cx="340" cy="565" r="3" fill="#111"/>
+<text class="tnode" x="174" y="577" text-anchor="start">tail</text>
+<circle cx="170" cy="205" r="3" fill="#111"/>
+<text class="tnode" x="174" y="451" text-anchor="start">n1</text>
+<circle cx="340" cy="205" r="3" fill="#111"/>
+<circle cx="430" cy="150" r="3" fill="#111"/>
+<text class="tnode" x="344" y="451" text-anchor="start">n2</text>
+<circle cx="485" cy="385" r="3" fill="#111"/>
+<circle cx="485" cy="455" r="3" fill="#111"/>
+<circle cx="510" cy="205" r="3" fill="#111"/>
+<line class="w" style="stroke:#111" x1="510" y1="205" x2="524" y2="205"/><circle cx="524" cy="205" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="531" y="210" text-anchor="start">out</text>
+</g></svg></div></section>
+<section><h2>TOP</h2><p>8 個元件</p><div class="sch"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="690" viewBox="0 0 800 690" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">TOP</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="485" y1="470" x2="485" y2="455"/>
+<line class="w" style="stroke:#111" x1="445" y1="350" x2="430" y2="350"/>
+<polyline class="w" style="stroke:#111" points="485,455 430,455 430,350"/>
+<line class="w" style="stroke:#111" x1="185" y1="330" x2="200" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="330" x2="260" y2="330"/>
+<polyline class="w" style="stroke:#111" points="200,330 260,330"/>
+<line class="w" style="stroke:#111" x1="525" y1="330" x2="540" y2="330"/>
+<line class="w" style="stroke:#111" x1="655" y1="470" x2="655" y2="455"/>
+<polyline class="w" style="stroke:#111" points="540,330 655,330 655,455"/>
+<line class="w" style="stroke:#111" x1="145" y1="470" x2="145" y2="455"/>
+<line class="w" style="stroke:#111" x1="105" y1="330" x2="90" y2="330"/>
+<line class="w" style="stroke:#111" x1="445" y1="310" x2="430" y2="310"/>
+<polyline class="w" style="stroke:#111" points="145,455 90,455 90,330"/>
+<polyline class="w" style="stroke:#111" points="90,330 90,310 430,310"/>
+<line class="w" style="stroke:#111" x1="355" y1="330" x2="370" y2="330"/>
+<line class="w" style="stroke:#111" x1="445" y1="330" x2="430" y2="330"/>
+<line class="w" style="stroke:#111" x1="315" y1="470" x2="315" y2="455"/>
+<polyline class="w" style="stroke:#111" points="370,330 430,330"/>
+<polyline class="w" style="stroke:#111" points="370,330 370,455 315,455"/>
+<line class="w pw" x1="315" y1="110" x2="315" y2="95"/>
+<line class="w pw" x1="315" y1="95" x2="315" y2="77"/><polygon class="f" points="315,77 318.115,84.3685 311.885,84.3685"/><text class="tpw" x="315" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="145" y1="310" x2="145" y2="295"/>
+<line class="w pw" x1="145" y1="295" x2="145" y2="277"/><polygon class="f" points="145,277 148.115,284.368 141.885,284.368"/><text class="tpw" x="145" y="269" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="315" y1="310" x2="315" y2="295"/>
+<line class="w pw" x1="315" y1="295" x2="315" y2="277"/><polygon class="f" points="315,277 318.115,284.368 311.885,284.368"/><text class="tpw" x="315" y="269" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="485" y1="290" x2="485" y2="275"/>
+<line class="w pw" x1="485" y1="275" x2="485" y2="257"/><polygon class="f" points="485,257 488.115,264.368 481.885,264.368"/><text class="tpw" x="485" y="249" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="315" y1="190" x2="315" y2="205"/>
+<line class="w pw" x1="315" y1="205" x2="315" y2="213"/><line class="w pw" x1="325" y1="213" x2="305" y2="213"/><line class="w pw" x1="321.5" y1="217" x2="308.5" y2="217"/><line class="w pw" x1="318" y1="221" x2="312" y2="221"/>
+<line class="w pw" x1="485" y1="550" x2="485" y2="565"/>
+<line class="w pw" x1="485" y1="565" x2="485" y2="573"/><line class="w pw" x1="495" y1="573" x2="475" y2="573"/><line class="w pw" x1="491.5" y1="577" x2="478.5" y2="577"/><line class="w pw" x1="488" y1="581" x2="482" y2="581"/>
+<line class="w pw" x1="145" y1="550" x2="145" y2="565"/>
+<line class="w pw" x1="145" y1="565" x2="145" y2="573"/><line class="w pw" x1="155" y1="573" x2="135" y2="573"/><line class="w pw" x1="151.5" y1="577" x2="138.5" y2="577"/><line class="w pw" x1="148" y1="581" x2="142" y2="581"/>
+<line class="w pw" x1="145" y1="350" x2="145" y2="365"/>
+<line class="w pw" x1="145" y1="365" x2="145" y2="373"/><line class="w pw" x1="155" y1="373" x2="135" y2="373"/><line class="w pw" x1="151.5" y1="377" x2="138.5" y2="377"/><line class="w pw" x1="148" y1="381" x2="142" y2="381"/>
+<line class="w pw" x1="315" y1="350" x2="315" y2="365"/>
+<line class="w pw" x1="315" y1="365" x2="315" y2="373"/><line class="w pw" x1="325" y1="373" x2="305" y2="373"/><line class="w pw" x1="321.5" y1="377" x2="308.5" y2="377"/><line class="w pw" x1="318" y1="381" x2="312" y2="381"/>
+<line class="w pw" x1="485" y1="370" x2="485" y2="385"/>
+<line class="w pw" x1="485" y1="385" x2="485" y2="393"/><line class="w pw" x1="495" y1="393" x2="475" y2="393"/><line class="w pw" x1="491.5" y1="397" x2="478.5" y2="397"/><line class="w pw" x1="488" y1="401" x2="482" y2="401"/>
+<line class="w pw" x1="655" y1="550" x2="655" y2="565"/>
+<line class="w pw" x1="655" y1="565" x2="655" y2="573"/><line class="w pw" x1="665" y1="573" x2="645" y2="573"/><line class="w pw" x1="661.5" y1="577" x2="648.5" y2="577"/><line class="w pw" x1="658" y1="581" x2="652" y2="581"/>
+<line class="w pw" x1="315" y1="550" x2="315" y2="565"/>
+<line class="w pw" x1="315" y1="565" x2="315" y2="573"/><line class="w pw" x1="325" y1="573" x2="305" y2="573"/><line class="w pw" x1="321.5" y1="577" x2="308.5" y2="577"/><line class="w pw" x1="318" y1="581" x2="312" y2="581"/>
+<g transform="translate(315,150)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><text class="tp" x="0" y="-5" text-anchor="middle">+</text><text class="tp" x="0" y="14" text-anchor="middle">−</text><text class="tn" x="25" y="-6" text-anchor="start">V<tspan class="sub" dy="3.5">DD</tspan></text><text class="tv" x="25" y="6" text-anchor="start">1.8</text></g>
+<g transform="translate(485,510)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><text class="tp" x="0" y="-5" text-anchor="middle">+</text><text class="tp" x="0" y="14" text-anchor="middle">−</text><text class="tn" x="25" y="-6" text-anchor="start">V<tspan class="sub" dy="3.5">B</tspan></text><text class="tv" x="25" y="6" text-anchor="start">0.6</text></g>
+<g transform="translate(145,510)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><path class="s" d="M-9,0 q4.5,-9 9,0 t9,0"/><text class="tp" x="0" y="-8" text-anchor="middle">+</text><text class="tn" x="25" y="-6" text-anchor="start">V<tspan class="sub" dy="3.5">IN</tspan></text><text class="tv" x="25" y="6" text-anchor="start">PULSE(0 1.8 0 1…</text></g>
+<g transform="translate(145,330)"><rect class="s box" x="-40" y="-20" width="80" height="40"/><text class="tn" x="44" y="-24" text-anchor="start">X1</text><text class="tv" x="44" y="32" text-anchor="start">inv</text><text class="tpin" x="-36" y="3.5" text-anchor="start">in</text><text class="tpin" x="36" y="3.5" text-anchor="end">out</text><text class="tpin" x="0" y="-9" text-anchor="middle">vdd</text><text class="tpin" x="0" y="16" text-anchor="middle">vss</text></g>
+<g transform="translate(315,330)"><rect class="s box" x="-40" y="-20" width="80" height="40"/><text class="tn" x="44" y="-24" text-anchor="start">X2</text><text class="tv" x="44" y="32" text-anchor="start">inv</text><text class="tpin" x="-36" y="3.5" text-anchor="start">in</text><text class="tpin" x="36" y="3.5" text-anchor="end">out</text><text class="tpin" x="0" y="-9" text-anchor="middle">vdd</text><text class="tpin" x="0" y="16" text-anchor="middle">vss</text></g>
+<g transform="translate(485,330)"><rect class="s box" x="-40" y="-40" width="80" height="80"/><text class="tn" x="44" y="-44" text-anchor="start">X3</text><text class="tv" x="44" y="52" text-anchor="start">opamp</text><text class="tpin" x="-36" y="-16.5" text-anchor="start">inp</text><text class="tpin" x="-36" y="3.5" text-anchor="start">inn</text><text class="tpin" x="36" y="3.5" text-anchor="end">out</text><text class="tpin" x="0" y="-29" text-anchor="middle">vdd</text><text class="tpin" x="0" y="36" text-anchor="middle">vss</text><text class="tpin" x="-36" y="23.5" text-anchor="start">vb</text></g>
+<g transform="translate(655,510)"><line class="s" x1="0" y1="-40" x2="0" y2="-5"/><line class="sb" x1="-15" y1="-5" x2="15" y2="-5"/><line class="sb" x1="-15" y1="5" x2="15" y2="5"/><line class="s" x1="0" y1="5" x2="0" y2="40"/><text class="tn" x="20" y="-6" text-anchor="start">C<tspan class="sub" dy="3.5">L</tspan></text><text class="tv" x="20" y="6" text-anchor="start">100f</text></g>
+<g transform="translate(315,510)"><polyline class="s" points="0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40"/><text class="tn" x="14" y="-6" text-anchor="start">R<tspan class="sub" dy="3.5">1</tspan></text><text class="tv" x="14" y="6" text-anchor="start">10k</text></g>
+<text class="tnode" x="489" y="451" text-anchor="start">vb</text>
+<text class="tnode" x="204" y="326" text-anchor="start">mid</text>
+<text class="tnode" x="544" y="326" text-anchor="start">amp</text>
+<circle cx="90" cy="330" r="3" fill="#111"/>
+<text class="tnode" x="149" y="451" text-anchor="start">in</text>
+<circle cx="370" cy="330" r="3" fill="#111"/>
+<text class="tnode" x="374" y="326" text-anchor="start">out</text>
+</g></svg></div></section></body></html>

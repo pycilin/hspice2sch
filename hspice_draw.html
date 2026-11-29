@@ -1,0 +1,996 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>畫電路 → HSPICE netlist</title>
+<style>
+:root{--ink:#1d2433;--sub:#5b6475;--mute:#8a93a3;--line:#dde1e8;--line2:#e9ecf1;--bg:#eef0f4;--panel:#fff;
+  --acc:#2563eb;--acc2:#e8f0fe;--hd:#1f2937;--warn:#b45309;--warnbg:#fff7ed;--ok:#15803d}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
+  background:var(--bg);color:var(--ink);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+/* 標題列 */
+#top{background:var(--hd);color:#e5e7eb;display:flex;align-items:center;gap:12px;padding:0 14px;height:40px;flex:none}
+#top .logo{font-weight:650;font-size:14px;letter-spacing:.2px;color:#fff}
+#top .logo i{font-style:normal;color:#93c5fd;font-weight:500}
+#top .tag{font-size:11px;padding:1px 8px;border:1px solid #4b5563;border-radius:10px;color:#cbd5e1}
+#top .sp{flex:1}
+#top button{background:transparent;border-color:#4b5563;color:#e5e7eb}
+#top button:hover{background:#374151}
+/* 工具列 */
+#bar{background:var(--panel);border-bottom:1px solid var(--line);padding:6px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:none}
+.grp{display:flex;align-items:center}
+.grp>button{border-radius:0;margin-left:-1px}
+.grp>button:first-child{border-radius:6px 0 0 6px;margin-left:0}
+.grp>button:last-child{border-radius:0 6px 6px 0}
+.grp .lbl{font-size:11px;color:var(--mute);margin-right:6px;text-transform:uppercase;letter-spacing:.4px}
+button{font:inherit;font-size:12.5px;height:28px;padding:0 11px;border:1px solid #cfd5de;border-radius:6px;background:#fff;color:var(--ink);
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;position:relative}
+button:hover{background:#f5f7fa;z-index:1}
+button.on{border-color:var(--acc);background:var(--acc2);color:#1e40af;z-index:2}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.pri:hover{background:#1d4ed8}
+button:disabled{opacity:.38;cursor:default;background:#fff}
+button .k{font-size:10.5px;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:0 3px;line-height:14px}
+button.on .k{color:#3b5bdb;border-color:#bcd0fb}
+.ck{display:inline-flex;align-items:center;gap:5px;color:var(--sub);font-size:12.5px;cursor:pointer;user-select:none}
+.ck input{margin:0;accent-color:var(--acc)}
+#zv{min-width:46px;text-align:center;font-size:12px;color:var(--sub);border-top:1px solid #cfd5de;border-bottom:1px solid #cfd5de;height:28px;line-height:26px;margin-left:-1px}
+/* 主區 */
+#main{flex:1;display:flex;min-height:0}
+#pal{width:186px;background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:8px 10px 14px;flex:none}
+#pal h4{font-size:10.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;margin:10px 2px 6px}
+#pal h4:first-child{margin-top:2px}
+#pal .gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#pal button{height:auto;flex-direction:column;justify-content:center;gap:1px;padding:5px 2px 4px;font-size:11px;color:var(--sub);border-color:var(--line);border-radius:7px}
+#pal button:hover{border-color:#b9c3d3;background:#f8fafc}
+#pal button.on{border-color:var(--acc);background:var(--acc2);color:#1e40af;box-shadow:0 0 0 1px var(--acc) inset}
+#pal svg{width:64px;height:40px;pointer-events:none}
+#wrap{flex:1;overflow:auto;background:var(--bg);padding:16px}
+#cv{background:#fff;display:block;user-select:none;border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.06)}
+/* 右側 */
+#side{width:370px;background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:10px;gap:10px;overflow:auto;flex:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.card.grow{flex:1;display:flex;flex-direction:column;min-height:260px}
+.card h3{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:650;color:var(--sub);text-transform:uppercase;letter-spacing:.6px;margin:0 0 8px}
+.card h3 .sp{flex:1}
+.card h3 button{height:24px;font-size:11.5px;padding:0 8px;text-transform:none;letter-spacing:0}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0}
+.row span{width:96px;flex:none;color:var(--sub);font-size:12px}
+.row b{font-weight:600}
+.row input,.row select,#extra{flex:1;font:inherit;font-size:12.5px;height:28px;padding:0 8px;border:1px solid #cfd5de;border-radius:6px;min-width:0;background:#fff;color:var(--ink)}
+.row input:focus,.row select:focus,#extra:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+#props .none{color:var(--mute);font-size:12px;padding:6px 0}
+.sublbl{color:var(--sub);font-size:12px;margin:8px 0 4px}
+#extra{width:100%;height:56px;padding:6px 8px;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;resize:vertical}
+#card-nl .ck{margin:4px 0;font-size:12px}
+#nl{flex:1;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;line-height:1.55;min-height:160px;white-space:pre;overflow:auto;
+  border-radius:6px;padding:10px 12px;background:#0f172a;color:#e2e8f0}
+#warn{font-size:12px;white-space:pre-wrap;color:var(--warn);background:var(--warnbg);border:1px solid #fed7aa;border-radius:6px;padding:6px 9px;margin-top:8px}
+#warn:empty{display:none}
+/* 說明與狀態列 */
+#help{display:none;position:absolute;right:14px;top:44px;width:430px;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;
+  box-shadow:0 12px 32px rgba(16,24,40,.18);padding:12px 16px;font-size:12.5px;color:var(--sub);line-height:1.75}
+#help.show{display:block}
+#help b{color:var(--ink)}
+#help ul{margin:4px 0 0;padding-left:18px}
+kbd{font:11px "SF Mono",Menlo,Consolas,monospace;background:#f6f7f9;border:1px solid #d5dae2;border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--ink)}
+#status{flex:none;height:26px;display:flex;align-items:center;gap:16px;padding:0 14px;background:var(--panel);border-top:1px solid var(--line);font-size:11.5px;color:var(--sub)}
+#status .sp{flex:1}
+#st-mode{font-weight:600;color:var(--ink)}
+#msg{color:var(--ok);font-weight:600}
+</style></head><body>
+<div id="top"><span class="logo">hspice2sch <i>· 畫電路 → HSPICE netlist</i></span><span class="tag" id="booktag"></span><span class="sp"></span>
+<button id="b-help" title="操作說明">? 說明</button></div>
+<div id="help"><b>操作說明</b><ul>
+<li>左邊點元件 → 在畫布上點一下放置 (可連續放, <kbd>Esc</kbd> 結束)</li>
+<li><kbd>W</kbd> 畫線: 點起點、點轉折點, 點到 pin 或線上就自動結束; <kbd>空白鍵</kbd> 切換 先橫 → 先直 → 45° 斜線 (從斜放元件的 pin 開始會自動用斜線), 雙擊 / 右鍵 / <kbd>Esc</kbd> 結束</li>
+<li>拖曳元件或線段移動 (相連的線會跟著) · 拖曳名稱文字可單獨移動位置 · 拖曳空白處框選</li>
+<li><kbd>R</kbd> 旋轉 90° · <kbd>E</kbd> (或 <kbd>Shift</kbd>+<kbd>R</kbd>) 每按一次轉 45° (電阻 / 電容 / 電感 / 二極體 / 電源) · <kbd>F</kbd> 鏡像 · <kbd>S</kbd> 電阻 / 電容切換大小 · <kbd>Delete</kbd> 刪除</li>
+<li><kbd>⌘/Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd> 複製貼上 · <kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> 復原</li>
+<li>雙擊元件改屬性 · 線的端點碰到 pin / 另一條線就算相連 (十字交叉不算, 3 條以上分支才畫黑點) · 同名的 port / net 名稱視為相連</li></ul></div>
+<div id="bar">
+<div class="grp"><button id="m-sel" title="V / Esc">⬚ 選取 <span class="k">V</span></button><button id="m-wire" title="W">✎ 畫線 <span class="k">W</span></button></div>
+<div class="grp"><button id="b-rot" title="R">⟳ 旋轉 <span class="k">R</span></button><button id="b-rot45" title="E 或 Shift+R: 每按一次轉 45° (兩腳元件)">45° <span class="k">E</span></button><button id="b-flip" title="F">⇋ 鏡像 <span class="k">F</span></button></div>
+<div class="grp"><button id="b-dup" title="⌘/Ctrl+D">⧉ 複製</button><button id="b-del" title="Delete">✕ 刪除</button></div>
+<div class="grp"><button id="b-undo" title="⌘/Ctrl+Z">↶ 復原</button><button id="b-redo" title="⌘/Ctrl+Shift+Z">↷ 重做</button></div>
+<div class="grp"><button id="b-zo" title="縮小">−</button><span id="zv">100%</span><button id="b-zi" title="放大">+</button></div>
+<label class="ck"><input type="checkbox" id="o-grid" checked>格點</label>
+<label class="ck"><input type="checkbox" id="o-wl">標 W/L 與值</label>
+<span style="flex:1"></span>
+<div class="grp"><button id="b-open">開啟 JSON</button><button id="b-save">存檔 JSON</button><button id="b-svg">匯出 SVG</button></div>
+<button id="b-clear" title="清除整張圖">全部清除</button>
+<input type="file" id="file" accept=".json" style="display:none">
+</div>
+<div id="main">
+<div id="pal"></div>
+<div id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="side">
+<div class="card"><h3>元件屬性</h3>
+<div id="props"><div class="none">(點選一個元件)</div></div></div>
+<div class="card"><h3>Netlist 設定</h3>
+<div class="row"><span>電路名稱</span><input id="o-name"></div>
+<div class="row"><span>輸出形式</span><select id="o-mode"><option value="subckt">.subckt (port 當成腳位)</option><option value="top">頂層電路 (可直接模擬)</option></select></div>
+<div class="row" id="w-po"><span>腳位順序</span><input id="o-ports" placeholder="空白 = 自動 (輸入, 輸出, 電源)" spellcheck="false"></div>
+<label class="ck" id="w-pp"><input type="checkbox" id="o-pp">VDD / 非 0 的地也列為 .subckt 腳位</label>
+<label class="ck" id="w-vs"><input type="checkbox" id="o-vs">頂層: VDD 沒接電壓源時自動加上</label>
+<div class="sublbl">其他指令 (.lib / .model / .tran …, 放在最後)</div>
+<textarea id="extra" spellcheck="false"></textarea></div>
+<div class="card grow" id="card-nl"><h3>Netlist<span class="sp"></span><button id="b-copy">複製</button><button id="b-dl" class="pri">⤓ 下載 .sp</button></h3>
+<div id="nl"></div>
+<div id="warn"></div></div>
+</div>
+</div>
+<div id="status"><span id="st-mode"></span><span id="st-hint"></span><span class="sp"></span><span id="msg"></span><span id="st-count"></span></div>
+<script>
+const LIB = [{"key": "nmos", "label": "NMOS", "kind": "M", "pol": "n", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"20,20 13.5526,22.7259 13.5526,17.2741\"/>", "pins": [[25, -40, "d", "u"], [-40, 0, "g", "l"], [25, 40, "s", "d"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "nch", "w": "1u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "pmos", "label": "PMOS", "kind": "M", "pol": "p", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-8\" y2=\"0\"/><circle class=\"s\" cx=\"-4.5\" cy=\"0\" r=\"3.5\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"11,-20 17.4474,-22.7259 17.4474,-17.2741\"/>", "pins": [[25, 40, "d", "d"], [-40, 0, "g", "l"], [25, -40, "s", "u"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "pch", "w": "2u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "res", "label": "電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap", "label": "電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"-5\" x2=\"15\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"5\" x2=\"15\" y2=\"5\"/><line class=\"s\" x1=\"0\" y1=\"5\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [20, -6, "start"], "props": {"value": "1p"}}, {"key": "res_s", "label": "小電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-20 0,-13 5,-10.8333 -5,-6.5 5,-2.16667 -5,2.16667 5,6.5 -5,10.8333 0,13 0,20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap_s", "label": "小電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-20\" x2=\"0\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"-3.5\" x2=\"10\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"3.5\" x2=\"10\" y2=\"3.5\"/><line class=\"s\" x1=\"0\" y1=\"3.5\" x2=\"0\" y2=\"20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1p"}}, {"key": "ind", "label": "電感 L", "kind": "L", "pol": "", "prefix": "L", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-24\"/><path class=\"s\" d=\"M0,-24 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12\"/><line class=\"s\" x1=\"0\" y1=\"24\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1n"}}, {"key": "vdc", "label": "直流電壓源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><text class=\"tp\" x=\"0\" y=\"-5\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"14\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 1.8"}}, {"key": "vsig", "label": "訊號源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><path class=\"s\" d=\"M-9,0 q4.5,-9 9,0 t9,0\"/><text class=\"tp\" x=\"0\" y=\"-8\" text-anchor=\"middle\">+<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "PULSE(0 1.8 0 50p 50p 1n 2n)"}}, {"key": "idc", "label": "電流源 I", "kind": "I", "pol": "", "prefix": "I", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"0\" y1=\"-12\" x2=\"0\" y2=\"10\"/><polygon class=\"f\" points=\"0,12 -2.72593,5.55257 2.72593,5.55257\"/>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 10u"}}, {"key": "dio", "label": "二極體 D", "kind": "D", "pol": "", "prefix": "D", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-10\"/><polygon class=\"s\" points=\"-12,-10 12,-10 0,10\"/><line class=\"s\" x1=\"-12\" y1=\"10\" x2=\"12\" y2=\"10\"/><line class=\"s\" x1=\"0\" y1=\"10\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "a", "u"], [0, 40, "k", "d"]], "box": [-20, -40, 20, 40], "lab": [18, -6, "start"], "props": {"model": "dmod"}}, {"key": "npn", "label": "NPN", "kind": "Q", "pol": "n", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"18,24 11.0496,23.1679 13.7545,18.4344\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "npn"}}, {"key": "pnp", "label": "PNP", "kind": "Q", "pol": "p", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"-6,10 0.946876,10.8608 -1.77754,15.5831\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "pnp"}}, {"key": "opamp", "label": "運算放大器", "kind": "E", "pol": "", "prefix": "E", "svg": "<polygon class=\"s\" points=\"-30,-38 -30,38 36,0\"/><line class=\"s\" x1=\"-50\" y1=\"-15\" x2=\"-30\" y2=\"-15\"/><line class=\"s\" x1=\"-50\" y1=\"15\" x2=\"-30\" y2=\"15\"/><line class=\"s\" x1=\"36\" y1=\"0\" x2=\"50\" y2=\"0\"/><text class=\"tp\" x=\"-24\" y=\"-11\" text-anchor=\"start\">−<\/text><text class=\"tp\" x=\"-24\" y=\"19\" text-anchor=\"start\">+<\/text>", "pins": [[50, 0, "o", "r"], [-50, 15, "p", "l"], [-50, -15, "n", "l"]], "box": [-50, -40, 50, 40], "lab": [0, -42, "middle"], "props": {"value": "1e5"}}, {"key": "vdd", "label": "電源 VDD", "kind": "P", "prefix": "", "pins": [[0, 0, "n", "d"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-18\"/><polygon class=\"f\" points=\"0,-18 3.11535,-10.6315 -3.11535,-10.6315\"/>", "box": [-12, -30, 12, 2], "lab": [0.0, -26.0, "middle"], "props": {"name": "vdd", "volt": "1.8"}}, {"key": "gnd", "label": "地 GND", "kind": "G", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\"/><line class=\"w pw\" x1=\"10\" y1=\"8\" x2=\"-10\" y2=\"8\"/><line class=\"w pw\" x1=\"6.5\" y1=\"12\" x2=\"-6.5\" y2=\"12\"/><line class=\"w pw\" x1=\"3\" y1=\"16\" x2=\"-3\" y2=\"16\"/>", "box": [-12, -2, 12, 22], "lab": [14, 20, "start"], "props": {"name": "0"}}, {"key": "port", "label": "輸入/輸出 port", "kind": "T", "prefix": "", "pins": [[0, 0, "n", "r"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"3.2\" fill=\"white\" stroke=\"#111\" stroke-width=\"1.3\"/>", "box": [-7, -7, 7, 7], "lab": [-8, 0, "end"], "props": {"name": "a", "dir": "in"}}, {"key": "label", "label": "net 名稱", "kind": "N", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"1.6\" fill=\"#111\"/>", "box": [-3, -16, 36, 3], "lab": [3, -5, "start"], "props": {"name": "net1"}}];
+const BOOK = 'smith';
+const CSS = `
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+
+.w{stroke:#111}
+.whit{stroke:transparent;stroke-width:10;fill:none}
+.hit{fill:transparent;stroke:none}
+.part{cursor:move}
+.lab{cursor:grab}
+.sel{fill:none;stroke:#1f6feb;stroke-width:1.2;stroke-dasharray:4 3}
+.wsel{stroke:#1f6feb;stroke-width:4;opacity:.45;fill:none}
+.ghost{opacity:.5;pointer-events:none}
+.band{fill:rgba(31,111,235,.08);stroke:#1f6feb;stroke-dasharray:4 3}
+.prev{stroke:#1f6feb;stroke-width:1.4;stroke-dasharray:5 3;fill:none}
+.nc{fill:none;stroke:#d1242f;stroke-width:1.2}`;
+document.head.insertAdjacentHTML('beforeend', '<style>' + CSS + '</style>');
+const LK = {}; LIB.forEach(l => LK[l.key] = l);
+const lib = p => p.sym || LK[p.key];     // 自帶符號 (從 netlist 匯入的 X 等元件) 或元件庫
+const GRID = 5, W = 2400, H = 1600, STORE = 'hspice2sch:draw';
+const DV = {u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0]};
+const cv = document.getElementById('cv');
+const $ = id => document.getElementById(id);
+$('booktag').textContent = BOOK === 'razavi' ? 'Razavi 風格' : 'Sedra/Smith 風格';
+$('b-help').onclick = e => { e.stopPropagation(); $('help').classList.toggle('show'); };
+document.addEventListener('mousedown', e => { if (!e.target.closest('#help,#b-help')) $('help').classList.remove('show'); });
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const snap = v => Math.round(v / GRID) * GRID;
+const K = (x, y) => x + ',' + y;
+const UK = k => k.split(',').map(Number);
+const san = s => String(s == null ? '' : s).trim().replace(/\s+/g, '_');
+const clone = o => JSON.parse(JSON.stringify(o));
+
+function rot(x, y, r) {
+  if (r % 90) {      // 45 度 (電阻 / 電容 / 電感)
+    const a = r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), f = v => Math.round(v * 1e6) / 1e6;
+    return [f(x * c - y * s), f(x * s + y * c)];
+  }
+  const k = ((r / 90) % 4 + 4) % 4; for (let i = 0; i < k; i++) { const t = x; x = -y; y = t; } return [x, y];
+}
+const ROT45 = new Set(['res', 'cap', 'ind', 'res_s', 'cap_s', 'dio', 'vdc', 'vsig', 'idc']);     // 兩腳元件可轉 45 度
+const SIZE = {res: 'res_s', res_s: 'res', cap: 'cap_s', cap_s: 'cap'};     // 標準 <-> 小尺寸 (線跟著)
+function doSize(ids, small) {
+  ids = ids.filter(i => SIZE[S.parts[i].key] && (small == null || S.parts[i].key.endsWith('_s') !== small));
+  if (!ids.length) { if (small == null) flash('只有電阻 / 電容可調大小'); return; }
+  push(); transformParts(ids, p => { p.key = SIZE[p.key]; delete p.lo; }); sel.w = new Set(); commit();
+}
+function tf(p, x, y) { const [a, b] = rot(x, y, p.rot); return [p.x + p.sx * a, p.y + b]; }
+function leads(L) {      // 每個 pin 的引線長度 (符號裡從 pin 往元件內延伸的那段直線): 線碰到引線也算接到這個 pin
+  if (L._lead) return L._lead;
+  const seg = [], num = v => +v;
+  (L.svg.match(/<line [^>]*>/g) || []).forEach(t => {
+    const g = k => num((t.match(new RegExp(' ' + k + '="([-\\d.]+)"')) || [])[1]);
+    seg.push([g('x1'), g('y1'), g('x2'), g('y2')]);
+  });
+  (L.svg.match(/<polyline [^>]*points="([^"]*)"/g) || []).forEach(t => {
+    const q = t.match(/points="([^"]*)"/)[1].trim().split(/[\s,]+/).map(num);
+    for (let i = 0; i + 3 < q.length; i += 2) seg.push([q[i], q[i + 1], q[i + 2], q[i + 3]]);
+  });
+  return L._lead = L.pins.map(([x, y, n, d]) => {
+    const [ux, uy] = DV[d]; let best = 0;
+    seg.forEach(([a, b, c, e]) => [[a, b, c, e], [c, e, a, b]].forEach(([a, b, c, e]) => {
+      if (Math.abs(a - x) > 0.01 || Math.abs(b - y) > 0.01) return;
+      const dx = c - a, dy = e - b, len = Math.hypot(dx, dy);
+      if (len > best && Math.abs(dx * uy - dy * ux) < 0.01 && dx * ux + dy * uy < 0) best = len;   // 往元件內的共線段
+    }));
+    return best;
+  });
+}
+function pinsOf(p) {
+  const L = lib(p), ld = leads(L);
+  return L.pins.map(([x, y, n, d], j) => {
+    const [a, b] = tf(p, x, y), [u, v] = rot(DV[d][0], DV[d][1], p.rot);
+    const [la, lb] = tf(p, x - DV[d][0] * ld[j], y - DV[d][1] * ld[j]);
+    return {x: Math.round(a * 2) / 2, y: Math.round(b * 2) / 2, n, h: Math.abs(p.sx * u) > 0.5, ox: p.sx * u, oy: v, lx: la, ly: lb};   // 與編輯頁相同取到 0.5
+  });
+}
+function leadEnds(q) {     // 接在 q 引線上的線端點
+  const r = [];
+  S.wires.forEach(w => [[w[0], w[1]], [w[2], w[3]]].forEach(([x, y]) => { if (onLead(q, x, y)) r.push(K(x, y)); }));
+  return r;
+}
+function onLead(q, x, y) {     // (x, y) 在 q 的引線上 (不含 pin 本身)
+  const dx = q.lx - q.x, dy = q.ly - q.y, len = Math.hypot(dx, dy);
+  if (len < 4 || window.__noLead) return false;
+  const t = ((x - q.x) * dx + (y - q.y) * dy) / (len * len), off = Math.abs((x - q.x) * dy - (y - q.y) * dx) / len;
+  return off < 0.6 && t > 0.01 && t <= 1;
+}
+function pbox(p) {
+  const b = lib(p).box, c = [tf(p, b[0], b[1]), tf(p, b[2], b[3]), tf(p, b[0], b[3]), tf(p, b[2], b[1])];
+  const xs = c.map(v => v[0]), ys = c.map(v => v[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+function onSeg(w, x, y, strict) {
+  if (w[1] === w[3] && y === w[1]) {
+    const a = Math.min(w[0], w[2]), b = Math.max(w[0], w[2]);
+    return strict ? x > a && x < b : x >= a && x <= b;
+  }
+  if (w[0] === w[2] && x === w[0]) {
+    const a = Math.min(w[1], w[3]), b = Math.max(w[1], w[3]);
+    return strict ? y > a && y < b : y >= a && y <= b;
+  }
+  const dx = w[2] - w[0], dy = w[3] - w[1];
+  if (dx && dy && Math.abs(Math.abs(dx) - Math.abs(dy)) < 0.01 && Math.abs((x - w[0]) * dy - (y - w[1]) * dx) < 0.5) {   // 45 度斜線
+    const t = (x - w[0]) / dx;
+    return strict ? t > 0.001 && t < 0.999 : t >= -0.001 && t <= 1.001;
+  }
+  return false;
+}
+const isDiag = w => w[0] !== w[2] && w[1] !== w[3];
+
+// ---------------------------------------------------------------- state
+function fresh() {
+  return {parts: [], wires: [], opt: {name: 'mycell', mode: 'subckt', pp: true, vs: true, extra: '', grid: true, wl: false, ports: ''}};
+}
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.parts && s.wires) return Object.assign(fresh(), s, {opt: Object.assign(fresh().opt, s.opt)}); } catch (e) {}
+  return null;
+}
+let S = load() || fresh();
+let mode = 'sel', placeKey = null, ghost = {x: -999, y: -999, rot: 0, sx: 1};
+let wireStart = null, bend = 'h', bendSet = false, mouse = {x: 0, y: 0};
+let sel = {p: new Set(), w: new Set()}, undo = [], redo = [], drag = null, zoom = 1, clip = null;
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+function push() { undo.push(JSON.stringify(S)); if (undo.length > 300) undo.shift(); redo = []; }
+function clearSel() { sel = {p: new Set(), w: new Set()}; }
+function commit() { save(); render(); showProps(); updateNetlist(); updBtns(); }
+function flash(t) { $('msg').textContent = t; clearTimeout(flash.t); flash.t = setTimeout(() => $('msg').textContent = '', 2500); }
+
+function nextName(prefix) {
+  let mx = 0; const re = new RegExp('^' + prefix + '(\\d+)$', 'i');
+  S.parts.forEach(p => { const m = re.exec(p.p.name || ''); if (m) mx = Math.max(mx, +m[1]); });
+  return prefix + (mx + 1);
+}
+function newPart(key, x, y, r = 0, sx = 1) {
+  const L = LK[key], p = {key, x, y, rot: r, sx, p: clone(L.props)};
+  if (L.prefix) p.p.name = nextName(L.prefix);
+  if (L.kind === 'T') {
+    const used = new Set(S.parts.filter(q => lib(q).kind === 'T').map(q => q.p.name));
+    const c = 'abcdefghijklmnopqrstuvwxyz'.split('').find(ch => !used.has(ch));
+    p.p.name = c || 'in' + S.parts.length;
+  }
+  if (L.kind === 'N') p.p.name = nextName('net');
+  return p;
+}
+
+// ---------------------------------------------------------------- 線的整理
+function cleanup() {
+  const seen = new Set();
+  let ws = S.wires.filter(w => !(w[0] === w[2] && w[1] === w[3])).map(w =>
+    (w[0] < w[2] || (w[0] === w[2] && w[1] < w[3])) ? w.slice() : [w[2], w[3], w[0], w[1]]);
+  ws = ws.filter(w => { const k = w.join(','); if (seen.has(k)) return false; seen.add(k); return true; });
+  // 同方向、首尾相接、中間沒有其他連接的兩段線合併成一段
+  const pinSet = new Set(); S.parts.forEach(p => pinsOf(p).forEach(q => pinSet.add(K(q.x, q.y))));
+  for (let changed = true; changed;) {
+    changed = false;
+    const ends = new Map();
+    ws.forEach((w, i) => { [K(w[0], w[1]), K(w[2], w[3])].forEach(k => { if (!ends.has(k)) ends.set(k, []); ends.get(k).push(i); }); });
+    for (const [k, ids] of ends) {
+      if (ids.length !== 2 || pinSet.has(k)) continue;
+      const [x, y] = UK(k);
+      if (ws.some(w => onSeg(w, x, y, true))) continue;
+      const a = ws[ids[0]], b = ws[ids[1]];
+      if (isDiag(a) || isDiag(b)) continue;
+      const ha = a[1] === a[3], hb = b[1] === b[3];
+      if (ha !== hb) continue;
+      const xs = [a[0], a[2], b[0], b[2]], ys = [a[1], a[3], b[1], b[3]];
+      const m = ha ? [Math.min(...xs), y, Math.max(...xs), y] : [x, Math.min(...ys), x, Math.max(...ys)];
+      ws = ws.filter((_, i) => i !== ids[0] && i !== ids[1]); ws.push(m); changed = true; break;
+    }
+  }
+  S.wires = ws;
+}
+
+// 移動: keys = 會動的點; 相連線的端點跟著動, 必要時加轉角; 碰到不動的 pin / 線中間則補一小段線保持相連
+function prepMove(keys, selP) {
+  const anchors = new Set();
+  S.parts.forEach((p, i) => { if (!selP.has(i)) pinsOf(p).forEach(q => { const k = K(q.x, q.y); if (keys.has(k)) anchors.add(k); }); });
+  const list = S.wires.map(w => ({w: w.slice(), m1: keys.has(K(w[0], w[1])), m2: keys.has(K(w[2], w[3]))}));
+  list.forEach(o => { if (!o.m1 && !o.m2) keys.forEach(k => { const [x, y] = UK(k); if (onSeg(o.w, x, y, true)) anchors.add(k); }); });
+  anchors.forEach(k => { const [x, y] = UK(k); list.push({w: [x, y, x, y], m1: false, m2: true, stub: true}); });
+  return list;
+}
+function applyMove(list, fn) {
+  const out = [], extra = [];
+  list.forEach(o => {
+    const [x1, y1, x2, y2] = o.w;
+    const a = o.m1 ? fn(x1, y1) : [x1, y1], b = o.m2 ? fn(x2, y2) : [x2, y2];
+    if (a[0] === b[0] || a[1] === b[1] || (!o.stub && isDiag(o.w))) { out.push([a[0], a[1], b[0], b[1]]); return; }
+    const horiz = o.stub ? true : y1 === y2;
+    let c;
+    if (o.m1 && !o.m2) { c = horiz ? [a[0], b[1]] : [b[0], a[1]]; out.push([b[0], b[1], c[0], c[1]]); extra.push([c[0], c[1], a[0], a[1]]); }
+    else { c = horiz ? [b[0], a[1]] : [a[0], b[1]]; out.push([a[0], a[1], c[0], c[1]]); extra.push([c[0], c[1], b[0], b[1]]); }
+  });
+  return out.concat(extra);
+}
+function insertInline(i) {     // 元件放到線上: 元件底下的線剪掉, 線頭接到同一直線上的 pin (元件串進線裡, 不是疊在線上)
+  const p = S.parts[i];
+  if (!p || 'GPTN'.includes(lib(p).kind) || p.rot % 90) return false;
+  makeRoom(i);
+  for (let tries = 0; tries < 3; tries++) {
+    const r = tryInline(i);
+    if (r.shift) { transformParts([i], o => { o.x += r.shift[0]; o.y += r.shift[1]; }); continue; }     // 蓋到別的元件的 pin (例如 VDD): 對齊到那個 pin 再剪
+    if (r.blocked) { flash('元件底下有接點, 線沒有剪 (請先移開或改接)'); return false; }
+    if (r.cut) S.wires = r.out.filter(w => w[0] !== w[2] || w[1] !== w[3]);
+    return r.cut;
+  }
+  return false;
+}
+function makeRoom(i) {     // 兩個元件 pin 對 pin 直接相接 (中間沒有線), 新元件放在接點上: 把一邊的元件 (連同直接相接的) 推開, 讓出位置
+  const p = S.parts[i], q = pinsOf(p);
+  if (q.length !== 2) return false;
+  const [A, B] = q, hz = A.y === B.y;
+  if (!hz && A.x !== B.x) return false;
+  const along = t => hz ? t.x : t.y, c = hz ? A.y : A.x, lo = Math.min(along(A), along(B)), hi = Math.max(along(A), along(B)), len = hi - lo;
+  const others = S.parts.flatMap((o, j) => j === i ? [] : pinsOf(o).map(t => ({j, t})));
+  const byPt = new Map();
+  others.forEach(o => { if ((hz ? o.t.y : o.t.x) === c && along(o.t) > lo && along(o.t) < hi) { const k = K(o.t.x, o.t.y); byPt.set(k, (byPt.get(k) || []).concat([o])); } });
+  for (const [k, list] of byPt) {
+    const [jx, jy] = UK(k), J = hz ? jx : jy;
+    if (S.wires.some(w => onSeg(w, jx, jy))) continue;        // 有線經過的交給剪線處理
+    const side = o => Math.sign(hz ? -o.t.ox : -o.t.oy);      // 元件本體在接點的哪一邊 (-1 = lo 側, +1 = hi 側)
+    const loP = list.filter(o => side(o) < 0), hiP = list.filter(o => side(o) > 0);
+    if (!loP.length || !hiP.length) continue;
+    const center = (lo + hi) / 2, pushHi = center >= J;                   // 往放下的那一側推
+    const seed = (pushHi ? hiP : loP).map(o => o.j), grp = new Set(seed), todo = seed.slice();
+    while (todo.length) {                                     // 連同 pin 對 pin 直接相接的元件一起推 (不經過接點 J)
+      const g = todo.pop(), pk = new Set(pinsOf(S.parts[g]).map(t => K(t.x, t.y)).filter(x => x !== k));
+      S.parts.forEach((o, j) => { if (j !== i && !grp.has(j) && pinsOf(o).some(t => pk.has(K(t.x, t.y)))) { grp.add(j); todo.push(j); } });
+    }
+    const dv = pushHi ? len : -len, d2 = hz ? [dv, 0] : [0, dv];
+    const sh = (pushHi ? J - lo : J - hi), d1 = hz ? [sh, 0] : [0, sh];       // 新元件對齊: 一腳落在接點 J
+    p.x += d1[0]; p.y += d1[1];
+    const keys = new Set();
+    grp.forEach(j => pinsOf(S.parts[j]).forEach(t => { keys.add(K(t.x, t.y)); leadEnds(t).forEach(x => keys.add(x)); }));
+    const lst = prepMove(keys, grp);
+    S.wires = applyMove(lst, (x, y) => [x + d2[0], y + d2[1]]);
+    grp.forEach(j => { S.parts[j].x += d2[0]; S.parts[j].y += d2[1]; });
+    return true;
+  }
+  return false;
+}
+function tryInline(i) {
+  const p = S.parts[i], q = pinsOf(p), bx = pbox(p), out = [];
+  let cut = false, blocked = false, shift = null;
+  S.wires.forEach(w => {
+    if (shift || blocked) { out.push(w); return; }
+    const hz = w[1] === w[3], vt = w[0] === w[2];
+    if (hz === vt) { out.push(w); return; }
+    const c = hz ? w[1] : w[0], [L, R] = hz ? [bx[0], bx[2]] : [bx[1], bx[3]], [C0, C1] = hz ? [bx[1], bx[3]] : [bx[0], bx[2]];
+    const a = Math.min(hz ? w[0] : w[1], hz ? w[2] : w[3]), b = Math.max(hz ? w[0] : w[1], hz ? w[2] : w[3]);
+    if (c < C0 || c > C1 || b <= L || a >= R) { out.push(w); return; }
+    const ps = q.filter(t => (hz ? t.y : t.x) === c).map(t => hz ? t.x : t.y).filter(v => v >= Math.min(a, L) && v <= Math.max(b, R)).sort((u, v) => u - v);
+    if (!ps.length) { out.push(w); return; }       // 這條直線上沒有 pin: 只是交叉經過, 不動
+    const mid = (L + R) / 2, lp = ps[0] <= mid ? ps[0] : null, rp = ps[ps.length - 1] >= mid ? ps[ps.length - 1] : null;
+    const ends = [lp == null ? L : lp, rp == null ? R : rp];
+    const along = (x, y) => hz ? x : y, on = (x, y) => (hz ? y === c : x === c);
+    const inCut = (x, y) => on(x, y) && along(x, y) > ends[0] && along(x, y) < ends[1];
+    // 別的元件的 pin 落在要剪的那段裡: 把元件挪過去, 讓最近的 pin 對齊它
+    const pin = S.parts.flatMap((o, j) => j === i ? [] : pinsOf(o)).find(t => inCut(t.x, t.y));
+    if (pin) {
+      const v = along(pin.x, pin.y), mine = [lp, rp].filter(u => u != null).sort((u, z) => Math.abs(u - v) - Math.abs(z - v))[0];
+      if (mine == null) { blocked = true; out.push(w); return; }
+      const dv = v - mine; shift = hz ? [dv, 0] : [0, dv]; out.push(w); return;
+    }
+    // 其他方向的線接在要剪的那段中間 (T 型接點): 不動, 免得斷掉
+    const sameLine = o => hz ? (o[1] === c && o[3] === c) : (o[0] === c && o[2] === c);
+    if (S.wires.some(o => !sameLine(o) && (inCut(o[0], o[1]) || inCut(o[2], o[3])))) { blocked = true; out.push(w); return; }
+    const seg = (u, v) => hz ? [u, c, v, c] : [c, u, c, v];
+    cut = true;
+    if (a < ends[0]) out.push(seg(a, ends[0]));
+    if (b > ends[1]) out.push(seg(ends[1], b));
+  });
+  return {cut, blocked, shift, out};
+}
+function transformParts(ids, change) {      // 旋轉 / 鏡像 (相連的線跟著)
+  ids.forEach(i => {
+    const p = S.parts[i], old = pinsOf(p), onL = old.map(q => leadEnds(q).map(k => { const [x, y] = UK(k); return [k, Math.hypot(x - q.x, y - q.y)]; }));
+    change(p);
+    const nw = pinsOf(p), map = new Map();
+    old.forEach((q, j) => map.set(K(q.x, q.y), [nw[j].x, nw[j].y]));
+    nw.forEach((q, j) => onL[j].forEach(([k, d]) => {      // 接在引線上的線: 跟著移到新引線上同樣距離的位置
+      const len = Math.hypot(q.lx - q.x, q.ly - q.y) || 1, t = Math.min(d, len) / len;
+      map.set(k, [Math.round((q.x + (q.lx - q.x) * t) * 2) / 2, Math.round((q.y + (q.ly - q.y) * t) * 2) / 2]);
+    }));
+    const list = prepMove(new Set(map.keys()), new Set([i]));
+    S.wires = applyMove(list, (x, y) => map.get(K(x, y)) || [x, y]);
+  });
+  cleanup();
+}
+
+// ---------------------------------------------------------------- 連線分析 / netlist
+function analyze() {
+  const par = new Map();
+  const f = k => { if (!par.has(k)) par.set(k, k); while (par.get(k) !== k) { par.set(k, par.get(par.get(k))); k = par.get(k); } return k; };
+  const uni = (a, b) => { a = f(a); b = f(b); if (a !== b) par.set(a, b); };
+  const P = S.parts.map(pinsOf), pts = [];
+  P.forEach(ps => ps.forEach(q => { f(K(q.x, q.y)); pts.push([q.x, q.y]); }));
+  S.wires.forEach(w => { uni(K(w[0], w[1]), K(w[2], w[3])); pts.push([w[0], w[1]], [w[2], w[3]]); });
+  S.wires.forEach(w => pts.forEach(([x, y]) => { if (onSeg(w, x, y, true)) uni(K(x, y), K(w[0], w[1])); }));
+  P.forEach(ps => ps.forEach(q => S.wires.forEach(w => [[w[0], w[1]], [w[2], w[3]]].forEach(([x, y]) => { if (onLead(q, x, y)) uni(K(x, y), K(q.x, q.y)); }))));
+  return {f, P};
+}
+function buildNetlist() {
+  const {f, P} = analyze(), warn = [], nm = new Map(), o = S.opt;
+  const kindOf = p => lib(p).kind;
+  const gp = S.parts.find(p => kindOf(p) === 'G');
+  const gndName = gp ? (san(gp.p.name) || '0') : '0';
+  const vddNames = [];
+  S.parts.forEach((p, i) => {
+    const kd = kindOf(p), pri = {G: 4, P: 3, T: 2, N: 1}[kd];
+    if (!pri) return;
+    const n = san(p.p.name) || (kd === 'G' ? '0' : '');
+    if (!n) return;
+    if (kd === 'P' && !vddNames.includes(n)) vddNames.push(n);
+    const r = f(K(P[i][0].x, P[i][0].y)), cur = nm.get(r);
+    if (!cur || pri > cur.pri) { if (cur && cur.n !== n) warn.push(`同一條線同時叫 ${cur.n} 和 ${n} (用 ${n})`); nm.set(r, {n, pri}); }
+    else if (cur.n !== n) warn.push(`同一條線同時叫 ${cur.n} 和 ${n} (用 ${cur.n})`);
+  });
+  // 同名 = 同一個 node
+  const byName = new Map();
+  for (const [r, v] of nm) { const k = v.n.toLowerCase(); if (byName.has(k)) { const r2 = byName.get(k); if (r2 !== r) { nm.delete(r); } } else byName.set(k, r); }
+  const alias = new Map(); // 被合併的 root -> 名稱
+  S.parts.forEach((p, i) => { const kd = kindOf(p); if (!'GPTN'.includes(kd)) return; const n = san(p.p.name) || (kd === 'G' ? '0' : ''); const r = f(K(P[i][0].x, P[i][0].y)); if (n && !nm.has(r) && !alias.has(r)) alias.set(r, n); });
+  const used = new Set([...nm.values()].map(v => v.n.toLowerCase()).concat([...alias.values()].map(s => s.toLowerCase())));
+  let k = 1;
+  const netOf = (x, y) => {
+    const r = f(K(x, y));
+    if (alias.has(r)) return alias.get(r);
+    if (!nm.has(r)) { while (used.has('n' + k)) k++; nm.set(r, {n: 'n' + k, pri: 0}); used.add('n' + k); }
+    return nm.get(r).n;
+  };
+  // 每條 net 接了幾個 pin / 有沒有線
+  const cnt = new Map(), who = new Map(), hasW = new Set();
+  P.forEach((ps, i) => ps.forEach(q => { const r = f(K(q.x, q.y)); cnt.set(r, (cnt.get(r) || 0) + 1); if (!who.has(r)) who.set(r, (S.parts[i].p.name || lib(S.parts[i]).label) + '.' + q.n); }));
+  S.wires.forEach(w => hasW.add(f(K(w[0], w[1]))));
+  const lines = [], names = new Set();
+  S.parts.forEach((p, i) => {
+    const L = lib(p), q = p.p;
+    if ('GPTN'.includes(L.kind)) return;
+    let n = san(q.name) || L.prefix;
+    if (n[0].toUpperCase() !== L.prefix && !(L.kind === 'M' && /^x/i.test(n))) n = L.prefix + n;   // xm1 … = 呼叫 PDK 的 MOS subckt, 保留
+    const n0 = n; let c = 2;
+    while (names.has(n.toLowerCase())) n = n0 + '_' + (c++);
+    if (n !== n0) warn.push(`名稱重複: ${n0} 改成 ${n}`);
+    names.add(n.toLowerCase());
+    P[i].forEach(pp => { const r = f(K(pp.x, pp.y)); if (cnt.get(r) === 1 && !hasW.has(r)) warn.push(`${n} 的 ${pp.n} 沒有接線`); });
+    const N = P[i].map(pp => netOf(pp.x, pp.y));
+    if (N.length === 2 && N[0] === N[1] && 'RCLDVI'.includes(L.kind)) warn.push(`${n} 兩端接在同一個 net (${N[0]}), 被線短路了`);
+    if (L.kind === 'M') {
+      let b = san(q.bulk);
+      if (!b) { b = L.pol === 'p' ? (vddNames[0] || 'vdd') : gndName; if (L.pol === 'p' && !vddNames.length) warn.push(`${n} (PMOS) 的 bulk 預設接 vdd, 但圖上沒有 VDD`); }
+      lines.push(`${n} ${N[0]} ${N[1]} ${N[2]} ${b} ${san(q.model) || (L.pol === 'p' ? 'pch' : 'nch')}` +
+                 (q.w ? ` W=${san(q.w)}` : '') + (q.l ? ` L=${san(q.l)}` : '') + (q.extra ? ' ' + q.extra.trim() : ''));
+    } else if (L.kind === 'Q') lines.push(`${n} ${N[0]} ${N[1]} ${N[2]} ${san(q.model)}`);
+    else if (L.kind === 'D') lines.push(`${n} ${N[0]} ${N[1]} ${san(q.model)}`);
+    else if (L.kind === 'E') lines.push(`${n} ${N[0]} ${gndName} ${N[1]} ${N[2]} ${String(q.value).trim()}`);
+    else if (L.kind === 'X') lines.push(`${n} ${L.order.map(o => typeof o === 'number' ? N[o] : o).join(' ')} ${String(q.tail || '').trim()}`.trim());
+    else lines.push(`${n} ${N[0]} ${N[1]} ${String(q.value).trim()}`);
+  });
+  for (const [r, c] of cnt) if (c === 1 && hasW.has(r) && !(nm.get(r) && nm.get(r).pri > 0) && !alias.has(r)) warn.push(`線只接到一個 pin: ${who.get(r)}`);
+  const title = san(o.name) || 'mycell', out = [`* ${title}  (由 hspice2sch 畫圖產生)`];
+  if (!lines.length) return {text: out.concat(['* (還沒有元件)']).join('\n'), warn};
+  if (o.mode === 'subckt') {
+    const ports = [], add = n => { if (n && n !== '0' && !ports.includes(n)) ports.push(n); };
+    const fixed = san(o.ports) ? String(o.ports).trim().split(/[\s,]+/) : [];
+    if (fixed.length) {      // 指定腳位順序 (從 netlist 匯入時保留原本順序)
+      const all = new Set(S.parts.map((p, i) => 'GPTN'.includes(kindOf(p)) ? netOf(P[i][0].x, P[i][0].y) : null).filter(Boolean));
+      lines.forEach(l => l.split(/\s+/).forEach(t => all.add(t)));
+      fixed.forEach(n => { if (all.has(n)) add(n); else warn.push(`腳位 ${n} 在圖上找不到`); });
+    }
+    ['in', 'inout', 'out'].forEach(d => S.parts.forEach((p, i) => { if (kindOf(p) === 'T' && (p.p.dir || 'in') === d) { const n = netOf(P[i][0].x, P[i][0].y); if (fixed.length && !ports.includes(n)) warn.push(`port ${n} 不在指定的腳位順序裡, 加在最後`); add(n); } }));
+    if (o.pp && !fixed.length) { vddNames.forEach(add); if (gp) add(gndName); }
+    if (!ports.length) warn.push('.subckt 沒有任何腳位: 請放「輸入/輸出 port」');
+    out.push(`.subckt ${title} ${ports.join(' ')}`.trim(), ...lines, `.ends ${title}`);
+    if (o.extra.trim()) out.push(o.extra.trim());
+  } else {
+    out.push(...lines);
+    if (o.vs) vddNames.forEach(v => {
+      const has = S.parts.some((p, i) => kindOf(p) === 'V' && P[i].some(q => netOf(q.x, q.y) === v));
+      if (!has) { const pp = S.parts.find(p => kindOf(p) === 'P' && san(p.p.name) === v); out.push(`V${v} ${v} ${gndName} DC ${san(pp.p.volt) || '1.8'}`); }
+    });
+    if (o.extra.trim()) out.push(o.extra.trim());
+    out.push('.end');
+  }
+  return {text: out.join('\n'), warn};
+}
+function updateNetlist() {
+  const r = buildNetlist();
+  $('nl').textContent = r.text;
+  $('warn').textContent = r.warn.length ? '⚠ ' + [...new Set(r.warn)].join('\n⚠ ') : '';
+  $('w-pp').style.display = S.opt.mode === 'subckt' && !san(S.opt.ports) ? '' : 'none';
+  $('w-po').style.display = S.opt.mode === 'subckt' ? '' : 'none';
+  $('w-vs').style.display = S.opt.mode === 'top' ? '' : 'none';
+}
+
+// ---------------------------------------------------------------- 繪圖
+function subName(n, kind) {
+  if (!n) return '';
+  let h = n[0].toUpperCase(), r = n.slice(1);
+  // 畫圖頁顯示真正的名稱 (跟屬性欄、netlist 一致); 課本的 Q 寫法只用在轉出的原理圖
+  return r ? esc(h) + `<tspan class="sub" dy="3.5">${esc(r.toUpperCase())}</tspan>` : esc(h);
+}
+function pwrText(n) {
+  if (/^v(dd|cc|ss|ee|pp)/i.test(n)) return 'V' + `<tspan class="sub" dy="3.5">${esc(n.slice(1).replace(/!$/, '').toUpperCase())}</tspan>`;
+  return esc(n.toUpperCase());
+}
+const text = (c, x, y, a, s) => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${s}</text>`;
+function ptxt(p, ox, oy) {
+  const [x, y] = tf(p, ox, oy), dx = x - p.x, dy = y - p.y;
+  if (Math.abs(dx) < 3) return [x, dy > 0 ? y + 11 : y, 'middle'];
+  return [x, y, dx > 0 ? 'start' : 'end'];
+}
+function partSvg(p, i) {
+  const L = lib(p), q = p.p;
+  let s = `<g transform="translate(${p.x},${p.y}) scale(${p.sx},1) rotate(${p.rot})">${L.svg}</g>`;
+  let t = '';
+  if (L.kind === 'G') {
+    if (!/^(0|gnd!?|vss!?|ground)$/i.test(q.name || '0')) { const [x, y, a] = ptxt(p, 14, 20); t += text('tpw', x, y, a, esc(q.name)); }
+  } else if (L.kind === 'P') {
+    const [x, y, a] = ptxt(p, L.lab[0], L.lab[1]); t += text('tpw', x, y, BOOK === 'razavi' ? 'start' : a, pwrText(q.name || 'vdd'));
+  } else if (L.kind === 'T') {
+    let x, y, a;
+    const w = S.wires.find(w => (w[0] === p.x && w[1] === p.y) || (w[2] === p.x && w[3] === p.y));
+    if (w) {     // 文字放在線的反方向
+      const ox = w[0] === p.x && w[1] === p.y ? w[2] : w[0], oy = w[0] === p.x && w[1] === p.y ? w[3] : w[1];
+      const ux = Math.sign(p.x - ox), uy = Math.sign(p.y - oy);
+      x = p.x + ux * 8; y = p.y + uy * 8; a = ux > 0 ? 'start' : (ux < 0 ? 'end' : 'middle');
+      if (a === 'middle' && uy > 0) y += 11;
+    } else [x, y, a] = ptxt(p, -8, 0);
+    t += text('tport', x, a === 'middle' ? y : y + 5, a, esc(q.name));
+  } else if (L.kind === 'N') {
+    t += text('tnode', p.x + 3, p.y - 5, 'start', esc(q.name));
+  } else {
+    const [x, y, a] = ptxt(p, L.lab[0], L.lab[1]);
+    t += text('tn', x, y, a, subName(q.name, L.kind));
+    if (S.opt.wl) {
+      const v = L.kind === 'M' ? `${q.w}/${q.l}` : (q.value || q.model || q.tail || '');
+      if (v) t += text('tv', x, y + 14, a, esc(v));
+    }
+  }
+  if (!t) return s;
+  const o = p.lo || [0, 0];
+  return s + `<g class="lab"${i == null ? '' : ` data-lab="${i}"`}${o[0] || o[1] ? ` transform="translate(${o[0]},${o[1]})"` : ''}>${t}</g>`;
+}
+function marks() {
+  const deg = new Map(), inc = (k, n = 1) => deg.set(k, (deg.get(k) || 0) + n);
+  S.parts.forEach(p => pinsOf(p).forEach(q => inc(K(q.x, q.y))));
+  S.wires.forEach(w => { inc(K(w[0], w[1])); inc(K(w[2], w[3])); });
+  [...deg.keys()].forEach(k => { const [x, y] = UK(k); S.wires.forEach(w => { if (onSeg(w, x, y, true)) inc(k, 2); }); });
+  // 黑點: 同一點有 3 個以上不同方向的分支才畫 (直線接續、轉角、標籤都不算)
+  const br = new Map(), add = (k, d) => { if (!br.has(k)) br.set(k, new Set()); br.get(k).add(d); };
+  const dir = (dx, dy) => ['r', 'dr', 'd', 'dl', 'l', 'ul', 'u', 'ur'][(Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8];   // 8 個方向 (45 度的 pin 是斜的)
+  S.wires.forEach(w => {
+    if (w[0] === w[2] && w[1] === w[3]) return;
+    add(K(w[0], w[1]), dir(w[2] - w[0], w[3] - w[1])); add(K(w[2], w[3]), dir(w[0] - w[2], w[1] - w[3]));
+  });
+  S.parts.forEach(p => { if (lib(p).kind !== 'N') pinsOf(p).forEach(q => add(K(q.x, q.y), dir(-q.ox, -q.oy))); });
+  [...br.keys()].forEach(k => { const [x, y] = UK(k); S.wires.forEach(w => { if (onSeg(w, x, y, true)) { add(k, dir(w[2] - w[0], w[3] - w[1])); add(k, dir(w[0] - w[2], w[1] - w[3])); } }); });
+  const viaLead = new Set();
+  S.parts.forEach(p => pinsOf(p).forEach(q => [...br.keys()].forEach(k => { const [x, y] = UK(k); if (onLead(q, x, y)) { add(k, dir(q.ox, q.oy)); add(k, dir(-q.ox, -q.oy)); viaLead.add(K(q.x, q.y)); } })));
+  const dots = [], nc = [];
+  br.forEach((d, k) => { if (d.size >= 3) dots.push(UK(k)); });
+  S.parts.forEach(p => pinsOf(p).forEach(q => { if (deg.get(K(q.x, q.y)) === 1 && !viaLead.has(K(q.x, q.y))) nc.push([q.x, q.y]); }));
+  return {dots, nc};
+}
+function bounds() {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  const ext = (a, b, c, d) => { x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d); };
+  S.parts.forEach(p => { const b = pbox(p); ext(b[0] - 40, b[1] - 20, b[2] + 60, b[3] + 24); });
+  S.wires.forEach(w => ext(Math.min(w[0], w[2]), Math.min(w[1], w[3]), Math.max(w[0], w[2]), Math.max(w[1], w[3])));
+  return x0 > x1 ? [0, 0, 200, 100] : [x0 - 10, y0 - 10, x1 + 10, y1 + 10];
+}
+function body(clean) {
+  const g = [];
+  S.wires.forEach((w, i) => {
+    g.push(`<line class="w" x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`);
+    if (!clean) {
+      if (sel.w.has(i)) g.push(`<line class="wsel" x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`);
+      g.push(`<line class="whit" data-w="${i}" x1="${w[0]}" y1="${w[1]}" x2="${w[2]}" y2="${w[3]}"/>`);
+    }
+  });
+  S.parts.forEach((p, i) => {
+    const b = pbox(p);
+    g.push(clean ? partSvg(p) : `<g class="part" data-p="${i}"><rect class="hit" x="${b[0] - 3}" y="${b[1] - 3}" width="${b[2] - b[0] + 6}" height="${b[3] - b[1] + 6}"/>${partSvg(p, i)}</g>`);
+    if (!clean && sel.p.has(i)) g.push(`<rect class="sel" x="${b[0] - 5}" y="${b[1] - 5}" width="${b[2] - b[0] + 10}" height="${b[3] - b[1] + 10}"/>`);
+  });
+  const m = marks();
+  m.dots.forEach(([x, y]) => g.push(`<circle cx="${x}" cy="${y}" r="3" fill="#111"/>`));
+  if (!clean) m.nc.forEach(([x, y]) => g.push(`<circle class="nc" cx="${x}" cy="${y}" r="3.5"/>`));
+  return g.join('');
+}
+function render() {
+  const g = [];
+  g.push(`<defs><pattern id="gp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="0.6" cy="0.6" r="0.7" fill="#c5cad3"/></pattern></defs>`);
+  g.push(`<rect id="bg" width="${W}" height="${H}" fill="${S.opt.grid ? 'url(#gp)' : '#fff'}"/>`);
+  g.push(body(false));
+  if (mode === 'place' && placeKey) g.push(`<g class="ghost">${partSvg(Object.assign({key: placeKey, p: LK[placeKey].props}, ghost))}</g>`);
+  if (mode === 'wire') {
+    const sp = snapPoint(mouse);
+    if (wireStart) route(wireStart, sp).forEach(s => g.push(`<line class="prev" x1="${s[0]}" y1="${s[1]}" x2="${s[2]}" y2="${s[3]}"/>`));
+    g.push(`<circle cx="${sp.x}" cy="${sp.y}" r="${sp.c ? 5 : 3}" fill="none" stroke="${sp.c ? '#1a7f37' : '#1f6feb'}" stroke-width="1.5"/>`);
+  }
+  if (drag && drag.kind === 'band') {
+    const x = Math.min(drag.x0, drag.x1), y = Math.min(drag.y0, drag.y1);
+    g.push(`<rect class="band" x="${x}" y="${y}" width="${Math.abs(drag.x1 - drag.x0)}" height="${Math.abs(drag.y1 - drag.y0)}"/>`);
+  }
+  cv.innerHTML = g.join('');
+  cv.setAttribute('width', W * zoom); cv.setAttribute('height', H * zoom); cv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  cv.style.cursor = mode === 'wire' ? 'crosshair' : (mode === 'place' ? 'copy' : 'default');
+  status();
+}
+function status() {
+  const bn = {h: '先橫', v: '先直', d: '45° 斜線'}[bend];
+  const hint = mode === 'wire' ? (wireStart ? `[${bn}] 點轉折點或終點 · 空白鍵切換 先橫 / 先直 / 45° · 雙擊 / Esc 結束` : `[${bn}] 點起點 (pin、線或空白處) · 空白鍵切換 先橫 / 先直 / 45°`)
+    : mode === 'place' ? '點一下放置 · R 旋轉' + (ROT45.has(placeKey) ? ' · E 轉 45°' : '') + ' · F 鏡像 · Esc 結束'
+    : sel.p.size || sel.w.size ? `已選 ${sel.p.size} 個元件 ${sel.w.size} 條線 · 拖曳移動 · R 旋轉 · Delete 刪除` : '點選或框選 · 拖曳名稱文字可移動位置';
+  $('st-mode').textContent = mode === 'wire' ? '畫線' : mode === 'place' ? '放置 ' + (LK[placeKey] ? LK[placeKey].label : '') : '選取';
+  $('st-hint').textContent = hint;
+  const n = S.parts.filter(p => !'GPTN'.includes(lib(p).kind)).length;
+  $('st-count').textContent = `${n} 個元件 · ${S.wires.length} 條線`;
+  $('zv').textContent = Math.round(zoom * 100) + '%';
+}
+
+// ---------------------------------------------------------------- 畫線
+const near = (v, a) => wireStart && Math.abs(v - wireStart[a]) < 6;    // 落在線 / 引線中間時對齊起點 (起點在 45 度 pin 上不出現小折線)
+function snapPoint(m) {
+  let best = null, bd = 10;
+  S.parts.forEach(p => pinsOf(p).forEach(q => { const d = Math.hypot(q.x - m.x, q.y - m.y); if (d < bd) { bd = d; best = {x: q.x, y: q.y, c: true, h: q.h, dg: Math.abs(Math.abs(q.ox) - Math.abs(q.oy)) < 0.1}; } }));
+  S.wires.forEach(w => [[w[0], w[1]], [w[2], w[3]]].forEach(([x, y]) => { const d = Math.hypot(x - m.x, y - m.y); if (d < bd) { bd = d; best = {x, y, c: true}; } }));
+  if (best) return best;
+  for (const p of S.parts) for (const q of pinsOf(p)) {      // 引線上 (水平 / 垂直的)
+    if (q.ly === q.y && Math.abs(m.y - q.y) < 6) { let x = snap(m.x); if (near(x, 'x') && onLead(q, wireStart.x, q.y)) x = wireStart.x; if (onLead(q, x, q.y)) return {x, y: q.y, c: true}; }
+    if (q.lx === q.x && Math.abs(m.x - q.x) < 6) { let y = snap(m.y); if (near(y, 'y') && onLead(q, q.x, wireStart.y)) y = wireStart.y; if (onLead(q, q.x, y)) return {x: q.x, y, c: true}; }
+  }
+  for (const w of S.wires) {
+    if (isDiag(w)) {      // 斜線中間
+      const sg = (w[3] - w[1]) / (w[2] - w[0]), x = snap((m.x + (m.y - w[1]) * sg + w[0] * sg * sg) / (1 + sg * sg)), y = w[1] + (x - w[0]) * sg;
+      if (Math.hypot(x - m.x, y - m.y) < 8 && onSeg(w, x, y, true)) return {x, y, c: true};
+      continue;
+    }
+    if (w[1] === w[3] && Math.abs(m.y - w[1]) < 6) { let x = snap(m.x); if (near(x, 'x') && onSeg(w, wireStart.x, w[1], true)) x = wireStart.x; if (onSeg(w, x, w[1], true)) return {x, y: w[1], c: true}; }
+    if (w[0] === w[2] && Math.abs(m.x - w[0]) < 6) { let y = snap(m.y); if (near(y, 'y') && onSeg(w, w[0], wireStart.y, true)) y = wireStart.y; if (onSeg(w, w[0], y, true)) return {x: w[0], y, c: true}; }
+  }
+  let x = snap(m.x), y = snap(m.y);
+  if (wireStart) {      // 起點不在格點上 (45 度的 pin): 對齊起點, 不要出現小折線
+    if (Math.abs(x - wireStart.x) < 6) x = wireStart.x;
+    if (Math.abs(y - wireStart.y) < 6) y = wireStart.y;
+  }
+  return {x, y, c: false};
+}
+function route(a, b) {
+  if (a.x === b.x || a.y === b.y) return [[a.x, a.y, b.x, b.y]];
+  if (bend === 'd') {      // 45 度: 先走斜線, 剩下的走直線
+    const dx = b.x - a.x, dy = b.y - a.y, m = Math.min(Math.abs(dx), Math.abs(dy));
+    const c = [a.x + Math.sign(dx) * m, a.y + Math.sign(dy) * m];
+    return c[0] === b.x && c[1] === b.y ? [[a.x, a.y, b.x, b.y]] : [[a.x, a.y, c[0], c[1]], [c[0], c[1], b.x, b.y]];
+  }
+  const c = bend === 'h' ? [b.x, a.y] : [a.x, b.y];
+  return [[a.x, a.y, c[0], c[1]], [c[0], c[1], b.x, b.y]];
+}
+function wireClick(m) {
+  const p = snapPoint(m);
+  if (!wireStart) { wireStart = p; if (!bendSet && p.h !== undefined) bend = p.dg ? 'd' : (p.h ? 'h' : 'v'); render(); return; }
+  if (p.x === wireStart.x && p.y === wireStart.y) { wireStart = null; render(); return; }
+  push();
+  const segs = route(wireStart, p), last = segs[segs.length - 1];
+  segs.forEach(s => { if (!(s[0] === s[2] && s[1] === s[3])) S.wires.push(s); });
+  bendSet = false;
+  if (p.c) wireStart = null;
+  else { bend = last[1] === last[3] ? 'v' : 'h'; wireStart = {x: p.x, y: p.y}; }   // 下一段先轉 90 度
+  cleanup(); clearSel(); commit();
+}
+
+// ---------------------------------------------------------------- 滑鼠
+function mpos(e) { const r = cv.getBoundingClientRect(); return {x: (e.clientX - r.left) / zoom, y: (e.clientY - r.top) / zoom}; }
+cv.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  const m = mpos(e); mouse = m;
+  if (mode === 'place') {
+    push(); S.parts.push(newPart(placeKey, snap(m.x), snap(m.y), ghost.rot, ghost.sx));
+    if (insertInline(S.parts.length - 1)) cleanup();
+    clearSel(); sel.p.add(S.parts.length - 1); commit(); return;
+  }
+  if (mode === 'wire') { wireClick(m); return; }
+  const le = e.target.closest('[data-lab]');
+  if (le && !e.shiftKey) {      // 拖名稱文字: 只移動文字位置
+    const i = +le.dataset.lab, p = S.parts[i];
+    clearSel(); sel.p.add(i);
+    drag = {kind: 'lab', i, m0: m, o0: (p.lo || [0, 0]).slice(), before: JSON.stringify(S), moved: false};
+    render(); showProps(); return;
+  }
+  const pe = e.target.closest('[data-p]'), we = e.target.closest('[data-w]');
+  if (pe || we) {
+    const isP = !!pe, i = +(isP ? pe.dataset.p : we.dataset.w), set = isP ? sel.p : sel.w;
+    if (e.shiftKey) { set.has(i) ? set.delete(i) : set.add(i); render(); showProps(); return; }
+    if (!set.has(i)) { clearSel(); (isP ? sel.p : sel.w).add(i); }
+    const keys = new Set();
+    sel.p.forEach(j => pinsOf(S.parts[j]).forEach(q => { keys.add(K(q.x, q.y)); leadEnds(q).forEach(k => keys.add(k)); }));
+    sel.w.forEach(j => { const w = S.wires[j]; keys.add(K(w[0], w[1])); keys.add(K(w[2], w[3])); });
+    let axis = null;
+    if (!sel.p.size && sel.w.size === 1) { const w = S.wires[[...sel.w][0]]; axis = isDiag(w) ? null : (w[1] === w[3] ? 'y' : 'x'); }
+    drag = {kind: 'move', m0: m, before: JSON.stringify(S), parts: [...sel.p].map(j => [j, S.parts[j].x, S.parts[j].y]),
+            list: prepMove(keys, sel.p), axis, moved: false};
+  } else {
+    if (!e.shiftKey) clearSel();
+    drag = {kind: 'band', x0: m.x, y0: m.y, x1: m.x, y1: m.y};
+  }
+  render(); showProps();
+});
+window.addEventListener('mousemove', e => {
+  const m = mpos(e); mouse = m;
+  if (mode === 'place') { ghost.x = snap(m.x); ghost.y = snap(m.y); render(); return; }
+  if (mode === 'wire') { render(); return; }
+  if (!drag) return;
+  if (drag.kind === 'band') { drag.x1 = m.x; drag.y1 = m.y; render(); return; }
+  if (drag.kind === 'lab') {
+    const dx = Math.round(m.x - drag.m0.x), dy = Math.round(m.y - drag.m0.y);
+    if (!dx && !dy && !drag.moved) return;
+    drag.moved = true; S.parts[drag.i].lo = [drag.o0[0] + dx, drag.o0[1] + dy]; render(); return;
+  }
+  let dx = snap(m.x - drag.m0.x), dy = snap(m.y - drag.m0.y);
+  if (drag.axis === 'y') dx = 0;
+  if (drag.axis === 'x') dy = 0;
+  if (!dx && !dy && !drag.moved) return;
+  drag.moved = true;
+  drag.parts.forEach(([j, x, y]) => { S.parts[j].x = x + dx; S.parts[j].y = y + dy; });
+  S.wires = applyMove(drag.list, (x, y) => [x + dx, y + dy]);
+  render();
+});
+window.addEventListener('mouseup', () => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.kind === 'band') {
+    const x0 = Math.min(d.x0, d.x1), x1 = Math.max(d.x0, d.x1), y0 = Math.min(d.y0, d.y1), y1 = Math.max(d.y0, d.y1);
+    if (x1 - x0 > 3 || y1 - y0 > 3) {
+      S.parts.forEach((p, i) => { const b = pbox(p); if (b[0] >= x0 && b[2] <= x1 && b[1] >= y0 && b[3] <= y1) sel.p.add(i); });
+      S.wires.forEach((w, i) => { if ([w[0], w[2]].every(x => x >= x0 && x <= x1) && [w[1], w[3]].every(y => y >= y0 && y <= y1)) sel.w.add(i); });
+    }
+    render(); showProps(); return;
+  }
+  if (d.kind === 'lab') { if (d.moved) { undo.push(d.before); redo = []; commit(); } return; }
+  if (d.moved) { undo.push(d.before); redo = []; d.parts.forEach(([j]) => insertInline(j)); cleanup(); sel.w = new Set(); commit(); }
+});
+cv.addEventListener('dblclick', e => {
+  if (mode === 'wire') { wireStart = null; bendSet = false; render(); return; }
+  const pe = e.target.closest('[data-p]');
+  if (pe) { clearSel(); sel.p.add(+pe.dataset.p); render(); showProps(); const f = document.querySelector('#props input'); if (f) { f.focus(); f.select(); } }
+});
+cv.addEventListener('contextmenu', e => { if (mode !== 'sel') { e.preventDefault(); if (mode === 'wire' && wireStart) { wireStart = null; render(); } else setMode('sel'); } });
+
+// ---------------------------------------------------------------- 指令
+function setMode(m, key) {
+  mode = m; placeKey = key || null; wireStart = null; bendSet = false;
+  if (m === 'place') { ghost.rot = 0; ghost.sx = 1; ghost.x = -999; }
+  document.querySelectorAll('#pal button').forEach(b => b.classList.toggle('on', m === 'place' && b.dataset.key === key));
+  $('m-sel').classList.toggle('on', m === 'sel'); $('m-wire').classList.toggle('on', m === 'wire');
+  render();
+}
+function doRotate(step = 90) {
+  if (mode === 'place') {
+    if (step === 45 && !ROT45.has(placeKey)) { flash('只有兩腳元件 (R / C / L / D / 電源) 可轉 45°'); return; }
+    ghost.rot = (ghost.rot + step) % 360; render(); return;
+  }
+  if (!sel.p.size) return;
+  let ids = [...sel.p];
+  if (step === 45) { ids = ids.filter(i => ROT45.has(S.parts[i].key)); if (!ids.length) { flash('只有兩腳元件 (R / C / L / D / 電源) 可轉 45°'); return; } }
+  push(); transformParts(ids, p => { p.rot = (p.rot + step) % 360; delete p.lo; }); sel.w = new Set(); commit();
+}
+function doFlip() {
+  if (mode === 'place') { ghost.sx = -ghost.sx; render(); return; }
+  if (!sel.p.size) return;
+  push(); transformParts([...sel.p], p => { p.sx = -p.sx; delete p.lo; }); sel.w = new Set(); commit();
+}
+function doDelete() {
+  if (!sel.p.size && !sel.w.size) return;
+  push();
+  S.parts = S.parts.filter((_, i) => !sel.p.has(i));
+  S.wires = S.wires.filter((_, i) => !sel.w.has(i));
+  clearSel(); cleanup(); commit();
+}
+function copySel() {
+  if (!sel.p.size && !sel.w.size) return false;
+  clip = {parts: [...sel.p].map(i => clone(S.parts[i])), wires: [...sel.w].map(i => S.wires[i].slice())};
+  return true;
+}
+function paste() {
+  if (!clip) return;
+  push(); clearSel();
+  clip.parts.forEach(p => {
+    const q = clone(p); q.x += 40; q.y += 40;
+    const L = lib(q);
+    if (L.prefix) q.p.name = nextName(L.prefix);
+    S.parts.push(q); sel.p.add(S.parts.length - 1);
+  });
+  clip.wires.forEach(w => { S.wires.push([w[0] + 40, w[1] + 40, w[2] + 40, w[3] + 40]); });
+  clip = {parts: clip.parts.map(p => Object.assign(clone(p), {x: p.x + 40, y: p.y + 40})), wires: clip.wires.map(w => [w[0] + 40, w[1] + 40, w[2] + 40, w[3] + 40])};
+  cleanup(); commit();
+}
+function doUndo() { if (!undo.length) return; redo.push(JSON.stringify(S)); S = JSON.parse(undo.pop()); clearSel(); syncOpts(); commit(); }
+function doRedo() { if (!redo.length) return; undo.push(JSON.stringify(S)); S = JSON.parse(redo.pop()); clearSel(); syncOpts(); commit(); }
+function updBtns() {
+  $('b-undo').disabled = !undo.length; $('b-redo').disabled = !redo.length;
+  const any = sel.p.size || sel.w.size;
+  $('b-del').disabled = !any; $('b-dup').disabled = !any;
+  $('b-rot').disabled = !(sel.p.size || mode === 'place'); $('b-flip').disabled = $('b-rot').disabled; $('b-rot45').disabled = $('b-rot').disabled;
+}
+document.addEventListener('keydown', e => {
+  const t = e.target.tagName;
+  if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+  const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+  if (mod && k === 'y') { e.preventDefault(); doRedo(); return; }
+  if (mod && k === 'c') { if (copySel()) { e.preventDefault(); flash('已複製'); } return; }
+  if (mod && k === 'v') { e.preventDefault(); paste(); return; }
+  if (mod && k === 'd') { e.preventDefault(); if (copySel()) paste(); return; }
+  if (mod) return;
+  if (k === 'escape') { if (mode === 'wire' && wireStart) { wireStart = null; render(); } else if (mode !== 'sel') setMode('sel'); else { clearSel(); render(); showProps(); } updBtns(); }
+  else if (k === 'w') setMode('wire');
+  else if (k === 'v') setMode('sel');
+  else if (k === 'r') doRotate(e.shiftKey ? 45 : 90);
+  else if (k === 'e') doRotate(45);
+  else if (k === 'f') doFlip();
+  else if (k === 's') doSize([...sel.p]);
+  else if (k === 'delete' || k === 'backspace') { e.preventDefault(); doDelete(); }
+  else if (k === ' ' && mode === 'wire') { e.preventDefault(); bend = {h: 'v', v: 'd', d: 'h'}[bend]; bendSet = true; render(); }
+});
+
+// ---------------------------------------------------------------- 屬性面板
+const FIELDS = {
+  M: [['name', '名稱'], ['model', 'model'], ['w', 'W'], ['l', 'L'], ['bulk', 'bulk (空白=自動)'], ['extra', '其他 (m=2 …)']],
+  Q: [['name', '名稱'], ['model', 'model']], D: [['name', '名稱'], ['model', 'model']],
+  R: [['name', '名稱'], ['value', '阻值']], C: [['name', '名稱'], ['value', '電容值']], L: [['name', '名稱'], ['value', '電感值']],
+  V: [['name', '名稱'], ['value', '值 (DC / PULSE / SIN …)']], I: [['name', '名稱'], ['value', '值 (DC …)']],
+  E: [['name', '名稱'], ['value', '增益']], X: [['name', '名稱'], ['tail', 'node 之後的內容 (subckt 名 / model / 參數)']],
+  P: [['name', '電源名稱'], ['volt', '電壓 (頂層自動加電源)']], G: [['name', '名稱 (0 = 全域地)']],
+  T: [['name', 'port 名稱'], ['dir', '方向']], N: [['name', 'net 名稱']],
+};
+function showProps() {
+  const box = $('props');
+  updBtns();
+  [...sel.p].forEach(i => { if (!S.parts[i]) sel.p.delete(i); });
+  [...sel.w].forEach(i => { if (!S.wires[i]) sel.w.delete(i); });
+  if (sel.p.size !== 1) { box.innerHTML = `<div class="none">${sel.p.size ? '已選 ' + sel.p.size + ' 個元件' : '(點選一個元件)'}</div>`; return; }
+  const i = [...sel.p][0], p = S.parts[i], L = lib(p);
+  const sz = SIZE[p.key] ? `<div class="row"><span>大小</span><div class="grp"><button data-sz="0" class="${p.key.endsWith('_s') ? '' : 'on'}">標準</button><button data-sz="1" class="${p.key.endsWith('_s') ? 'on' : ''}">小</button></div><span style="width:auto;color:var(--mute)">S 鍵切換</span></div>` : '';
+  box.innerHTML = `<div class="row"><span>種類</span><b>${esc(L.label)}</b></div>` + sz + FIELDS[L.kind].map(([k, lab]) => k === 'dir'
+    ? `<div class="row"><span>${lab}</span><select data-k="dir">${[['in', '輸入'], ['out', '輸出'], ['inout', '雙向']].map(([v, t]) => `<option value="${v}"${p.p.dir === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`
+    : `<div class="row"><span>${lab}</span><input data-k="${k}" value="${esc(p.p[k] == null ? '' : p.p[k])}" spellcheck="false"></div>`).join('');
+  box.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => doSize([i], b.dataset.sz === '1'));
+  box.querySelectorAll('[data-k]').forEach(el => {
+    el.addEventListener('focus', () => { el._u = false; });
+    const upd = () => { if (!el._u) { push(); el._u = true; } p.p[el.dataset.k] = el.value; save(); render(); updateNetlist(); updBtns(); };
+    el.addEventListener('input', upd); el.addEventListener('change', upd);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') el.blur(); });
+  });
+}
+
+// ---------------------------------------------------------------- 檔案
+function download(name, data, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function exportSvg() {
+  const [x0, y0, x1, y1] = bounds(), w = x1 - x0, h = y1 - y0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x0} ${y0} ${w} ${h}" font-family="Helvetica, Arial, sans-serif"><style>${CSS}</style><rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="white"/>${body(true)}</svg>`;
+}
+const fname = ext => (san(S.opt.name) || 'mycell') + ext;
+$('b-dl').onclick = () => { download(fname('.sp'), buildNetlist().text + '\n', 'text/plain'); flash('已下載 ' + fname('.sp')); };
+$('b-copy').onclick = () => {
+  const t = buildNetlist().text;
+  const done = () => flash('已複製到剪貼簿');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  function fallback() { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); }
+};
+$('b-svg').onclick = () => download(fname('.svg'), exportSvg(), 'image/svg+xml');
+$('b-save').onclick = () => download(fname('.json'), JSON.stringify(S, null, 1), 'application/json');
+$('b-open').onclick = () => $('file').click();
+$('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    try { const o = JSON.parse(t); if (!o.parts || !o.wires) throw 0; push(); S = Object.assign(fresh(), o, {opt: Object.assign(fresh().opt, o.opt)}); clearSel(); syncOpts(); commit(); flash('已開啟 ' + f.name); }
+    catch (err) { alert('不是這個畫圖頁存的 JSON 檔'); }
+    e.target.value = '';
+  });
+};
+$('b-clear').onclick = () => { if ((S.parts.length || S.wires.length) && confirm('清除畫布上全部元件和線? (可用「復原」救回)')) { push(); S.parts = []; S.wires = []; clearSel(); commit(); } };
+$('m-sel').onclick = () => setMode('sel');
+$('m-wire').onclick = () => setMode('wire');
+$('b-rot').onclick = () => doRotate(90); $('b-rot45').onclick = () => doRotate(45); $('b-flip').onclick = doFlip; $('b-del').onclick = doDelete;
+$('b-dup').onclick = () => { if (copySel()) paste(); };
+$('b-undo').onclick = doUndo; $('b-redo').onclick = doRedo;
+$('b-zi').onclick = () => { zoom = Math.min(3, zoom * 1.25); render(); };
+$('b-zo').onclick = () => { zoom = Math.max(0.4, zoom / 1.25); render(); };
+function syncOpts() {
+  $('o-name').value = S.opt.name; $('o-mode').value = S.opt.mode; $('o-ports').value = S.opt.ports || ''; $('o-pp').checked = S.opt.pp; $('o-vs').checked = S.opt.vs;
+  $('extra').value = S.opt.extra; $('o-grid').checked = S.opt.grid; $('o-wl').checked = S.opt.wl;
+}
+[['o-name', 'name', 'value'], ['o-mode', 'mode', 'value'], ['o-ports', 'ports', 'value'], ['o-pp', 'pp', 'checked'], ['o-vs', 'vs', 'checked'],
+ ['extra', 'extra', 'value'], ['o-grid', 'grid', 'checked'], ['o-wl', 'wl', 'checked']].forEach(([id, k, prop]) => {
+  const el = $(id), f = () => { S.opt[k] = el[prop]; save(); render(); updateNetlist(); };
+  el.addEventListener('input', f); el.addEventListener('change', f);
+});
+
+// 元件面板
+const palBtn = l => {
+  const b = l.box, pad = 8, vb = [b[0] - pad, b[1] - pad, b[2] - b[0] + 2 * pad, b[3] - b[1] + 2 * pad];
+  let extra = '';
+  if (l.kind === 'P') extra = text('tpw', l.lab[0], l.lab[1], BOOK === 'razavi' ? 'start' : 'middle', pwrText('vdd'));
+  if (l.kind === 'T') extra = text('tport', -8, 5, 'end', 'a');
+  if (l.kind === 'N') extra = text('tnode', 3, -5, 'start', 'net');
+  if (l.kind === 'P' || l.kind === 'T' || l.kind === 'N') { vb[0] -= 16; vb[2] += 34; vb[1] -= 6; vb[3] += 8; }
+  return `<button data-key="${l.key}" title="${esc(l.label)}"><svg viewBox="${vb.join(' ')}">${l.svg}${extra}</svg>${esc(l.label)}</button>`;
+};
+const PALG = [['電晶體', ['nmos', 'pmos', 'npn', 'pnp']], ['被動元件', ['res', 'cap', 'res_s', 'cap_s', 'ind', 'dio']],
+  ['電源 / 放大器', ['vdc', 'vsig', 'idc', 'opamp']], ['連接', ['vdd', 'gnd', 'port', 'label']]];
+{ const used = new Set(PALG.flatMap(g => g[1])), rest = LIB.filter(l => !used.has(l.key)).map(l => l.key);
+  $('pal').innerHTML = PALG.concat(rest.length ? [['其他', rest]] : []).map(([t, ks]) =>
+    `<h4>${t}</h4><div class="gr">${ks.filter(k => LK[k]).map(k => palBtn(LK[k])).join('')}</div>`).join(''); }
+document.querySelectorAll('#pal button').forEach(b => b.onclick = () => setMode(mode === 'place' && placeKey === b.dataset.key ? 'sel' : 'place', b.dataset.key));
+
+let lastImport = '';
+function takeImport(js) {     // 編輯頁按「→ 畫圖頁」時送來的電路 (postMessage / window.name / localStorage)
+  let o = null;
+  try {
+    if (!js && window.name.startsWith('hspice2sch:')) { js = window.name.slice(11); window.name = ''; }
+    const ls = localStorage.getItem(STORE + ':import');
+    if (!js && ls) js = ls;
+    if (ls && ls === js) localStorage.removeItem(STORE + ':import');
+    o = JSON.parse(js || 'null');
+  } catch (e) {}
+  if (!o || !o.parts || (o.id && o.id === lastImport)) return false;
+  lastImport = o.id || '';
+  push(); S = Object.assign(fresh(), o, {opt: Object.assign(fresh().opt, o.opt)});
+  cleanup(); clearSel(); syncOpts(); commit();
+  const b = bounds(); $('wrap').scrollTo(Math.max(0, b[0] * zoom - 60), Math.max(0, b[1] * zoom - 60));
+  flash('已匯入 ' + (o.from || S.opt.name));
+  return true;
+}
+window.addEventListener('storage', e => { if (e.key === STORE + ':import' && e.newValue) takeImport(); });
+window.addEventListener('focus', () => takeImport());
+window.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'hspice2sch-import') return;
+  let id = ''; try { id = JSON.parse(e.data.data).id; } catch (err) {}
+  takeImport(e.data.data);
+  try { e.source.postMessage({type: 'hspice2sch-ack', id}, '*'); } catch (err) {}
+});
+syncOpts(); setMode('sel'); commit(); takeImport();
+if (S.parts.length) { const b = bounds(); $('wrap').scrollTo(Math.max(0, b[0] - 60), Math.max(0, b[1] - 60)); }
+// 測試用
+window.__draw = {takeImport, get S() { return S; }, set S(v) { S = v; clearSel(); syncOpts(); commit(); }, buildNetlist, newPart, cleanup, commit, LK};
+</script></body></html>
