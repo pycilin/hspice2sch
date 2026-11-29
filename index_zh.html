@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hspice2sch 說明 — HSPICE netlist ⇄ 課本風格電路圖</title>
+<style>
+:root{--ink:#1d2330;--mut:#5b6474;--line:#e3e6ec;--bg:#f6f7f9;--acc:#2563eb;--dark:#1f2633}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.7 -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--dark);color:#fff;padding:42px 20px 36px}
+header .in,main{max-width:980px;margin:0 auto}
+header h1{margin:0;font-size:30px;letter-spacing:.5px}
+header p{margin:6px 0 18px;color:#c8cfdb;font-size:16px}
+.btns a{display:inline-block;margin:0 8px 8px 0;padding:8px 16px;border-radius:8px;background:#2f3a4d;color:#fff;text-decoration:none;font-size:14px;border:1px solid #435069}
+.btns a.pri{background:var(--acc);border-color:var(--acc)}
+.btns a:hover{filter:brightness(1.15)}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc .in{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav.toc a{color:var(--mut);text-decoration:none}nav.toc a:hover{color:var(--acc)}
+main{padding:10px 20px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:22px 0}
+h2{margin:0 0 12px;font-size:20px}h3{font-size:16px;margin:18px 0 6px}
+code,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+code{background:#f1f3f6;padding:1px 5px;border-radius:4px}
+kbd{background:#fff;border:1px solid #c9ced8;border-bottom-width:2px;border-radius:4px;padding:0 6px}
+pre{background:#1f2633;color:#e6e9ef;padding:14px 16px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.55}
+pre .c{color:#8b96a8}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card b{display:block;margin-bottom:4px}
+.fig{display:grid;grid-template-columns:minmax(220px,300px) 1fr 1fr;gap:14px;align-items:start}
+.fig pre{margin:0;font-size:12px}
+.fig figure{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--mut)}
+.note{background:#fff8eb;border:1px solid #f3d49b;border-radius:8px;padding:10px 14px;font-size:14px}
+ul{padding-left:20px;margin:6px 0}
+@media(max-width:800px){.fig{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 30px}
+</style></head><body>
+<header><div class="in">
+<h1>hspice2sch</h1>
+<p>HSPICE netlist ⇄ 課本風格電路圖 · 單一 Python 檔 · 只用標準函式庫</p>
+<div class="btns">
+<a class="pri" href="hspice_draw.html">✎ 開啟畫圖頁 (畫電路 → netlist)</a>
+<a href="examples/textbook/gallery.html">範例集 (Sedra/Smith)</a>
+<a href="examples/textbook/gallery_razavi.html">範例集 (Razavi)</a>
+<a href="hspice2sch.py" download>⬇ 下載 hspice2sch.py</a>
+<a href="index.html">English</a>
+</div></div></header>
+<nav class="toc"><div class="in">
+<a href="#what">功能</a><a href="#install">安裝</a><a href="#cli">命令列</a><a href="#spyder">Spyder</a>
+<a href="#styles">兩種風格</a><a href="#edit">拖曳編輯頁</a><a href="#draw">畫圖頁</a><a href="#syntax">支援語法</a><a href="#faq">常見問題</a><a href="index.html" style="margin-left:auto">English</a>
+</div></nav>
+<main>
+
+<section id="what"><h2>能做什麼</h2>
+<div class="grid">
+<div class="card"><b>① netlist → 電路圖</b>讀 <code>.sp</code>，自動排版畫出 3 端 MOS、BJT、R/C/L、電源、運算放大器，VDD 在上、地在下，像課本一樣。輸出 HTML 或 SVG。</div>
+<div class="card"><b>② 拖曳調整排版</b><code>--edit</code> 產生的編輯頁可用滑鼠搬元件、線跟著走，滿意後匯出 SVG 貼進報告或投影片。</div>
+<div class="card"><b>③ 電路圖 → netlist</b>在畫圖頁放元件、拉線，右側即時產生 HSPICE netlist (<code>.subckt</code> 或頂層)，也能把現有 <code>.sp</code> 搬進去修改。</div>
+</div></section>
+
+<section id="install"><h2>安裝</h2>
+<p>不用安裝。把 <code>hspice2sch.py</code> 一個檔複製過去就能用：只用 Python 標準函式庫 (Python 3.7 以上；已在 3.9 與 Spyder 6 / Python 3.12 測試)，不需要 pip、不需要網路，產生的 HTML 也是自含式，離線可開。</p>
+</section>
+
+<section id="cli"><h2>命令列用法</h2>
+<pre><span class="c"># 基本: 輸出 input.html (最上層 + 所有 subckt)</span>
+python3 hspice2sch.py input.sp
+python3 hspice2sch.py input.sp -o out.html
+<span class="c"># 只輸出某個 subckt 成 SVG (TOP 代表最上層)</span>
+python3 hspice2sch.py input.sp -o inv.svg --cell inv
+<span class="c"># 可拖曳排版的編輯頁</span>
+python3 hspice2sch.py input.sp --edit
+<span class="c"># Razavi 風格 (預設是 smith)</span>
+python3 hspice2sch.py input.sp --book razavi
+<span class="c"># 畫圖頁: 空白開始, 或把現有電路搬進去</span>
+python3 hspice2sch.py --draw
+python3 hspice2sch.py input.sp --draw
+<span class="c"># 不加參數: 開 tkinter 操作面板</span>
+python3 hspice2sch.py</pre>
+<h3>其他選項</h3>
+<table><tr><th>選項</th><th>說明</th></tr>
+<tr><td><code>--style label</code></td><td>不畫連線，每個 pin 標 net 名稱 (大電路比較清楚)</td></tr>
+<tr><td><code>--bulk</code></td><td>MOS 畫成 4 端點 (含 bulk)</td></tr>
+<tr><td><code>--show-wl</code></td><td>在圖上標出 MOS 的 W/L</td></tr>
+<tr><td><code>--color</code></td><td>每條 net 用不同顏色 (預設黑白課本風格)</td></tr>
+<tr><td><code>--seed N</code></td><td>換一個擺放亂數種子，得到不同的排列</td></tr>
+<tr><td><code>--no-title</code></td><td>第一行不當作 title (HSPICE 預設第一行是 title)</td></tr>
+</table></section>
+
+<section id="spyder"><h2>在 Spyder 使用</h2>
+<p><b>最簡單：</b>打開 <code>hspice2sch.py</code> 按 <kbd>F5</kbd>，會出現操作面板，按「瀏覽…」選 <code>.sp</code>，選風格後按轉換；面板上也有開畫圖頁的按鈕。</p>
+<p><b>不用面板：</b>把檔案開頭「Spyder 設定」裡的 <code>USE_GUI = False</code>、填好 <code>NETLIST</code> 再按 <kbd>F5</kbd>；或在 IPython console：</p>
+<pre>from hspice2sch import convert, draw
+convert('C:/work/nand2.sp')              <span class="c"># 產生電路圖並用瀏覽器打開</span>
+convert('C:/work/nand2.sp', edit=True)   <span class="c"># 產生拖曳編輯頁</span>
+draw()                                   <span class="c"># 畫圖頁: 畫電路 -> netlist</span>
+draw('C:/work/nand2.sp')                 <span class="c"># 把現有電路搬進畫圖頁修改</span></pre>
+</section>
+
+<section id="styles"><h2>兩種課本風格</h2>
+<p>同一個 netlist (下例為差動對 OTA)，可以畫成兩本經典教科書的樣子：</p>
+<div class="fig"><pre>* 5-transistor OTA (diff pair + current mirror load)
+.model nch nmos level=54
+.model pch pmos level=54
+.subckt ota5t inp inn out vb vdd vss
+M1 x inn tail vss nch w=4u l=0.5u
+M2 out inp tail vss nch w=4u l=0.5u
+M3 x x vdd vdd pch w=8u l=0.5u
+M4 out x vdd vdd pch w=8u l=0.5u
+M5 tail vb vss vss nch w=4u l=1u
+.ends ota5t
+.end</pre>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="460" height="690" viewBox="0 0 460 690" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">.subckt ota5t inp inn out vb vdd vss</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="105" y1="330" x2="90" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="330" x2="260" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="510" x2="260" y2="510"/>
+<line class="w pw" x1="340" y1="550" x2="340" y2="565"/>
+<line class="w pw" x1="340" y1="565" x2="340" y2="573"/><line class="w pw" x1="350" y1="573" x2="330" y2="573"/><line class="w pw" x1="346.5" y1="577" x2="333.5" y2="577"/><line class="w pw" x1="343" y1="581" x2="337" y2="581"/>
+<line class="w" style="stroke:#111" x1="340" y1="290" x2="340" y2="275"/>
+<line class="w" style="stroke:#111" x1="340" y1="190" x2="340" y2="205"/>
+<polyline class="w" style="stroke:#111" points="340,275 340,205"/>
+<line class="w pw" x1="170" y1="110" x2="170" y2="95"/>
+<line class="w pw" x1="170" y1="95" x2="170" y2="77"/><polygon class="f" points="170,77 173.115,84.3685 166.885,84.3685"/><text class="tpw" x="170" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="340" y1="110" x2="340" y2="95"/>
+<line class="w pw" x1="340" y1="95" x2="340" y2="77"/><polygon class="f" points="340,77 343.115,84.3685 336.885,84.3685"/><text class="tpw" x="340" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w" style="stroke:#111" x1="170" y1="370" x2="170" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="370" x2="340" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="470" x2="340" y2="455"/>
+<polyline class="w" style="stroke:#111" points="170,385 340,385"/>
+<polyline class="w" style="stroke:#111" points="340,385 340,455"/>
+<line class="w" style="stroke:#111" x1="170" y1="290" x2="170" y2="275"/>
+<line class="w" style="stroke:#111" x1="170" y1="190" x2="170" y2="205"/>
+<line class="w" style="stroke:#111" x1="105" y1="150" x2="90" y2="150"/>
+<line class="w" style="stroke:#111" x1="275" y1="150" x2="260" y2="150"/>
+<polyline class="w" style="stroke:#111" points="170,275 170,205"/>
+<polyline class="w" style="stroke:#111" points="170,205 90,205 90,150"/>
+<polyline class="w" style="stroke:#111" points="170,205 260,205 260,150"/>
+<g transform="translate(145,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">1</tspan></text></g>
+<g transform="translate(315,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">2</tspan></text></g>
+<g transform="translate(145,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">3</tspan></text></g>
+<g transform="translate(315,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">4</tspan></text></g>
+<g transform="translate(315,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">5</tspan></text></g>
+<line class="w" style="stroke:#111" x1="90" y1="330" x2="76" y2="330"/><circle cx="76" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="69" y="335" text-anchor="end">inn</text>
+<line class="w" style="stroke:#111" x1="260" y1="330" x2="246" y2="330"/><circle cx="246" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="335" text-anchor="end">inp</text>
+<line class="w" style="stroke:#111" x1="260" y1="510" x2="246" y2="510"/><circle cx="246" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="515" text-anchor="end">vb</text>
+<circle cx="340" cy="205" r="3" fill="#111"/>
+<line class="w" style="stroke:#111" x1="340" y1="205" x2="354" y2="205"/><circle cx="354" cy="205" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="361" y="210" text-anchor="start">out</text>
+<circle cx="340" cy="385" r="3" fill="#111"/>
+<text class="tnode" x="174" y="397" text-anchor="start">tail</text>
+<circle cx="170" cy="205" r="3" fill="#111"/>
+<text class="tnode" x="174" y="271" text-anchor="start">x</text>
+</g></svg><figcaption>Sedra/Smith (<code>--book smith</code>)：Q 編號、箭頭 V<sub>DD</sub>、PMOS 閘極小圈、Times 斜體</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" width="460" height="690" viewBox="0 0 460 690" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+
+.tn,.tport,.tpw,.tnode,.texpr{font-family:Helvetica,Arial,sans-serif;font-weight:bold;font-style:italic}
+.tn{font-size:13px}.tport{font-size:14px}.tpw{font-size:13px}.tnode{font-size:12px}.texpr{font-size:16px}
+.sub{font-style:normal}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">.subckt ota5t inp inn out vb vdd vss</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="105" y1="330" x2="90" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="330" x2="260" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="510" x2="260" y2="510"/>
+<line class="w pw" x1="340" y1="550" x2="340" y2="565"/>
+<line class="w pw" x1="340" y1="565" x2="340" y2="573"/><line class="w pw" x1="350" y1="573" x2="330" y2="573"/><line class="w pw" x1="346.5" y1="577" x2="333.5" y2="577"/><line class="w pw" x1="343" y1="581" x2="337" y2="581"/>
+<line class="w" style="stroke:#111" x1="340" y1="290" x2="340" y2="275"/>
+<line class="w" style="stroke:#111" x1="340" y1="190" x2="340" y2="205"/>
+<polyline class="w" style="stroke:#111" points="340,275 340,205"/>
+<line class="w pw" x1="170" y1="110" x2="170" y2="95"/>
+<line class="w pw" x1="170" y1="95" x2="170" y2="85"/><line class="w pwb" x1="159" y1="85" x2="181" y2="85"/><text class="tpw" x="183" y="82" text-anchor="start">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="340" y1="110" x2="340" y2="95"/>
+<line class="w pw" x1="340" y1="95" x2="340" y2="85"/><line class="w pwb" x1="329" y1="85" x2="351" y2="85"/><text class="tpw" x="353" y="82" text-anchor="start">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w" style="stroke:#111" x1="170" y1="370" x2="170" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="370" x2="340" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="470" x2="340" y2="455"/>
+<polyline class="w" style="stroke:#111" points="170,385 340,385"/>
+<polyline class="w" style="stroke:#111" points="340,385 340,455"/>
+<line class="w" style="stroke:#111" x1="170" y1="290" x2="170" y2="275"/>
+<line class="w" style="stroke:#111" x1="170" y1="190" x2="170" y2="205"/>
+<line class="w" style="stroke:#111" x1="105" y1="150" x2="90" y2="150"/>
+<line class="w" style="stroke:#111" x1="275" y1="150" x2="260" y2="150"/>
+<polyline class="w" style="stroke:#111" points="170,275 170,205"/>
+<polyline class="w" style="stroke:#111" points="170,205 90,205 90,150"/>
+<polyline class="w" style="stroke:#111" points="170,205 260,205 260,150"/>
+<g transform="translate(145,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">M<tspan class="sub" dy="3.5">1</tspan></text></g>
+<g transform="translate(315,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">M<tspan class="sub" dy="3.5">2</tspan></text></g>
+<g transform="translate(145,150)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">M<tspan class="sub" dy="3.5">3</tspan></text></g>
+<g transform="translate(315,150)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">M<tspan class="sub" dy="3.5">4</tspan></text></g>
+<g transform="translate(315,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">M<tspan class="sub" dy="3.5">5</tspan></text></g>
+<line class="w" style="stroke:#111" x1="90" y1="330" x2="76" y2="330"/><circle cx="76" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="69" y="335" text-anchor="end">inn</text>
+<line class="w" style="stroke:#111" x1="260" y1="330" x2="246" y2="330"/><circle cx="246" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="335" text-anchor="end">inp</text>
+<line class="w" style="stroke:#111" x1="260" y1="510" x2="246" y2="510"/><circle cx="246" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="515" text-anchor="end">vb</text>
+<circle cx="340" cy="205" r="3" fill="#111"/>
+<line class="w" style="stroke:#111" x1="340" y1="205" x2="354" y2="205"/><circle cx="354" cy="205" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="361" y="210" text-anchor="start">out</text>
+<circle cx="340" cy="385" r="3" fill="#111"/>
+<text class="tnode" x="174" y="397" text-anchor="start">tail</text>
+<circle cx="170" cy="205" r="3" fill="#111"/>
+<text class="tnode" x="174" y="271" text-anchor="start">x</text>
+</g></svg><figcaption>Razavi (<code>--book razavi</code>)：M 編號、橫槓 V<sub>DD</sub>、無小圈、粗斜黑體</figcaption></figure>
+</div></section>
+
+<section id="edit"><h2>拖曳編輯頁 (<code>--edit</code>)</h2>
+<ul>
+<li>拖曳元件移動，相連的線會自動重拉；可旋轉、鏡像，一頁有多個 subckt 時用上方選單切換。</li>
+<li>排好後「匯出 SVG」，可直接貼到 Word / PowerPoint / Inkscape。</li>
+<li>「搬到畫圖頁」可把電路交給畫圖頁繼續改，並產生新的 netlist。</li>
+</ul></section>
+
+<section id="draw"><h2>畫圖頁 (<a href="hspice_draw.html">hspice_draw.html</a>)</h2>
+<p>左邊元件庫分成「電晶體 / 被動元件 / 電源·放大器 / 連接」；放好元件、拉好線，右側就會產生 netlist，可複製或下載 <code>.sp</code>。</p>
+<h3>快捷鍵</h3>
+<table><tr><th style="width:34%">按鍵</th><th>動作</th></tr>
+<tr><td>點元件庫 → 點畫布</td><td>放置元件 (可連續放，<kbd>Esc</kbd> 結束)</td></tr>
+<tr><td><kbd>W</kbd></td><td>畫線：點起點、轉折點；點到 pin 或線上自動結束。雙擊 / 右鍵 / <kbd>Esc</kbd> 結束</td></tr>
+<tr><td><kbd>空白鍵</kbd> (畫線中)</td><td>切換 先橫 → 先直 → 45° 斜線 (從斜放元件的 pin 開始會自動用斜線)</td></tr>
+<tr><td><kbd>V</kbd> / <kbd>Esc</kbd></td><td>選取模式；拖曳空白處框選</td></tr>
+<tr><td><kbd>R</kbd></td><td>旋轉 90°</td></tr>
+<tr><td><kbd>E</kbd> (或 <kbd>Shift</kbd>+<kbd>R</kbd>)</td><td>每按一次轉 45° (電阻 / 電容 / 電感 / 二極體 / 電源)</td></tr>
+<tr><td><kbd>F</kbd></td><td>鏡像</td></tr>
+<tr><td><kbd>S</kbd></td><td>電阻 / 電容 切換 標準 / 小 尺寸 (角落放不下時用)</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>刪除</td></tr>
+<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></td><td>複製 / 貼上 / 原地複製</td></tr>
+<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd>，<kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>復原 / 重做</td></tr>
+<tr><td>雙擊元件</td><td>改屬性 (名稱、W/L、數值、model…)；名稱文字可單獨拖曳</td></tr>
+</table>
+<h3>連線規則</h3>
+<ul>
+<li>線的端點碰到 pin、另一條線、或元件的引線，就算相連；十字交叉經過不算。</li>
+<li>3 條以上分支相交才畫黑點。</li>
+<li>同名的 port / net 名稱標籤視為相連。</li>
+<li>元件放到線上會自動把線剪開、變成串聯；底下有接點時不剪，並提示。</li>
+<li>元件兩端被線短路時，右側會出現警告。</li>
+</ul>
+<div class="note">畫圖頁的內容存在瀏覽器裡；要保存或帶到別台電腦請用「存檔 JSON」，之後「開啟 JSON」讀回來。</div>
+</section>
+
+<section id="syntax"><h2>支援的元件與語法</h2>
+<table><tr><th style="width:34%">元件</th><th>說明</th></tr>
+<tr><td><code>M</code></td><td>MOSFET (NMOS / PMOS 由 model 名稱判斷)</td></tr>
+<tr><td><code>Q</code></td><td>BJT (NPN / PNP)</td></tr>
+<tr><td><code>J</code></td><td>JFET</td></tr>
+<tr><td><code>R C L D</code></td><td>電阻、電容、電感、二極體</td></tr>
+<tr><td><code>V I</code></td><td>電壓源、電流源 (DC / 訊號源)</td></tr>
+<tr><td><code>E G F H</code></td><td>受控源 (含運算放大器畫法)</td></tr>
+<tr><td><code>X</code></td><td>subckt instance</td></tr>
+</table>
+<p>語法：第一行 title、<code>*</code> 註解、<code>$</code> 行內註解、<code>+</code> 續行、<code>.subckt/.ends</code>、<code>.model</code>、<code>.include/.inc</code>、<code>.global</code>、<code>.end</code>。
+<code>0 / gnd / vss…</code> 視為地，<code>vdd / vcc / avdd…</code> 視為電源。</p>
+</section>
+
+<section id="faq"><h2>常見問題</h2>
+<h3>電路很大，連線很亂？</h3><p>用 <code>--style label</code> 改成標 net 名稱，或用 <code>--edit</code> 手動拖曳；也可以換 <code>--seed</code> 試不同排列。</p>
+<h3>只想要某一個 subckt？</h3><p><code>--cell 名稱</code>，最上層用 <code>--cell TOP</code>；輸出副檔名用 <code>.svg</code> 就只輸出 SVG。</p>
+<h3>公司電腦不能裝套件？</h3><p>不需要裝，只要有 Python (含 Spyder 內建的 Python) 就能跑；整個工具就是一個 <code>.py</code> 純文字檔。</p>
+</section>
+</main>
+<footer>hspice2sch · <a href="https://github.com/pycilin/hspice2sch">github.com/pycilin/hspice2sch</a></footer>
+</body></html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>hspice2sch 說明 — HSPICE netlist ⇄ 課本風格電路圖</title>
+<title>hspice2sch — HSPICE netlist ⇄ textbook-style schematics</title>
 <style>
 :root{--ink:#1d2330;--mut:#5b6474;--line:#e3e6ec;--bg:#f6f7f9;--acc:#2563eb;--dark:#1f2633}
 *{box-sizing:border-box}
@@ -42,67 +42,68 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 30px}
 </style></head><body>
 <header><div class="in">
 <h1>hspice2sch</h1>
-<p>HSPICE netlist ⇄ 課本風格電路圖 · 單一 Python 檔 · 只用標準函式庫</p>
+<p>HSPICE netlist ⇄ textbook-style schematics · one Python file · standard library only</p>
 <div class="btns">
-<a class="pri" href="hspice_draw.html">✎ 開啟畫圖頁 (畫電路 → netlist)</a>
-<a href="examples/textbook/gallery.html">範例集 (Sedra/Smith)</a>
-<a href="examples/textbook/gallery_razavi.html">範例集 (Razavi)</a>
-<a href="hspice2sch.py" download>⬇ 下載 hspice2sch.py</a>
+<a class="pri" href="hspice_draw.html">✎ Open the drawing page (schematic → netlist)</a>
+<a href="examples/textbook/gallery.html">Gallery (Sedra/Smith)</a>
+<a href="examples/textbook/gallery_razavi.html">Gallery (Razavi)</a>
+<a href="hspice2sch.py" download>⬇ Download hspice2sch.py</a>
+<a href="index_zh.html">中文</a>
 </div></div></header>
 <nav class="toc"><div class="in">
-<a href="#what">功能</a><a href="#install">安裝</a><a href="#cli">命令列</a><a href="#spyder">Spyder</a>
-<a href="#styles">兩種風格</a><a href="#edit">拖曳編輯頁</a><a href="#draw">畫圖頁</a><a href="#syntax">支援語法</a><a href="#faq">常見問題</a>
+<a href="#what">Features</a><a href="#install">Install</a><a href="#cli">Command line</a><a href="#spyder">Spyder</a>
+<a href="#styles">Two styles</a><a href="#edit">Layout editor</a><a href="#draw">Drawing page</a><a href="#syntax">Syntax</a><a href="#faq">FAQ</a><a href="index_zh.html" style="margin-left:auto">中文</a>
 </div></nav>
 <main>
 
-<section id="what"><h2>能做什麼</h2>
+<section id="what"><h2>What it does</h2>
 <div class="grid">
-<div class="card"><b>① netlist → 電路圖</b>讀 <code>.sp</code>，自動排版畫出 3 端 MOS、BJT、R/C/L、電源、運算放大器，VDD 在上、地在下，像課本一樣。輸出 HTML 或 SVG。</div>
-<div class="card"><b>② 拖曳調整排版</b><code>--edit</code> 產生的編輯頁可用滑鼠搬元件、線跟著走，滿意後匯出 SVG 貼進報告或投影片。</div>
-<div class="card"><b>③ 電路圖 → netlist</b>在畫圖頁放元件、拉線，右側即時產生 HSPICE netlist (<code>.subckt</code> 或頂層)，也能把現有 <code>.sp</code> 搬進去修改。</div>
+<div class="card"><b>① Netlist → schematic</b>Reads a <code>.sp</code> file and lays it out automatically: 3-terminal MOSFETs, BJTs, R/C/L, sources and op-amps, with V<sub>DD</sub> on top and ground at the bottom, just like a textbook. Output is HTML or SVG.</div>
+<div class="card"><b>② Drag to adjust the layout</b>The page made by <code>--edit</code> lets you move parts with the mouse while wires follow. Export SVG for reports or slides when it looks right.</div>
+<div class="card"><b>③ Schematic → netlist</b>Place parts and draw wires on the drawing page and get an HSPICE netlist (<code>.subckt</code> or top level) live. You can also load an existing <code>.sp</code> and edit it.</div>
 </div></section>
 
-<section id="install"><h2>安裝</h2>
-<p>不用安裝。把 <code>hspice2sch.py</code> 一個檔複製過去就能用：只用 Python 標準函式庫 (Python 3.7 以上；已在 3.9 與 Spyder 6 / Python 3.12 測試)，不需要 pip、不需要網路，產生的 HTML 也是自含式，離線可開。</p>
+<section id="install"><h2>Install</h2>
+<p>Nothing to install. Copy the single file <code>hspice2sch.py</code> and run it. It uses only the Python standard library (Python 3.7+; tested on 3.9 and on Spyder 6 / Python 3.12). No pip, no network. The generated HTML is self-contained and works offline.</p>
 </section>
 
-<section id="cli"><h2>命令列用法</h2>
-<pre><span class="c"># 基本: 輸出 input.html (最上層 + 所有 subckt)</span>
+<section id="cli"><h2>Command line</h2>
+<pre><span class="c"># Basic: writes input.html (top level + every subckt)</span>
 python3 hspice2sch.py input.sp
 python3 hspice2sch.py input.sp -o out.html
-<span class="c"># 只輸出某個 subckt 成 SVG (TOP 代表最上層)</span>
+<span class="c"># One subckt only, as SVG (TOP means the top level)</span>
 python3 hspice2sch.py input.sp -o inv.svg --cell inv
-<span class="c"># 可拖曳排版的編輯頁</span>
+<span class="c"># Drag-and-drop layout editor</span>
 python3 hspice2sch.py input.sp --edit
-<span class="c"># Razavi 風格 (預設是 smith)</span>
+<span class="c"># Razavi style (default is smith)</span>
 python3 hspice2sch.py input.sp --book razavi
-<span class="c"># 畫圖頁: 空白開始, 或把現有電路搬進去</span>
+<span class="c"># Drawing page: start blank, or load an existing circuit</span>
 python3 hspice2sch.py --draw
 python3 hspice2sch.py input.sp --draw
-<span class="c"># 不加參數: 開 tkinter 操作面板</span>
+<span class="c"># No arguments: open the tkinter control panel</span>
 python3 hspice2sch.py</pre>
-<h3>其他選項</h3>
-<table><tr><th>選項</th><th>說明</th></tr>
-<tr><td><code>--style label</code></td><td>不畫連線，每個 pin 標 net 名稱 (大電路比較清楚)</td></tr>
-<tr><td><code>--bulk</code></td><td>MOS 畫成 4 端點 (含 bulk)</td></tr>
-<tr><td><code>--show-wl</code></td><td>在圖上標出 MOS 的 W/L</td></tr>
-<tr><td><code>--color</code></td><td>每條 net 用不同顏色 (預設黑白課本風格)</td></tr>
-<tr><td><code>--seed N</code></td><td>換一個擺放亂數種子，得到不同的排列</td></tr>
-<tr><td><code>--no-title</code></td><td>第一行不當作 title (HSPICE 預設第一行是 title)</td></tr>
+<h3>Other options</h3>
+<table><tr><th>Option</th><th>Description</th></tr>
+<tr><td><code>--style label</code></td><td>No wires; label every pin with its net name (clearer for large circuits)</td></tr>
+<tr><td><code>--bulk</code></td><td>Draw MOSFETs with 4 terminals (show bulk)</td></tr>
+<tr><td><code>--show-wl</code></td><td>Show MOSFET W/L on the drawing</td></tr>
+<tr><td><code>--color</code></td><td>Give each net its own colour (default is black-and-white textbook style)</td></tr>
+<tr><td><code>--seed N</code></td><td>Use another placement seed to get a different arrangement</td></tr>
+<tr><td><code>--no-title</code></td><td>Don't treat the first line as a title (HSPICE does by default)</td></tr>
 </table></section>
 
-<section id="spyder"><h2>在 Spyder 使用</h2>
-<p><b>最簡單：</b>打開 <code>hspice2sch.py</code> 按 <kbd>F5</kbd>，會出現操作面板，按「瀏覽…」選 <code>.sp</code>，選風格後按轉換；面板上也有開畫圖頁的按鈕。</p>
-<p><b>不用面板：</b>把檔案開頭「Spyder 設定」裡的 <code>USE_GUI = False</code>、填好 <code>NETLIST</code> 再按 <kbd>F5</kbd>；或在 IPython console：</p>
+<section id="spyder"><h2>Using it in Spyder</h2>
+<p><b>Easiest:</b> open <code>hspice2sch.py</code> and press <kbd>F5</kbd>. A control panel appears: click “瀏覽…” (Browse) to pick a <code>.sp</code>, choose a style and convert. The panel also has a button for the drawing page.</p>
+<p><b>Without the panel:</b> set <code>USE_GUI = False</code> and fill in <code>NETLIST</code> in the settings block at the top of the file, then press <kbd>F5</kbd>. Or use the IPython console:</p>
 <pre>from hspice2sch import convert, draw
-convert('C:/work/nand2.sp')              <span class="c"># 產生電路圖並用瀏覽器打開</span>
-convert('C:/work/nand2.sp', edit=True)   <span class="c"># 產生拖曳編輯頁</span>
-draw()                                   <span class="c"># 畫圖頁: 畫電路 -> netlist</span>
-draw('C:/work/nand2.sp')                 <span class="c"># 把現有電路搬進畫圖頁修改</span></pre>
+convert('C:/work/nand2.sp')              <span class="c"># make the schematic and open it in a browser</span>
+convert('C:/work/nand2.sp', edit=True)   <span class="c"># make the layout editor page</span>
+draw()                                   <span class="c"># drawing page: schematic -> netlist</span>
+draw('C:/work/nand2.sp')                 <span class="c"># load an existing circuit into the drawing page</span></pre>
 </section>
 
-<section id="styles"><h2>兩種課本風格</h2>
-<p>同一個 netlist (下例為差動對 OTA)，可以畫成兩本經典教科書的樣子：</p>
+<section id="styles"><h2>Two textbook styles</h2>
+<p>The same netlist (a differential-pair OTA below) drawn in the style of two classic textbooks:</p>
 <div class="fig"><pre>* 5-transistor OTA (diff pair + current mirror load)
 .model nch nmos level=54
 .model pch pmos level=54
@@ -179,7 +180,7 @@ M5 tail vb vss vss nch w=4u l=1u
 <text class="tnode" x="174" y="397" text-anchor="start">tail</text>
 <circle cx="170" cy="205" r="3" fill="#111"/>
 <text class="tnode" x="174" y="271" text-anchor="start">x</text>
-</g></svg><figcaption>Sedra/Smith (<code>--book smith</code>)：Q 編號、箭頭 V<sub>DD</sub>、PMOS 閘極小圈、Times 斜體</figcaption></figure>
+</g></svg><figcaption>Sedra/Smith (<code>--book smith</code>): Q numbering, arrow V<sub>DD</sub>, PMOS gate bubble, Times italic</figcaption></figure>
 <figure><svg xmlns="http://www.w3.org/2000/svg" width="460" height="690" viewBox="0 0 460 690" font-family="Helvetica, Arial, sans-serif">
 <style>
 .s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -249,62 +250,62 @@ M5 tail vb vss vss nch w=4u l=1u
 <text class="tnode" x="174" y="397" text-anchor="start">tail</text>
 <circle cx="170" cy="205" r="3" fill="#111"/>
 <text class="tnode" x="174" y="271" text-anchor="start">x</text>
-</g></svg><figcaption>Razavi (<code>--book razavi</code>)：M 編號、橫槓 V<sub>DD</sub>、無小圈、粗斜黑體</figcaption></figure>
+</g></svg><figcaption>Razavi (<code>--book razavi</code>): M numbering, bar V<sub>DD</sub>, no bubble, bold-italic sans-serif</figcaption></figure>
 </div></section>
 
-<section id="edit"><h2>拖曳編輯頁 (<code>--edit</code>)</h2>
+<section id="edit"><h2>Layout editor (<code>--edit</code>)</h2>
 <ul>
-<li>拖曳元件移動，相連的線會自動重拉；可旋轉、鏡像，一頁有多個 subckt 時用上方選單切換。</li>
-<li>排好後「匯出 SVG」，可直接貼到 Word / PowerPoint / Inkscape。</li>
-<li>「搬到畫圖頁」可把電路交給畫圖頁繼續改，並產生新的 netlist。</li>
+<li>Drag parts to move them and connected wires are re-routed. Rotate and mirror parts; switch between subckts with the menu at the top when a file has several.</li>
+<li>Click “匯出 SVG” (Export SVG) when done and paste the result into Word, PowerPoint or Inkscape.</li>
+<li>“搬到畫圖頁” (Move to drawing page) hands the circuit to the drawing page so you can keep editing and generate a new netlist.</li>
 </ul></section>
 
-<section id="draw"><h2>畫圖頁 (<a href="hspice_draw.html">hspice_draw.html</a>)</h2>
-<p>左邊元件庫分成「電晶體 / 被動元件 / 電源·放大器 / 連接」；放好元件、拉好線，右側就會產生 netlist，可複製或下載 <code>.sp</code>。</p>
-<h3>快捷鍵</h3>
-<table><tr><th style="width:34%">按鍵</th><th>動作</th></tr>
-<tr><td>點元件庫 → 點畫布</td><td>放置元件 (可連續放，<kbd>Esc</kbd> 結束)</td></tr>
-<tr><td><kbd>W</kbd></td><td>畫線：點起點、轉折點；點到 pin 或線上自動結束。雙擊 / 右鍵 / <kbd>Esc</kbd> 結束</td></tr>
-<tr><td><kbd>空白鍵</kbd> (畫線中)</td><td>切換 先橫 → 先直 → 45° 斜線 (從斜放元件的 pin 開始會自動用斜線)</td></tr>
-<tr><td><kbd>V</kbd> / <kbd>Esc</kbd></td><td>選取模式；拖曳空白處框選</td></tr>
-<tr><td><kbd>R</kbd></td><td>旋轉 90°</td></tr>
-<tr><td><kbd>E</kbd> (或 <kbd>Shift</kbd>+<kbd>R</kbd>)</td><td>每按一次轉 45° (電阻 / 電容 / 電感 / 二極體 / 電源)</td></tr>
-<tr><td><kbd>F</kbd></td><td>鏡像</td></tr>
-<tr><td><kbd>S</kbd></td><td>電阻 / 電容 切換 標準 / 小 尺寸 (角落放不下時用)</td></tr>
-<tr><td><kbd>Delete</kbd></td><td>刪除</td></tr>
-<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></td><td>複製 / 貼上 / 原地複製</td></tr>
-<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd>，<kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>復原 / 重做</td></tr>
-<tr><td>雙擊元件</td><td>改屬性 (名稱、W/L、數值、model…)；名稱文字可單獨拖曳</td></tr>
+<section id="draw"><h2>Drawing page (<a href="hspice_draw.html">hspice_draw.html</a>)</h2>
+<p>The part library on the left is grouped into transistors, passives, sources/amplifiers and connections. Place parts, draw wires, and the netlist on the right updates as you go; copy it or download a <code>.sp</code>. (The page's own labels are in Traditional Chinese.)</p>
+<h3>Keyboard shortcuts</h3>
+<table><tr><th style="width:34%">Key</th><th>Action</th></tr>
+<tr><td>Click a part → click the canvas</td><td>Place it (keeps placing; <kbd>Esc</kbd> to stop)</td></tr>
+<tr><td><kbd>W</kbd></td><td>Draw a wire: click the start and each corner; it ends by itself on a pin or a wire. Double-click, right-click or <kbd>Esc</kbd> also ends it</td></tr>
+<tr><td><kbd>Space</kbd> (while wiring)</td><td>Cycle horizontal-first → vertical-first → 45° diagonal (wires from a slanted pin start diagonal automatically)</td></tr>
+<tr><td><kbd>V</kbd> / <kbd>Esc</kbd></td><td>Select mode; drag on empty space to box-select</td></tr>
+<tr><td><kbd>R</kbd></td><td>Rotate 90°</td></tr>
+<tr><td><kbd>E</kbd> (or <kbd>Shift</kbd>+<kbd>R</kbd>)</td><td>Rotate 45° per press (resistor, capacitor, inductor, diode, sources)</td></tr>
+<tr><td><kbd>F</kbd></td><td>Mirror</td></tr>
+<tr><td><kbd>S</kbd></td><td>Toggle resistor/capacitor between standard and small size (for tight corners)</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Delete</td></tr>
+<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>C</kbd> / <kbd>V</kbd> / <kbd>D</kbd></td><td>Copy / paste / duplicate</td></tr>
+<tr><td><kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd>, <kbd>⌘/Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Undo / redo</td></tr>
+<tr><td>Double-click a part</td><td>Edit its properties (name, W/L, value, model…); the name label can be dragged on its own</td></tr>
 </table>
-<h3>連線規則</h3>
+<h3>Connection rules</h3>
 <ul>
-<li>線的端點碰到 pin、另一條線、或元件的引線，就算相連；十字交叉經過不算。</li>
-<li>3 條以上分支相交才畫黑點。</li>
-<li>同名的 port / net 名稱標籤視為相連。</li>
-<li>元件放到線上會自動把線剪開、變成串聯；底下有接點時不剪，並提示。</li>
-<li>元件兩端被線短路時，右側會出現警告。</li>
+<li>A wire end touching a pin, another wire, or a part's lead is connected; wires that just cross are not.</li>
+<li>A junction dot is drawn only where 3 or more branches meet.</li>
+<li>Ports and net labels with the same name are connected.</li>
+<li>Dropping a part onto a wire cuts the wire and puts the part in series. If a junction is under the part, the wire is left alone and a message explains why.</li>
+<li>A warning appears on the right when both ends of a part are shorted by a wire.</li>
 </ul>
-<div class="note">畫圖頁的內容存在瀏覽器裡；要保存或帶到別台電腦請用「存檔 JSON」，之後「開啟 JSON」讀回來。</div>
+<div class="note">The drawing is kept in your browser. To keep it or move it to another computer, use “存檔 JSON” (Save JSON) and later “開啟 JSON” (Open JSON).</div>
 </section>
 
-<section id="syntax"><h2>支援的元件與語法</h2>
-<table><tr><th style="width:34%">元件</th><th>說明</th></tr>
-<tr><td><code>M</code></td><td>MOSFET (NMOS / PMOS 由 model 名稱判斷)</td></tr>
-<tr><td><code>Q</code></td><td>BJT (NPN / PNP)</td></tr>
+<section id="syntax"><h2>Supported devices and syntax</h2>
+<table><tr><th style="width:34%">Device</th><th>Notes</th></tr>
+<tr><td><code>M</code></td><td>MOSFET (NMOS/PMOS decided from the model name)</td></tr>
+<tr><td><code>Q</code></td><td>BJT (NPN/PNP)</td></tr>
 <tr><td><code>J</code></td><td>JFET</td></tr>
-<tr><td><code>R C L D</code></td><td>電阻、電容、電感、二極體</td></tr>
-<tr><td><code>V I</code></td><td>電壓源、電流源 (DC / 訊號源)</td></tr>
-<tr><td><code>E G F H</code></td><td>受控源 (含運算放大器畫法)</td></tr>
-<tr><td><code>X</code></td><td>subckt instance</td></tr>
+<tr><td><code>R C L D</code></td><td>Resistor, capacitor, inductor, diode</td></tr>
+<tr><td><code>V I</code></td><td>Voltage and current sources (DC / signal)</td></tr>
+<tr><td><code>E G F H</code></td><td>Controlled sources (including op-amp drawing)</td></tr>
+<tr><td><code>X</code></td><td>Subckt instance</td></tr>
 </table>
-<p>語法：第一行 title、<code>*</code> 註解、<code>$</code> 行內註解、<code>+</code> 續行、<code>.subckt/.ends</code>、<code>.model</code>、<code>.include/.inc</code>、<code>.global</code>、<code>.end</code>。
-<code>0 / gnd / vss…</code> 視為地，<code>vdd / vcc / avdd…</code> 視為電源。</p>
+<p>Syntax: title on the first line, <code>*</code> comments, <code>$</code> inline comments, <code>+</code> continuation lines, <code>.subckt/.ends</code>, <code>.model</code>, <code>.include/.inc</code>, <code>.global</code>, <code>.end</code>.
+Nets such as <code>0 / gnd / vss…</code> are treated as ground and <code>vdd / vcc / avdd…</code> as supplies.</p>
 </section>
 
-<section id="faq"><h2>常見問題</h2>
-<h3>電路很大，連線很亂？</h3><p>用 <code>--style label</code> 改成標 net 名稱，或用 <code>--edit</code> 手動拖曳；也可以換 <code>--seed</code> 試不同排列。</p>
-<h3>只想要某一個 subckt？</h3><p><code>--cell 名稱</code>，最上層用 <code>--cell TOP</code>；輸出副檔名用 <code>.svg</code> 就只輸出 SVG。</p>
-<h3>公司電腦不能裝套件？</h3><p>不需要裝，只要有 Python (含 Spyder 內建的 Python) 就能跑；整個工具就是一個 <code>.py</code> 純文字檔。</p>
+<section id="faq"><h2>FAQ</h2>
+<h3>The circuit is large and the wiring is messy</h3><p>Use <code>--style label</code> to label nets instead of drawing wires, or <code>--edit</code> to arrange it by hand. Another <code>--seed</code> may also give a better arrangement.</p>
+<h3>I only want one subckt</h3><p>Use <code>--cell NAME</code> (<code>--cell TOP</code> for the top level). Give the output a <code>.svg</code> extension to get SVG only.</p>
+<h3>My work computer can't install packages</h3><p>Nothing needs installing. Any Python works, including the one bundled with Spyder; the whole tool is one plain-text <code>.py</code> file.</p>
 </section>
 </main>
 <footer>hspice2sch · <a href="https://github.com/pycilin/hspice2sch">github.com/pycilin/hspice2sch</a></footer>
