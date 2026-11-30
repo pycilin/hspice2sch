@@ -1766,6 +1766,7 @@ DRAW_PARTS = [
     ('dio', '二極體 D', 'D', '', ['a', 'k'], ['a', 'k'], {'model': 'dmod'}),
     ('npn', 'NPN', 'Q', 'n', ['c', 'b', 'e'], ['c', 'b', 'e'], {'model': 'npn'}),
     ('pnp', 'PNP', 'Q', 'p', ['c', 'b', 'e'], ['c', 'b', 'e'], {'model': 'pnp'}),
+    ('vcvs', '相依電壓源 E', 'E', '', ['p', 'n', 'cp', 'cn'], ['+', '-', 'c+', 'c-'], {'value': '2'}),
     ('opamp', '運算放大器', 'E', '', ['o', '0', 'p', 'n'], ['o', 'p', 'n'], {'value': '1e5'}),
 ]
 
@@ -1783,7 +1784,7 @@ def draw_library():
             g['LABEL_SINK'] = []
             try:
                 fn = {'res_s': sym_R_small, 'cap_s': sym_C_small}.get(key) or (
-                    sym_M if kind == 'M' else (sym_opamp if kind == 'E' else SYMBOL_FUNCS[kind]))
+                    sym_M if kind == 'M' else (sym_opamp if key == 'opamp' else SYMBOL_FUNCS[kind]))
                 svg, pins, hw, hh = fn(d)
                 lb = list(LABEL_SINK[0][:3]) if LABEL_SINK else [hw + 4, -hh + 12, 'start']
             finally:
@@ -1811,7 +1812,7 @@ def draw_library():
 
 
 DRAW_KEYS = {'R': ['res'], 'C': ['cap'], 'L': ['ind'], 'D': ['dio'], 'I': ['idc'], 'V': ['vdc', 'vsig'],
-             'E': ['opamp'], 'Mn': ['nmos'], 'Mp': ['pmos'], 'Qn': ['npn'], 'Qp': ['pnp']}
+             'E': ['opamp', 'vcvs'], 'Mn': ['nmos'], 'Mp': ['pmos'], 'Qn': ['npn'], 'Qp': ['pnp']}
 
 
 def draw_desc(d, sym, labs, lib):
@@ -3723,9 +3724,9 @@ function buildNetlist() {
                  (q.w ? ` W=${san(q.w)}` : '') + (q.l ? ` L=${san(q.l)}` : '') + (q.extra ? ' ' + q.extra.trim() : ''));
     } else if (L.kind === 'Q') lines.push(`${n} ${N[0]} ${N[1]} ${N[2]} ${san(q.model)}`);
     else if (L.kind === 'D') lines.push(`${n} ${N[0]} ${N[1]} ${san(q.model)}`);
-    else if (L.kind === 'E') lines.push(`${n} ${N[0]} ${gndName} ${N[1]} ${N[2]} ${String(q.value).trim()}`);
+    else if (L.key === 'opamp') lines.push(`${n} ${N[0]} ${gndName} ${N[1]} ${N[2]} ${String(q.value).trim()}`);
     else if (L.kind === 'X') lines.push(`${n} ${L.order.map(o => typeof o === 'number' ? N[o] : o).join(' ')} ${String(q.tail || '').trim()}`.trim());
-    else lines.push(`${n} ${N[0]} ${N[1]} ${String(q.value).trim()}`);
+    else lines.push(`${n} ${N.join(' ')} ${String(q.value).trim()}`);
   });
   for (const [r, c] of cnt) if (c === 1 && hasW.has(r) && !(nm.get(r) && nm.get(r).pri > 0) && !alias.has(r)) warn.push(`線只接到一個 pin: ${who.get(r)}`);
   const title = san(o.name) || 'mycell', out = [`* ${title}  (由 hspice2sch 畫圖產生)`];
@@ -4184,7 +4185,7 @@ const palBtn = l => {
   return `<button data-key="${l.key}" title="${esc(l.label)}"><svg viewBox="${vb.join(' ')}">${l.svg}${extra}</svg>${esc(l.label)}</button>`;
 };
 const PALG = [['電晶體', ['nmos', 'pmos', 'npn', 'pnp']], ['被動元件', ['res', 'cap', 'res_s', 'cap_s', 'ind', 'dio']],
-  ['電源 / 放大器', ['vdc', 'vsig', 'idc', 'opamp']], ['連接', ['vdd', 'gnd', 'port', 'label']]];
+  ['電源 / 放大器', ['vdc', 'vsig', 'idc', 'vcvs', 'opamp']], ['連接', ['vdd', 'gnd', 'port', 'label']]];
 { const used = new Set(PALG.flatMap(g => g[1])), rest = LIB.filter(l => !used.has(l.key)).map(l => l.key);
   $('pal').innerHTML = PALG.concat(rest.length ? [['其他', rest]] : []).map(([t, ks]) =>
     `<h4>${t}</h4><div class="gr">${ks.filter(k => LK[k]).map(k => palBtn(LK[k])).join('')}</div>`).join(''); }
