@@ -76,6 +76,76 @@ kbd{font:11px "SF Mono",Menlo,Consolas,monospace;background:#f6f7f9;border:1px s
 #status .sp{flex:1}
 #st-mode{font-weight:600;color:var(--ink)}
 #msg{color:var(--ok);font-weight:600}
+.wv{--wa:#2563eb;--wl:#dde1e8;--wm:#8a93a3;--ws:#5b6475;color:#1d2433;font:13px/1.45 -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;text-align:left}
+.wv *{box-sizing:border-box}
+.wv [hidden]{display:none!important}
+.wv-tpl{display:flex;flex-direction:column;gap:6px}
+.wv-g{display:flex;align-items:flex-start;gap:8px}
+.wv-gt{width:66px;flex:none;font-size:11px;font-weight:600;color:var(--wm);padding-top:6px;letter-spacing:.5px}
+.wv-chips{display:flex;flex-wrap:wrap;gap:5px}
+.wv .wv-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wl);background:#fff;border-radius:7px;padding:3px 9px 3px 6px;cursor:pointer;font:12px/1.3 inherit;color:#34405a;height:auto;margin:0}
+.wv .wv-chip:hover{border-color:#a9bdf0;background:#f7f9ff}
+.wv .wv-chip svg{width:30px;height:14px;color:#6b7a99;flex:none}
+.wv .wv-chip.on{border-color:var(--wa);background:#eaf1ff;color:#1747b3;box-shadow:0 0 0 1px var(--wa) inset}
+.wv .wv-chip.on svg{color:var(--wa)}
+.wv-main{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:16px;margin-top:12px;align-items:start}
+@media(max-width:760px){.wv-main{grid-template-columns:1fr}}
+.wv-form,.wv-opts{background:#fff;border:1px solid var(--wl);border-radius:9px;padding:10px 12px}
+.wv-opts{margin-top:10px}
+.wv-ft{font-weight:600;font-size:13px;margin-bottom:6px}
+.wv-ft span{display:block;font-weight:normal;font-size:11px;color:var(--wm);margin-top:2px}
+.wv-f{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:0 8px;margin:4px 0}
+.wv-f label{font-size:12px;color:var(--ws)}
+.wv-f label i{font-style:normal;color:var(--wm)}
+.wv input,.wv textarea{width:100%;padding:4px 7px;border:1px solid var(--wl);border-radius:6px;font:12.5px ui-monospace,Menlo,Consolas,monospace;color:#1d2433;background:#fff;margin:0;height:auto}
+.wv input:focus,.wv textarea:focus{outline:none;border-color:var(--wa);box-shadow:0 0 0 2px #dbe6ff}
+.wv input.bad{border-color:#e5484d;background:#fff6f6}
+.wv input[type=checkbox]{width:auto;margin:0 4px 0 0;vertical-align:-2px}
+.wv-f .h{grid-column:2;font-size:11px;color:var(--wm);min-height:14px;line-height:14px}
+.wv-f .h.w{color:#c2410c}
+.wv-ck{display:block;font-size:12px;margin:6px 0 2px;cursor:pointer}
+.wv-sub{margin-left:18px}
+.wv-pts{margin-top:6px}
+.wv-pth,.wv-ptr{display:grid;grid-template-columns:22px 1fr 1fr 24px;gap:5px;align-items:center;margin:3px 0}
+.wv-pth{font-size:11px;color:var(--wm)}
+.wv-ptr>span{font-size:11px;color:var(--wm);text-align:right}
+.wv .wv-x{border:none;background:none;color:#b3b9c5;cursor:pointer;font-size:13px;padding:0;height:auto}
+.wv .wv-x:hover{color:#e5484d}
+.wv-pta{display:flex;gap:6px;margin-top:6px}
+.wv-note{font-size:11px;color:var(--wm);margin-top:5px}
+.wv .wv-btn{border:1px solid var(--wl);background:#fff;border-radius:6px;padding:3px 10px;font:12px inherit;color:#34405a;cursor:pointer;height:auto;margin:0}
+.wv .wv-btn:hover{background:#f3f5f9}
+.wv-plot{background:#fff;border:1px solid var(--wl);border-radius:9px;position:relative;overflow:hidden}
+.wv-plot svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;font-family:ui-monospace,Menlo,Consolas,monospace}
+.wv-pt{cursor:grab}.wv-pt:hover{fill:#2563eb}
+.wv-ro{position:absolute;top:4px;right:12px;font:11.5px ui-monospace,Menlo,Consolas,monospace;color:#34405a;background:rgba(255,255,255,.9);padding:1px 4px;border-radius:4px;pointer-events:none}
+.wv-pbar{display:flex;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--wl);font-size:12px;color:var(--ws);background:#fafbfc}
+.wv-pbar input{width:86px}
+.wv-tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;background:#eaf1ff;color:#1747b3;margin-right:6px}
+.wv-tag.once{background:#eef0f4;color:#5b6475}
+.wv-msg div{font-size:12px;padding:4px 9px;border-radius:6px;margin-top:6px}
+.wv-msg .e{background:#fff0f0;color:#b42318;border:1px solid #fbd3d0}
+.wv-msg .w{background:#fff8eb;color:#9a5b00;border:1px solid #f6dfb1}
+.wv-out{margin-top:10px}
+.wv-oh{display:flex;align-items:center;font-size:12px}
+.wv-out pre{background:#1f2633;color:#e6e9ef;border-radius:8px;padding:10px 12px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.wv-tr{font-size:12px;color:var(--ws)}
+.wv-tr code{background:#eef0f4;padding:1px 6px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.wv-raw{resize:vertical}
+.wv-conv{margin-top:6px}
+.wv-modal{position:fixed;inset:0;background:rgba(17,24,39,.45);display:flex;align-items:center;justify-content:center;z-index:9999}
+.wv-dlg{background:#f4f6f9;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.35);width:min(1120px,96vw);max-height:94vh;display:flex;flex-direction:column;font:13px -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;color:#1d2433}
+.wv-dh{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#1f2633;color:#fff;border-radius:12px 12px 0 0;font-weight:600;font-size:14px}
+.wv-dn{font-weight:normal;color:#aeb8c9;font-family:ui-monospace,Menlo,Consolas,monospace}
+.wv-dlg .wv-btn{border:1px solid #d5dae3;background:#fff;border-radius:6px;padding:5px 14px;font:13px inherit;color:#34405a;cursor:pointer;height:auto}
+.wv-dlg .wv-dh .wv-btn{background:transparent;border-color:#46536b;color:#dfe5ef;padding:2px 9px}
+.wv-dlg .wv-btn.pri{background:#2563eb;border-color:#2563eb;color:#fff}
+.wv-dlg .wv-btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.wv-db{padding:14px 18px;overflow:auto}
+.wv-df{display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid #dde1e8}
+.wv-dm{font-size:12px;color:#b42318}
+.wvrow{display:flex;align-items:center;gap:8px;margin:2px 0 6px 0}
+.wvrow .wvsum{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style></head><body>
 <div id="top"><span class="logo">hspice2sch <i>· 畫電路 → HSPICE netlist</i></span><span class="tag" id="booktag"></span><span class="sp"></span>
 <button id="b-help" title="操作說明">? 說明</button></div>
@@ -119,8 +189,739 @@ kbd{font:11px "SF Mono",Menlo,Consolas,monospace;background:#f6f7f9;border:1px s
 </div>
 </div>
 <div id="status"><span id="st-mode"></span><span id="st-hint"></span><span class="sp"></span><span id="msg"></span><span id="st-count"></span></div>
+<script>/* ===== hspice2sch 波形編輯器 (Wave): 設定波形 -> 預覽 -> HSPICE 電源語法 ===== */
+const Wave = (() => {
+'use strict';
+// ------------------------------------------------------------ 數字 / 單位
+const SUF = {t: 1e12, g: 1e9, meg: 1e6, x: 1e6, k: 1e3, mil: 25.4e-6, m: 1e-3, u: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15, a: 1e-18};
+const NUMRE = /^([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)(meg|mil|[tgxkmunpfa])?([a-z]*)$/i;
+function num(s) {
+  if (typeof s === 'number') return s;
+  const m = NUMRE.exec(String(s == null ? '' : s).trim());
+  if (!m) return NaN;
+  return parseFloat(m[1]) * (m[2] ? SUF[m[2].toLowerCase()] : 1);
+}
+const blank = s => s == null || String(s).trim() === '';
+const ENG = [[1e12, 't'], [1e9, 'g'], [1e6, 'meg'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'u'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f'], [1e-18, 'a']];
+function eng(v, d = 4) {                       // HSPICE 寫法: 2.5n, 1meg
+  if (v === 0 || Object.is(v, -0)) return '0';
+  if (!isFinite(v)) return String(v);
+  const a = Math.abs(v);
+  let i = ENG.findIndex(([s]) => a >= s * (1 - 1e-12));
+  if (i < 0) i = ENG.length - 1;
+  let x = +(v / ENG[i][0]).toPrecision(d);
+  if (Math.abs(x) >= 1000 && i > 0) { i--; x = +(v / ENG[i][0]).toPrecision(d); }
+  return String(x) + ENG[i][1];
+}
+const pretty = (v, d = 4) => eng(v, d).replace(/meg$/, 'M').replace(/g$/, 'G').replace(/t$/, 'T').replace(/u$/, 'µ');   // 給人看的寫法
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+// ------------------------------------------------------------ 範本 (使用者看到的波形種類)
+const F = (key, label, unit, dV, dI, opt) => ({key, label, unit, dV, dI: dI == null ? dV : dI, opt: !!opt});
+const LO = F('lo', '低準位', 'v', '0', '0'), HI = F('hi', '高準位', 'v', '1.8', '100u');
+const TD = F('td', '延遲 td', 't', '0'), FREQ = F('f', '頻率', 'f', '100meg');
+const TPL = [
+  {id: 'clock', grp: 'per', name: '方波 / 時脈', fields: [LO, HI, FREQ, F('duty', '責任週期', 'pct', '50'), F('tr', '上升時間 tr', 't', '50p'), F('tf', '下降時間 tf', 't', '50p'), TD],
+   tip: '責任週期以 50% 準位量測: (pw + (tr+tf)/2) / per'},
+  {id: 'sine', grp: 'per', name: '正弦波', fields: [F('vo', '偏移 (中心)', 'v', '0.9', '50u'), F('va', '振幅 (峰值)', 'v', '0.9', '50u'), F('f', '頻率', 'f', '1meg'), F('ph', '相位', 'deg', '0'), TD]},
+  {id: 'tri', grp: 'per', name: '三角波', fields: [LO, HI, F('f', '頻率', 'f', '1meg'), TD], tip: '用 PWL 加 R (重複) 產生'},
+  {id: 'saw', grp: 'per', name: '鋸齒波', fields: [LO, HI, F('f', '頻率', 'f', '1meg'), F('fall', '回落時間', 't', '1n'), TD], tip: '用 PWL 加 R (重複) 產生'},
+  {id: 'pwlr', grp: 'per', name: '任意週期 PWL', pts: true, fields: [F('rst', '從哪個時間點重複', 't', '0'), TD],
+   tip: '一個週期的轉折點, 跑完最後一點後從「重複起點」再來一次 (R=)'},
+  {id: 'patr', grp: 'per', name: '位元圖樣 (重複)', bits: true, fields: [HI, LO, F('ts', '每個位元時間', 't', '1n'), F('tr', '上升時間 tr', 't', '50p'), F('tf', '下降時間 tf', 't', '50p'), TD,
+   F('rb', '從第幾個位元重複', 'x', '1'), F('rep', '重複次數 (-1 = 無限)', 'x', '-1')]},
+  {id: 'sffm', grp: 'per', name: 'FM 調頻', fields: [F('vo', '偏移', 'v', '0.9', '50u'), F('va', '振幅', 'v', '0.9', '50u'), F('fc', '載波頻率', 'f', '10meg'), F('mdi', '調變指數', 'x', '5'), F('fs', '訊號頻率', 'f', '1meg')]},
+  {id: 'am', grp: 'per', name: 'AM 調幅', fields: [F('sa', '振幅', 'v', '0.5', '50u'), F('oc', '偏移常數', 'x', '1'), F('fm', '調變頻率', 'f', '1meg'), F('fc', '載波頻率', 'f', '20meg'), TD]},
+
+  {id: 'dc', grp: 'once', name: '直流 DC', fields: [F('dcv', '數值', 'v', '1.8', '10u')]},
+  {id: 'pulse1', grp: 'once', name: '單一脈衝', fields: [LO, HI, F('td', '延遲 td', 't', '1n'), F('tr', '上升時間 tr', 't', '50p'), F('tf', '下降時間 tf', 't', '50p'), F('pw', '脈寬 pw', 't', '2n')]},
+  {id: 'step', grp: 'once', name: '步階', fields: [F('v0', '起始值', 'v', '0', '0'), F('v1', '最終值', 'v', '1.8', '100u'), F('t0', '開始時間', 't', '1n'), F('tr', '上升時間', 't', '50p')]},
+  {id: 'ramp', grp: 'once', name: '斜坡', fields: [F('v0', '起始值', 'v', '0', '0'), F('v1', '最終值', 'v', '1.8', '100u'), F('t0', '開始時間', 't', '1n'), F('t1', '結束時間', 't', '11n')]},
+  {id: 'exp', grp: 'once', name: '指數 (RC 充放電)', fields: [F('e1', '初始值', 'v', '0', '0'), F('e2', '目標值', 'v', '1.8', '100u'), F('td1', '上升開始 td1', 't', '1n'), F('tau1', '上升時間常數 τ1', 't', '2n'),
+   F('td2', '下降開始 td2', 't', '20n'), F('tau2', '下降時間常數 τ2', 't', '4n')]},
+  {id: 'dsin', grp: 'once', name: '阻尼正弦', fields: [F('vo', '偏移 (中心)', 'v', '0.9', '50u'), F('va', '振幅 (峰值)', 'v', '0.9', '50u'), F('f', '頻率', 'f', '100meg'), TD,
+   F('th', '阻尼係數 θ', 'inv', '50meg'), F('ph', '相位', 'deg', '0')]},
+  {id: 'pwl', grp: 'once', name: '任意 PWL', pts: true, fields: [TD]},
+  {id: 'pat', grp: 'once', name: '位元序列 (一次)', bits: true, fields: [HI, LO, F('ts', '每個位元時間', 't', '1n'), F('tr', '上升時間 tr', 't', '50p'), F('tf', '下降時間 tf', 't', '50p'), TD]},
+
+  {id: 'pulse', grp: 'raw', name: 'PULSE 原始參數', fields: [F('p1', 'v1 初始值', 'v', '0', '0'), F('p2', 'v2 脈衝值', 'v', '1.8', '100u'), TD, F('tr', 'tr 上升', 't', '50p'),
+   F('tf', 'tf 下降', 't', '50p'), F('pw', 'pw 脈寬', 't', '1n', '1n', true), F('per', 'per 週期', 't', '2n', '2n', true)],
+   tip: 'PULSE(v1 v2 td tr tf pw per); pw / per 留白 = HSPICE 預設 (到模擬結束, 只有一個脈衝)'},
+  {id: 'custom', grp: 'raw', name: '自訂文字', fields: []},
+];
+const TP = Object.fromEntries(TPL.map(t => [t.id, t]));
+const GRP = [['per', '週期性'], ['once', '非週期'], ['raw', '原始 / 自訂']];
+const ICON = {   // 範本小圖 (0..1 時間 -> 0..1 準位)
+  clock: u => ((u * 2) % 1) < 0.5 ? 1 : 0, sine: u => 0.5 + 0.45 * Math.sin(u * 4 * Math.PI), tri: u => 1 - Math.abs(((u * 2) % 1) * 2 - 1),
+  saw: u => (u * 2) % 1, pwlr: u => [0, .2, .9, .9, .5, 0][Math.floor((u * 2 % 1) * 6)], patr: u => [1, 0, 1, 1, 0, 0, 1, 0][Math.floor(u * 8)],
+  sffm: u => 0.5 + 0.45 * Math.sin(2 * Math.PI * (4 * u) + 3 * Math.sin(2 * Math.PI * u)), am: u => 0.5 + 0.45 * (0.6 + 0.4 * Math.sin(2 * Math.PI * u)) * Math.sin(2 * Math.PI * 9 * u),
+  dc: () => 0.7, pulse1: u => u > 0.3 && u < 0.65 ? 1 : 0, step: u => u > 0.35 ? 1 : 0, ramp: u => u < 0.2 ? 0 : u > 0.8 ? 1 : (u - 0.2) / 0.6,
+  exp: u => u < 0.15 ? 0 : u < 0.6 ? 1 - Math.exp(-(u - 0.15) * 9) : (1 - Math.exp(-0.45 * 9)) * Math.exp(-(u - 0.6) * 8),
+  dsin: u => 0.5 + 0.48 * Math.exp(-u * 3) * Math.sin(2 * Math.PI * 5 * u), pwl: u => [0, .3, 1, .6, .6, .1][Math.floor(u * 6) % 6],
+  pat: u => [0, 1, 1, 0, 1, 0, 0, 1][Math.floor(u * 8)], pulse: u => u > 0.2 && u < 0.5 ? 1 : 0, custom: () => NaN,
+};
+function iconSvg(id) {
+  const f = ICON[id];
+  if (id === 'custom') return '<svg viewBox="0 0 36 16"><text x="18" y="12" text-anchor="middle" font-size="10" fill="currentColor">abc</text></svg>';
+  const pts = [];
+  for (let i = 0; i <= 72; i++) { const u = Math.min(i / 72, 0.9999); pts.push(`${(1 + u * 34).toFixed(1)},${(14 - f(u) * 12).toFixed(1)}`); }
+  return `<svg viewBox="0 0 36 16"><polyline points="${pts.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+}
+
+// ------------------------------------------------------------ 狀態
+const DEFPTS = {V: [['0', '0'], ['1n', '0'], ['1.2n', '1.8'], ['4n', '1.8'], ['4.2n', '0.9'], ['7n', '0.9'], ['7.5n', '0']],
+                I: [['0', '0'], ['1n', '0'], ['1.2n', '100u'], ['4n', '100u'], ['4.2n', '50u'], ['7n', '50u'], ['7.5n', '0']]};
+function fresh(kind = 'V', tpl = 'clock') {
+  return {tpl, f: {}, pts: DEFPTS[kind === 'I' ? 'I' : 'V'].map(p => p.slice()), bits: '10110010', raw: '',
+          useDC: false, dc: '0', useAC: false, acm: '1', acp: '0', view: ''};
+}
+const clone = o => JSON.parse(JSON.stringify(o));
+function fv(st, key, kind) {          // 欄位值: 使用者填的, 沒填就是範本預設
+  if (st.f[key] != null) return String(st.f[key]);
+  for (const t of TPL) for (const fd of t.fields) if (fd.key === key && (t.id === st.tpl)) return kind === 'I' ? fd.dI : fd.dV;
+  for (const t of TPL) for (const fd of t.fields) if (fd.key === key) return kind === 'I' ? fd.dI : fd.dV;
+  return '';
+}
+
+// ------------------------------------------------------------ 範本 -> HSPICE 函式
+// 回傳 {fn, args[], pts, R, TD, bits, RB, Rn, err[], warn[]}
+function build(st, kind) {
+  const t = TP[st.tpl] || TP.clock, err = [], warn = [];
+  const v = k => fv(st, k, kind).trim(), n = k => num(v(k));
+  const need = (...ks) => { const bad = ks.filter(k => !isFinite(n(k))); if (bad.length) err.push(`${bad.map(k => lab(t, k)).join('、')} 要填數字才算得出波形`); return !bad.length; };
+  const pos = (k, strict = true) => { const x = n(k); if (isFinite(x) && (strict ? x <= 0 : x < 0)) err.push(`${lab(t, k)} 要${strict ? '大於' : '不小於'} 0`); };
+  const tdOpt = () => { const x = v('td'); return blank(x) || num(x) === 0 ? '' : x; };
+  let fu = {fn: '', args: []};
+  switch (t.id) {
+    case 'dc': fu = {fn: 'DC', args: [v('dcv')]}; break;
+    case 'clock': {
+      if (need('f', 'duty', 'tr', 'tf')) {
+        const f = n('f'), duty = n('duty'), tr = n('tr'), tf = n('tf');
+        pos('f'); pos('tr', false); pos('tf', false);
+        const per = 1 / f, pw = duty / 100 * per - (tr + tf) / 2;
+        if (duty <= 0 || duty >= 100) err.push('責任週期要在 0% 和 100% 之間');
+        else if (pw < 0) err.push(`責任週期 ${duty}% 太小: 上升+下降時間 ${pretty(tr + tf)}s 佔掉太多 (週期 ${pretty(per)}s)`);
+        else if (tr + pw + tf > per * (1 + 1e-9)) err.push(`責任週期 ${duty}% 太大: 高準位加上升/下降時間超過一個週期`);
+        if (f > 0 && tr + tf > 0.5 / f) warn.push('上升+下降時間超過半個週期, 波形會很像三角波');
+        fu = {fn: 'PULSE', args: [v('lo'), v('hi'), v('td') || '0', v('tr'), v('tf'), eng(Math.max(pw, 0), 6), eng(per, 6)]};
+      }
+      break;
+    }
+    case 'pulse1':
+      pos('pw', false); pos('tr', false); pos('tf', false);
+      fu = {fn: 'PULSE', args: [v('lo'), v('hi'), v('td') || '0', v('tr'), v('tf'), v('pw')]};
+      warn.push('只會有一個脈衝 (沒有填週期 per, HSPICE 會把週期當成整個模擬時間)');
+      break;
+    case 'pulse': {
+      const ks = ['p1', 'p2', 'td', 'tr', 'tf', 'pw', 'per'], a = ks.map(v);
+      let last = a.length; while (last > 2 && blank(a[last - 1])) last--;
+      if (a.slice(0, last).some(blank)) err.push('PULSE 的參數是照位置排的: 中間的參數不能空白 (後面的才可以省略)');
+      if (blank(a[0]) || blank(a[1])) err.push('v1、v2 一定要填');
+      const tr = num(a[3]), tf = num(a[4]), pw = num(a[5]), per = num(a[6]);
+      if (isFinite(per) && isFinite(pw) && isFinite(tr) && isFinite(tf) && tr + pw + tf > per * (1 + 1e-9)) err.push(`tr + pw + tf (${pretty(tr + pw + tf)}s) 比週期 per (${pretty(per)}s) 長`);
+      if (isFinite(per) && per <= 0) err.push('週期 per 要大於 0');
+      if (blank(a[6])) warn.push('沒有週期 per: 只有一個脈衝');
+      fu = {fn: 'PULSE', args: a.slice(0, last)};
+      break;
+    }
+    case 'sine': case 'dsin': {
+      pos('f');
+      const a = [v('vo'), v('va'), v('f'), v('td') || '0', t.id === 'dsin' ? v('th') || '0' : '0', v('ph') || '0'];
+      while (a.length > 3 && num(a[a.length - 1]) === 0) a.pop();       // 尾端的 0 = HSPICE 預設, 省略
+      if (t.id === 'dsin' && !(n('th') > 0)) warn.push('阻尼係數 θ = 0 時就是一般正弦波');
+      fu = {fn: 'SIN', args: a};
+      break;
+    }
+    case 'tri': case 'saw':
+      if (need('f') && (t.id === 'tri' || need('fall'))) {
+        pos('f');
+        const per = 1 / n('f'), lo = v('lo'), hi = v('hi');
+        if (t.id === 'saw') pos('fall');
+        if (t.id === 'saw' && n('fall') >= per) err.push(`回落時間要比週期 (${pretty(per)}s) 短`);
+        const pts = t.id === 'tri' ? [['0', lo], [eng(per / 2, 6), hi], [eng(per, 6), lo]]
+                                   : [['0', lo], [eng(per - n('fall'), 6), hi], [eng(per, 6), lo]];
+        fu = {fn: 'PWL', pts, R: '0', TD: tdOpt()};
+      }
+      break;
+    case 'step': case 'ramp': {
+      const v0 = v('v0'), v1 = v('v1');
+      if (need('t0', t.id === 'step' ? 'tr' : 't1')) {
+        const t0 = n('t0'), t1 = t.id === 'step' ? t0 + n('tr') : n('t1');
+        pos('t0', false);
+        if (!(t1 > t0)) err.push(t.id === 'step' ? '上升時間要大於 0 (PWL 的時間點必須遞增)' : '結束時間要比開始時間晚');
+        fu = {fn: 'PWL', pts: t0 > 0 ? [['0', v0], [v('t0'), v0], [eng(t1, 6), v1]] : [['0', v0], [eng(t1, 6), v1]], TD: ''};
+        if (t.id === 'ramp') fu.pts[fu.pts.length - 1][0] = v('t1');
+      }
+      break;
+    }
+    case 'exp': {
+      ['tau1', 'tau2'].forEach(k => pos(k));
+      if (isFinite(n('td1')) && isFinite(n('td2')) && n('td2') <= n('td1')) err.push('下降開始 td2 要比上升開始 td1 晚');
+      fu = {fn: 'EXP', args: ['e1', 'e2', 'td1', 'tau1', 'td2', 'tau2'].map(v)};
+      break;
+    }
+    case 'pwl': case 'pwlr': {
+      const pts = st.pts.map(p => [String(p[0]).trim(), String(p[1]).trim()]).filter(p => !(blank(p[0]) && blank(p[1])));
+      if (pts.length < 2) err.push('PWL 至少要兩個點');
+      pts.forEach((p, i) => { if (blank(p[0]) || blank(p[1])) err.push(`第 ${i + 1} 點沒填完`); });
+      for (let i = 1; i < pts.length; i++) { const a = num(pts[i - 1][0]), b = num(pts[i][0]); if (isFinite(a) && isFinite(b) && b <= a) { err.push(`第 ${i + 1} 點的時間 (${pts[i][0]}) 沒有比前一點晚: PWL 時間必須遞增`); break; } }
+      fu = {fn: 'PWL', pts, TD: tdOpt()};
+      if (t.id === 'pwlr') {
+        const r = v('rst') || '0'; fu.R = r;
+        const rt = num(r);
+        if (isFinite(rt) && !pts.some(p => Math.abs(num(p[0]) - rt) <= 1e-15 + Math.abs(rt) * 1e-9)) err.push(`重複起點 ${r} 必須剛好是其中一個點的時間 (HSPICE 規定)`);
+        if (pts.length && isFinite(rt) && rt >= num(pts[pts.length - 1][0])) err.push('重複起點要比最後一點早');
+      }
+      break;
+    }
+    case 'pat': case 'patr': {
+      const bits = String(st.bits || '').replace(/^b/i, '').replace(/[\s_]/g, '');
+      if (!bits) err.push('請輸入位元, 例如 10110010');
+      else if (!/^[01mz]+$/i.test(bits)) err.push('位元只能用 0、1 (也可用 m = 中間準位、z = 高阻抗)');
+      pos('ts');
+      fu = {fn: 'PAT', args: ['hi', 'lo', 'td', 'tr', 'tf', 'ts'].map(k => v(k) || '0'), bits: bits.toLowerCase()};
+      if (t.id === 'patr') {
+        const rb = Math.round(n('rb')), rep = Math.round(n('rep'));
+        if (!(rb >= 1 && rb <= bits.length)) err.push(`「從第幾個位元重複」要在 1 到 ${bits.length || 1} 之間`);
+        if (!(rep === -1 || rep >= 1)) err.push('重複次數要 ≥ 1, 或 -1 代表無限');
+        fu.RB = isFinite(rb) ? String(rb) : '1'; fu.Rn = isFinite(rep) ? String(rep) : '-1';
+      }
+      if (/z/i.test(bits)) warn.push('z (高阻抗) 在預覽裡畫成中間準位');
+      break;
+    }
+    case 'sffm': pos('fc'); pos('fs', false); fu = {fn: 'SFFM', args: ['vo', 'va', 'fc', 'mdi', 'fs'].map(v)}; break;
+    case 'am': pos('fc'); pos('fm', false); fu = {fn: 'AM', args: ['sa', 'oc', 'fm', 'fc', 'td'].map(k => v(k) || '0')}; break;
+    case 'custom': fu = {fn: 'RAW', text: String(st.raw || '').trim()}; if (!fu.text) err.push('請輸入電源的值, 例如 PULSE(0 1.8 0 50p 50p 1n 2n)'); break;
+  }
+  if (fu.args) fu.args.forEach((a, i) => { if (blank(a) && fu.fn !== 'PULSE') err.push('有欄位沒填'); });
+  fu.err = [...new Set(err)]; fu.warn = warn;
+  return fu;
+}
+function lab(t, k) { const f = t.fields.find(f => f.key === k); return f ? f.label : k; }
+
+function fnText(fu) {
+  switch (fu.fn) {
+    case 'DC': return 'DC ' + fu.args[0];
+    case 'RAW': return fu.text;
+    case 'PWL': return `PWL(${fu.pts.map(p => p[0] + ' ' + p[1]).join('  ')}${fu.R != null ? (num(fu.R) === 0 ? ' R' : ' R=' + fu.R) : ''}${fu.TD ? ' TD=' + fu.TD : ''})`;
+    case 'PAT': return `PAT(${fu.args.join(' ')} b${fu.bits}${fu.RB && fu.RB !== '1' ? ' RB=' + fu.RB : ''}${fu.Rn ? ' R=' + fu.Rn : ''})`;
+    default: return `${fu.fn}(${fu.args.join(' ')})`;
+  }
+}
+function value(st, kind) {
+  const fu = build(st, kind), parts = [];
+  if (st.useDC && fu.fn !== 'DC' && !blank(st.dc)) parts.push('DC ' + String(st.dc).trim());
+  if (fu.fn === 'DC') parts.push(fnText(fu));
+  if (st.useAC && !blank(st.acm)) parts.push('AC ' + String(st.acm).trim() + (blank(st.acp) || num(st.acp) === 0 ? '' : ' ' + String(st.acp).trim()));
+  if (fu.fn !== 'DC') parts.push(fnText(fu));
+  return {fu, text: parts.join(' ')};
+}
+function wrap(line, width = 80) {      // 太長的行用 + 續行
+  if (line.length <= width) return line;
+  const toks = line.split(/ +/), out = [];
+  let cur = '';
+  toks.forEach(t => {
+    if (cur && (cur + ' ' + t).length > width) { out.push(cur); cur = '+ ' + t; }
+    else cur = cur ? cur + ' ' + t : t;
+  });
+  if (cur) out.push(cur);
+  return out.join('\n');
+}
+
+// ------------------------------------------------------------ 讀回現有的 HSPICE 值
+function splitArgs(s) { return s.replace(/,/g, ' ').replace(/\s*=\s*/g, '=').trim().split(/\s+/).filter(Boolean); }
+function parse(src, kind = 'V') {
+  const s = String(src == null ? '' : src).replace(/\r/g, '').replace(/\n\s*\+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  const st = fresh(kind, 'dc');
+  const fm = /\b(PULSE|SIN|EXP|PWL|PAT|SFFM|AM)\s*(\(([^)]*)\)?|\s(.*))/i.exec(s);
+  let head = s, keyTail = [];
+  if (fm) {                     // 函式後面還可能有 DC / AC 或 R= TD= RB= (寫在括號外)
+    const tail = splitArgs(s.slice(fm.index + fm[0].length));
+    keyTail = tail.filter(t => /^(R|TD|RB)(=.*)?$/i.test(t));
+    head = s.slice(0, fm.index) + ' ' + tail.filter(t => !/^(R|TD|RB)(=.*)?$/i.test(t)).join(' ');
+  }
+  head = head.trim();
+  let dc = null;
+  let m = /\bDC\s*=?\s*([^\s=]+)/i.exec(head);
+  if (m) dc = m[1];
+  else if ((m = /^([-+]?(?:\d|\.\d)\S*)/.exec(head.trim()))) dc = m[1];
+  m = /\bAC\s*=?\s*([^\s=]+)(?:\s+([-+]?(?:\d|\.\d)\S*))?/i.exec(head);
+  if (m) { st.useAC = true; st.acm = m[1]; st.acp = m[2] || '0'; }
+  const leftover = head.replace(/\bDC\s*=?\s*[^\s=]+/i, '').replace(/\bAC\s*=?\s*[^\s=]+(\s+[-+]?(?:\d|\.\d)\S*)?/i, '').replace(/^[-+]?(?:\d|\.\d)\S*/, '').trim();
+  if (leftover) return null;                                     // 看不懂的東西 -> 交給「自訂文字」
+  if (!fm) {
+    if (dc == null) return null;
+    st.tpl = 'dc'; st.f.dcv = dc; return st;
+  }
+  if (dc != null) { st.useDC = true; st.dc = dc; }
+  const fn = fm[1].toUpperCase();
+  const a = splitArgs(fm[3] != null ? fm[3] : (fm[4] || '')).concat(keyTail);
+  const set = (keys, vals) => keys.forEach((k, i) => { if (vals[i] != null) st.f[k] = vals[i]; });
+  if (fn === 'PULSE') {
+    if (a.length < 2) return null;
+    st.tpl = 'pulse'; set(['p1', 'p2', 'td', 'tr', 'tf', 'pw', 'per'], a);
+    if (a.length < 7) st.f.per = ''; if (a.length < 6) st.f.pw = ''; if (a.length < 5) st.f.tf = ''; if (a.length < 4) st.f.tr = ''; if (a.length < 3) st.f.td = '';
+  } else if (fn === 'SIN') {
+    if (a.length < 3) return null;
+    const damped = a[4] != null && num(a[4]) !== 0;
+    st.tpl = damped ? 'dsin' : 'sine';
+    set(['vo', 'va', 'f', 'td', 'th', 'ph'], a);
+    if (a[3] == null) st.f.td = '0'; if (a[5] == null) st.f.ph = '0';
+  } else if (fn === 'EXP') {
+    if (a.length < 2) return null;
+    st.tpl = 'exp'; set(['e1', 'e2', 'td1', 'tau1', 'td2', 'tau2'], a);
+  } else if (fn === 'PWL') {
+    const pts = [], rest = [];
+    let R = null, TDv = '';
+    a.forEach(t => {
+      let mm;
+      if (/^R$/i.test(t)) R = '0';
+      else if ((mm = /^R=(.*)$/i.exec(t))) R = mm[1];
+      else if ((mm = /^TD=(.*)$/i.exec(t))) TDv = mm[1];
+      else rest.push(t);
+    });
+    if (rest.length < 4 || rest.length % 2) return null;
+    for (let i = 0; i < rest.length; i += 2) pts.push([rest[i], rest[i + 1]]);
+    st.pts = pts; st.tpl = R != null ? 'pwlr' : 'pwl';
+    if (R != null) st.f.rst = R;
+    st.f.td = TDv || '0';
+  } else if (fn === 'PAT') {
+    const nums = [], keys = {};
+    let bits = '';
+    a.forEach(t => { let mm; if ((mm = /^(RB|R)=(.*)$/i.exec(t))) keys[mm[1].toUpperCase()] = mm[2]; else if (/^b[01mz]+$/i.test(t)) bits += t.slice(1); else nums.push(t); });
+    if (nums.length < 6 || !bits) return null;
+    st.bits = bits;
+    set(['hi', 'lo', 'td', 'tr', 'tf', 'ts'], nums);
+    const rep = keys.R != null ? keys.R : '0';
+    if (num(rep) !== 0) { st.tpl = 'patr'; st.f.rep = rep; st.f.rb = keys.RB || '1'; } else st.tpl = 'pat';
+  } else if (fn === 'SFFM') {
+    if (a.length < 3) return null;
+    st.tpl = 'sffm'; set(['vo', 'va', 'fc', 'mdi', 'fs'], a);
+  } else if (fn === 'AM') {
+    if (a.length < 4) return null;
+    st.tpl = 'am'; set(['sa', 'oc', 'fm', 'fc', 'td'], a); if (a[4] == null) st.f.td = '0';
+  }
+  return st;
+}
+
+// ------------------------------------------------------------ 數值計算 (預覽用, 照 HSPICE 的定義)
+// 回傳 {f(t), bps(t0, t1), per (0 = 非週期), end (自動顯示範圍), fmax}
+function evaluator(fu, tstep) {
+  const N = x => (x == null || String(x).trim() === '') ? undefined : num(x);
+  const ok = (...xs) => xs.every(x => x === undefined || isFinite(x));
+  const rng = (t0, t1, start, per, offs, cap = 4000) => {      // 週期性的轉折點
+    const out = [];
+    if (!(per > 0) || !isFinite(per)) { offs.forEach(o => out.push(start + o)); return out.filter(t => t >= t0 && t <= t1); }
+    let k = Math.max(0, Math.floor((t0 - start) / per) - 1);
+    for (let c = 0; c < cap; c++, k++) { const b = start + k * per; if (b > t1) break; offs.forEach(o => { const t = b + o; if (t >= t0 && t <= t1) out.push(t); }); }
+    return out;
+  };
+  switch (fu.fn) {
+    case 'DC': { const v = N(fu.args[0]); if (!ok(v) || v === undefined) return null; return {f: () => v, bps: () => [], per: 0, end: 0, fmax: 0}; }
+    case 'PULSE': {
+      const [v1, v2] = [N(fu.args[0]), N(fu.args[1])];
+      const td = N(fu.args[2]) || 0, tr = N(fu.args[3]) ?? tstep, tf = N(fu.args[4]) ?? tstep;
+      const pw = N(fu.args[5]) ?? Infinity, per = N(fu.args[6]) ?? Infinity;
+      if (!ok(v1, v2, td, tr, tf) || v1 === undefined || v2 === undefined || isNaN(pw) || isNaN(per)) return null;
+      const f = t => {
+        if (t < td) return v1;
+        let x = t - td;
+        if (isFinite(per) && per > 0) x %= per;
+        if (x < tr) return v1 + (v2 - v1) * (tr > 0 ? x / tr : 1);
+        x -= tr; if (x < pw) return v2;
+        x -= pw; if (x < tf) return v2 + (v1 - v2) * (tf > 0 ? x / tf : 1);
+        return v1;
+      };
+      const offs = [0, tr, tr + pw, tr + pw + tf].filter(isFinite);
+      const once = td + tr + (isFinite(pw) ? pw + tf : 0);
+      const end = isFinite(per) && per > 0 ? td + 3 * per : (once > 0 ? once + Math.max(once * 0.35, (tr + tf) * 4) : 1e-9);
+      return {f, bps: (a, b) => rng(a, b, td, per, offs), per: isFinite(per) ? per : 0, end, fmax: 0, pulse: {td, tr, tf, pw, per}};
+    }
+    case 'SIN': {
+      const [vo, va, fr] = [N(fu.args[0]), N(fu.args[1]), N(fu.args[2])];
+      const td = N(fu.args[3]) || 0, th = N(fu.args[4]) || 0, ph = N(fu.args[5]) || 0;
+      if (!ok(vo, va, fr, td, th, ph) || [vo, va, fr].includes(undefined) || !(fr > 0)) return null;
+      const f = t => t < td ? vo + va * Math.sin(2 * Math.PI * ph / 360) : vo + va * Math.exp(-(t - td) * th) * Math.sin(2 * Math.PI * (fr * (t - td) + ph / 360));
+      const end = td + (th > 0 ? Math.min(Math.max(4 / th, 2 / fr), 60 / fr) : 3 / fr);
+      return {f, bps: (a, b) => td > a && td < b ? [td] : [], per: th > 0 ? 0 : 1 / fr, end, fmax: fr};
+    }
+    case 'EXP': {
+      const [v1, v2] = [N(fu.args[0]), N(fu.args[1])];
+      const td1 = N(fu.args[2]) || 0, tau1 = N(fu.args[3]) ?? tstep, td2 = N(fu.args[4]) ?? (td1 + tstep), tau2 = N(fu.args[5]) ?? tstep;
+      if (!ok(v1, v2, td1, tau1, td2, tau2) || v1 === undefined || v2 === undefined || !(tau1 > 0) || !(tau2 > 0)) return null;
+      const f = t => {
+        if (t < td1) return v1;
+        let v = v1 + (v2 - v1) * (1 - Math.exp(-(t - td1) / tau1));
+        if (t >= td2) v += (v1 - v2) * (1 - Math.exp(-(t - td2) / tau2));
+        return v;
+      };
+      return {f, bps: (a, b) => [td1, td2].filter(t => t >= a && t <= b), per: 0, end: Math.max(td2 + 5 * tau2, td1 + 5 * tau1), fmax: 0};
+    }
+    case 'PWL': {
+      const P = fu.pts.map(p => [N(p[0]), N(p[1])]);
+      const TDv = N(fu.TD) || 0, R = fu.R != null ? N(fu.R) : null;
+      if (P.length < 2 || P.some(p => !ok(...p) || p[0] === undefined || p[1] === undefined) || !ok(TDv) || (fu.R != null && !ok(R))) return null;
+      for (let i = 1; i < P.length; i++) if (!(P[i][0] > P[i - 1][0])) return null;
+      const t0 = P[0][0], tl = P[P.length - 1][0], per = R != null ? tl - R : 0;
+      const interp = x => {
+        if (x <= t0) return P[0][1];
+        if (x >= tl) return P[P.length - 1][1];
+        let lo = 0, hi = P.length - 1;
+        while (hi - lo > 1) { const md = (lo + hi) >> 1; if (P[md][0] <= x) lo = md; else hi = md; }
+        const [xa, ya] = P[lo], [xb, yb] = P[hi];
+        return ya + (yb - ya) * (x - xa) / (xb - xa);
+      };
+      const f = t => {
+        let x = t - TDv;
+        if (R != null && per > 0 && x > tl) x = R + ((x - tl) % per);
+        return interp(x);
+      };
+      const bps = (a, b) => {
+        const out = P.map(p => p[0] + TDv).filter(t => t >= a && t <= b);
+        if (R != null && per > 0) {
+          const offs = P.filter(p => p[0] > R).map(p => p[0] - R);
+          out.push(...rng(a, b, TDv + tl, per, offs));
+        }
+        return out;
+      };
+      const span = tl - Math.min(t0, 0);
+      return {f, bps, per: R != null && per > 0 ? per : 0, end: R != null && per > 0 ? TDv + tl + 2 * per : TDv + tl + span * 0.2, fmax: 0, pts: P, TD: TDv};
+    }
+    case 'PAT': {
+      const [hi, lo, td, tr, tf, ts] = fu.args.map(N);
+      if (!ok(hi, lo, td, tr, tf, ts) || [hi, lo, ts].includes(undefined) || !(ts > 0) || !/^[01mz]+$/.test(fu.bits || '')) return null;
+      const L = [...fu.bits].map(c => c === '1' ? hi : c === '0' ? lo : (hi + lo) / 2);
+      const n = L.length, rb = Math.max(1, Math.min(n, Math.round(N(fu.RB) || 1))) - 1, rep = fu.Rn != null ? Math.round(N(fu.Rn)) : 0;
+      const seg = n - rb, total = rep === -1 ? Infinity : n + Math.max(0, rep) * seg;
+      const lvl = k => {
+        if (k < n) return L[k];
+        if (k >= total) return L[n - 1];
+        return L[rb + ((k - n) % seg)];
+      };
+      const tdd = td || 0, trr = tr || 0, tff = tf || 0;
+      const f = t => {
+        if (t < tdd) return L[0];
+        const k = Math.floor((t - tdd) / ts), x = t - tdd - k * ts;
+        const cur = lvl(k), prev = k > 0 ? lvl(k - 1) : cur;
+        if (cur !== prev) { const rt = cur > prev ? trr : tff; if (x < rt) return prev + (cur - prev) * x / rt; }
+        return cur;
+      };
+      const bps = (a, b) => { const out = []; let k = Math.max(0, Math.floor((a - tdd) / ts)); for (let c = 0; c < 20000; c++, k++) { const t = tdd + k * ts; if (t > b) break; out.push(t, t + trr, t + tff); } return out.filter(t => t >= a && t <= b); };
+      const shown = rep === -1 ? n + 2 * seg : Math.min(total, n + 2 * seg);
+      return {f, bps, per: rep === -1 ? seg * ts : 0, end: tdd + shown * ts * (rep === -1 ? 1 : 1.12), fmax: 0, bitsT: {td: tdd, ts, n, total}};
+    }
+    case 'SFFM': {
+      const [vo, va, fc, mdi, fs] = fu.args.map(N);
+      if (!ok(vo, va, fc, mdi, fs) || [vo, va, fc].includes(undefined) || !(fc > 0)) return null;
+      const md = mdi || 0, fss = fs || 0;
+      return {f: t => vo + va * Math.sin(2 * Math.PI * fc * t + md * Math.sin(2 * Math.PI * fss * t)), bps: () => [], per: fss > 0 ? 1 / fss : 1 / fc,
+              end: fss > 0 ? 2 / fss : 5 / fc, fmax: fc + md * fss};
+    }
+    case 'AM': {
+      const [sa, oc, fm, fc, td] = fu.args.map(N);
+      if (!ok(sa, oc, fm, fc, td) || [sa, fc].includes(undefined) || !(fc > 0)) return null;
+      const tdd = td || 0, o = oc || 0, fmm = fm || 0;
+      return {f: t => t < tdd ? 0 : sa * (o + Math.sin(2 * Math.PI * fmm * (t - tdd))) * Math.sin(2 * Math.PI * fc * (t - tdd)), bps: (a, b) => tdd > a && tdd < b ? [tdd] : [],
+              per: fmm > 0 ? 1 / fmm : 1 / fc, end: tdd + (fmm > 0 ? 2 / fmm : 5 / fc), fmax: fc + fmm};
+    }
+  }
+  return null;
+}
+
+// 建議的 .tran
+function tranOf(fu, ev, stop) {
+  const c = [];
+  if (ev && ev.pulse) [ev.pulse.tr, ev.pulse.tf, ev.pulse.pw, ev.pulse.per].forEach(x => isFinite(x) && x > 0 && c.push(x));
+  if (ev && ev.fmax > 0) c.push(1 / ev.fmax / 2);
+  if (ev && ev.per > 0) c.push(ev.per / 5);
+  if (ev && ev.pts) for (let i = 1; i < ev.pts.length; i++) c.push(ev.pts[i][0] - ev.pts[i - 1][0]);
+  if (ev && ev.bitsT) c.push(ev.bitsT.ts);
+  if (fu.fn === 'PAT') fu.args.slice(3, 5).map(num).forEach(x => x > 0 && c.push(x));
+  if (fu.fn === 'EXP') [num(fu.args[3]), num(fu.args[5])].forEach(x => x > 0 && c.push(x));
+  let step = (c.length ? Math.min(...c) : stop) / 10;
+  step = Math.max(step, stop / 1e6);
+  return {step: niceDown(step), stop: niceUp(stop)};
+}
+function niceDown(x) { if (!(x > 0)) return x; const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * e; }
+function niceUp(x) { if (!(x > 0)) return x; const e = Math.pow(10, Math.floor(Math.log10(x))), m = x / e; return +((m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * e).toPrecision(6); }
+function niceStep(span, n) { const raw = span / n, e = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / e; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e; }
+
+// 全部算好: 給 UI / 外部使用
+function compute(st, kind, viewOverride) {
+  const {fu, text} = value(st, kind);
+  const res = {fu, text, err: fu.err.slice(), warn: fu.warn.slice(), ev: null, periodic: false, per: 0};
+  let fx = fu;
+  if (fu.fn === 'RAW') {
+    const p = parse(fu.text, kind);
+    if (p) { fx = build(p, kind); res.canConvert = p; } else if (fu.text) res.warn.push('看不懂這段文字, 會原樣輸出, 但無法預覽 (可能含參數或 HSPICE 其他語法)');
+  }
+  const ev0 = fx.err && fx.err.length ? null : evaluator(fx, 1e-12);
+  let end = ev0 ? ev0.end : 0;
+  if (!(end > 0)) end = 1e-8;
+  const vo = num(viewOverride);
+  const view = vo > 0 ? vo : end;
+  const ev = ev0 ? evaluator(fx, view / 1000) : null;
+  res.ev = ev; res.view = view; res.auto = end;
+  if (ev) {
+    res.periodic = ev.per > 0; res.per = ev.per;
+    res.tran = tranOf(fx, ev, view);
+  } else if (!res.err.length && fu.fn !== 'RAW') res.warn.push('欄位裡有參數名稱或運算式: 會原樣輸出, 但無法預覽');
+  if (st.useDC && fu.fn !== 'DC' && blank(st.dc)) res.err.push('勾了 DC 值但沒有填');
+  ['acm', 'acp', 'dc'].forEach(k => { if (k === 'dc' ? st.useDC : st.useAC) { const x = String(st[k] || '').trim(); if (x && !isFinite(num(x))) res.warn.push(`${k === 'dc' ? 'DC 值' : 'AC 設定'} 不是數字 (會原樣輸出)`); } });
+  return res;
+}
+
+// ------------------------------------------------------------ 畫預覽圖
+const W = 720, H = 270, ML = 62, MR = 16, MT = 16, MB = 36;
+function plotSvg(res, kind, opt = {}) {
+  const ev = res.ev, unit = kind === 'I' ? 'A' : 'V';
+  const pw = W - ML - MR, ph = H - MT - MB;
+  if (!ev) return {svg: `<rect x="${ML}" y="${MT}" width="${pw}" height="${ph}" fill="#fafbfc" stroke="#e3e6ec"/><text x="${ML + pw / 2}" y="${MT + ph / 2}" text-anchor="middle" fill="#8a93a3" font-size="13">${res.err.length ? '請先修正下面的錯誤' : '無法預覽 (含參數或看不懂的語法)'}</text>`, map: null};
+  const t1 = res.view, t0 = 0;
+  const n = Math.min(24000, Math.max(1500, Math.ceil(t1 * (ev.fmax || 0) * 40)));
+  const ts = new Set();
+  for (let i = 0; i <= n; i++) ts.add(t0 + (t1 - t0) * i / n);
+  ev.bps(t0, t1).forEach(t => { ts.add(t); const e = Math.max(Math.abs(t) * 1e-9, 1e-21); if (t - e > t0) ts.add(t - e); });
+  const T = [...ts].sort((a, b) => a - b), V = T.map(ev.f);
+  let lo = Math.min(...V), hi = Math.max(...V);
+  if (ev.pts) ev.pts.forEach(p => { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); });
+  if (hi - lo < 1e-30) { const d = Math.abs(hi) * 0.2 || 1; lo -= d; hi += d; }
+  const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+  const X = t => ML + (t - t0) / (t1 - t0) * pw, Y = v => MT + (hi - v) / (hi - lo) * ph;
+  let s = `<rect x="${ML}" y="${MT}" width="${pw}" height="${ph}" fill="#fff" stroke="#e3e6ec"/>`;
+  const xs = niceStep(t1 - t0, 8), ys = niceStep(hi - lo, 5);
+  for (let x = Math.ceil(t0 / xs) * xs; x <= t1 + xs * 1e-6; x += xs) {
+    const xr = Math.round(x / xs) * xs, px = X(xr);
+    s += `<line x1="${px.toFixed(1)}" y1="${MT}" x2="${px.toFixed(1)}" y2="${MT + ph}" stroke="#eef0f4"/><text x="${px.toFixed(1)}" y="${MT + ph + 15}" text-anchor="middle" font-size="10.5" fill="#8a93a3">${pretty(xr, 3)}</text>`;
+  }
+  for (let y = Math.ceil(lo / ys) * ys; y <= hi + ys * 1e-6; y += ys) {
+    const yr = Math.abs(y) < ys * 1e-6 ? 0 : Math.round(y / ys) * ys, py = Y(yr);
+    s += `<line x1="${ML}" y1="${py.toFixed(1)}" x2="${ML + pw}" y2="${py.toFixed(1)}" stroke="${yr === 0 ? '#cfd4dc' : '#eef0f4'}"/><text x="${ML - 6}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#8a93a3">${pretty(yr, 3)}</text>`;
+  }
+  s += `<text x="${ML + pw}" y="${H - 4}" text-anchor="end" font-size="10.5" fill="#5b6475">時間 (s)</text><text x="12" y="${MT + 4}" font-size="10.5" fill="#5b6475">${unit}</text>`;
+  // PULSE 尺寸標示
+  if (ev.pulse && opt.annot !== false) {
+    const {td, tr, tf, pw: pW, per} = ev.pulse, marks = [];
+    const seg = (a, b, l) => { if (isFinite(a) && isFinite(b) && b > a && b <= t1) marks.push([a, b, l]); };
+    seg(0, td, 'td'); seg(td, td + tr, 'tr'); seg(td + tr, td + tr + pW, 'pw'); seg(td + tr + pW, td + tr + pW + tf, 'tf');
+    const yb = MT + ph - 10;
+    marks.forEach(([a, b, l]) => {
+      const xa = X(a), xb = X(b);
+      s += `<line x1="${xb.toFixed(1)}" y1="${MT}" x2="${xb.toFixed(1)}" y2="${MT + ph}" stroke="#c9d6f5" stroke-dasharray="3 3"/>`;
+      if (xb - xa > 16) s += `<line x1="${(xa + 2).toFixed(1)}" y1="${yb}" x2="${(xb - 2).toFixed(1)}" y2="${yb}" stroke="#7d9be6" marker-start="url(#wvA)" marker-end="url(#wvA)"/><text x="${((xa + xb) / 2).toFixed(1)}" y="${yb - 4}" text-anchor="middle" font-size="10" fill="#2f5bd3">${l}</text>`;
+    });
+    if (isFinite(per) && per > 0 && td + per <= t1) {
+      const xa = X(td), xb = X(td + per), yt = MT + 10;
+      s += `<line x1="${xb.toFixed(1)}" y1="${MT}" x2="${xb.toFixed(1)}" y2="${MT + ph}" stroke="#c9d6f5" stroke-dasharray="3 3"/><line x1="${(xa + 2).toFixed(1)}" y1="${yt}" x2="${(xb - 2).toFixed(1)}" y2="${yt}" stroke="#7d9be6" marker-start="url(#wvA)" marker-end="url(#wvA)"/><rect x="${((xa + xb) / 2 - 42).toFixed(1)}" y="${yt - 7}" width="84" height="13" fill="#fff"/><text x="${((xa + xb) / 2).toFixed(1)}" y="${yt + 3.5}" text-anchor="middle" font-size="10" fill="#2f5bd3">per = ${pretty(per)}s</text>`;
+    }
+  }
+  if (ev.per > 0 && !ev.pulse) {         // 其他週期波形: 標一個週期
+    const st0 = ev.pts ? (ev.TD + (ev.pts[ev.pts.length - 1][0] - ev.per)) : 0, a = Math.max(0, st0), b = a + ev.per;
+    if (b <= t1 && X(b) - X(a) > 60) {
+      const yt = MT + 10, xa = X(a), xb = X(b);
+      s += `<line x1="${(xa + 2).toFixed(1)}" y1="${yt}" x2="${(xb - 2).toFixed(1)}" y2="${yt}" stroke="#7d9be6" marker-start="url(#wvA)" marker-end="url(#wvA)"/><rect x="${((xa + xb) / 2 - 46).toFixed(1)}" y="${yt - 7}" width="92" height="13" fill="#fff"/><text x="${((xa + xb) / 2).toFixed(1)}" y="${yt + 3.5}" text-anchor="middle" font-size="10" fill="#2f5bd3">週期 ${pretty(ev.per)}s</text>`;
+    }
+  }
+  let d = '';
+  T.forEach((t, i) => { d += (i ? 'L' : 'M') + X(t).toFixed(2) + ' ' + Y(V[i]).toFixed(2); });
+  s += `<path d="${d}" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>`;
+  if (ev.pts && opt.points) ev.pts.forEach((p, i) => {
+    const px = X(p[0] + ev.TD), py = Y(p[1]);
+    if (px >= ML - 1 && px <= ML + pw + 1) s += `<circle class="wv-pt" data-i="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>`;
+  });
+  const defs = '<defs><marker id="wvA" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L6,4 L0,7" fill="none" stroke="#7d9be6" stroke-width="1.2"/></marker></defs>';
+  return {svg: defs + s, map: {X, Y, t0, t1, lo, hi, x2t: px => t0 + (px - ML) / pw * (t1 - t0), y2v: py => hi - (py - MT) / ph * (hi - lo), ML, MT, pw, ph}};
+}
+
+// ------------------------------------------------------------ 編輯器 UI
+function ui(root, o = {}) {
+  let kind = o.kind === 'I' ? 'I' : 'V';
+  let st = o.state ? clone(o.state) : (o.value != null && String(o.value).trim() ? (parse(o.value, kind) || Object.assign(fresh(kind, 'custom'), {raw: String(o.value).trim()})) : fresh(kind));
+  let res = null, map = null, drag = null;
+  root.classList.add('wv');
+  root.innerHTML = `<div class="wv-tpl"></div>
+<div class="wv-main"><div class="wv-left"><div class="wv-form"></div><div class="wv-opts"></div></div>
+<div class="wv-right"><div class="wv-plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"></svg><div class="wv-ro"></div>
+<div class="wv-pbar"><span class="wv-kind"></span><span style="flex:1"></span><label>顯示到 <input class="wv-view" placeholder="自動" spellcheck="false"> s</label><button type="button" class="wv-btn wv-fit">自動</button></div></div>
+<div class="wv-msg"></div>${o.showOut === false ? '' : '<div class="wv-out"></div>'}</div></div>`;
+  const q = s => root.querySelector(s);
+  const svg = q('svg'), ro = q('.wv-ro');
+  const unitOf = u => ({v: kind === 'I' ? 'A' : 'V', t: 's', f: 'Hz', pct: '%', deg: '°', inv: '1/s', x: ''}[u]);
+
+  function drawTpl() {
+    q('.wv-tpl').innerHTML = GRP.map(([g, gl]) => `<div class="wv-g"><div class="wv-gt">${gl}</div><div class="wv-chips">${TPL.filter(t => t.grp === g).map(t =>
+      `<button type="button" class="wv-chip${t.id === st.tpl ? ' on' : ''}" data-t="${t.id}" title="${esc(t.tip || t.name)}">${iconSvg(t.id)}<span>${t.name}</span></button>`).join('')}</div></div>`).join('');
+    root.querySelectorAll('.wv-chip').forEach(b => b.onclick = () => switchTo(b.dataset.t));
+  }
+  function switchTo(id) {
+    if (id === st.tpl) return;
+    if (id === 'custom' && st.tpl !== 'custom') st.raw = res ? res.text : '';
+    st.tpl = id; st.view = '';
+    drawTpl(); drawForm(); update();
+  }
+  function hintOf(fd, val) {
+    if (fd.unit === 'x' || blank(val)) return ['', ''];
+    const x = num(val);
+    if (!isFinite(x)) return [`不是數字: 會原樣輸出 (當成參數 / 運算式)`, 'w'];
+    if (/^[-+]?[\d.]+(e[-+]?\d+)?M[a-z]*$/.test(String(val).trim()) && !/meg/i.test(val)) return [`= ${pretty(x)}${unitOf(fd.unit)} — 注意: M 是 milli (10⁻³), 百萬要寫 meg`, 'w'];
+    if (/^[-+]?[\d.]+(e[-+]?\d+)?a$/i.test(String(val).trim())) return [`= ${pretty(x)}${unitOf(fd.unit)} — 注意: a 是 atto (10⁻¹⁸)`, 'w'];
+    let h = '= ' + pretty(x) + unitOf(fd.unit);
+    if (fd.unit === 'f' && x > 0) h += ` (週期 ${pretty(1 / x)}s)`;
+    if (fd.unit === 't' && fd.key === 'ts' && x > 0) h += ` (${pretty(1 / x)}bps)`;
+    return [h, ''];
+  }
+  function drawForm() {
+    const t = TP[st.tpl], box = q('.wv-form');
+    let h = `<div class="wv-ft">${t.name}${t.tip ? `<span>${esc(t.tip)}</span>` : ''}</div>`;
+    if (t.id === 'custom') h += `<textarea class="wv-raw" rows="4" spellcheck="false" placeholder="例如 PULSE(0 1.8 0 50p 50p 1n 2n)">${esc(st.raw)}</textarea><div class="wv-conv"></div>`;
+    if (t.bits) h += `<div class="wv-f"><label>位元</label><input data-bits value="${esc(st.bits)}" spellcheck="false" placeholder="10110010"><div class="h wv-bh"></div></div>`;
+    t.fields.forEach(fd => {
+      const val = fv(st, fd.key, kind);
+      h += `<div class="wv-f"><label>${fd.label}${unitOf(fd.unit) && fd.unit !== 'x' ? ` <i>(${unitOf(fd.unit)})</i>` : ''}</label><input data-k="${fd.key}" value="${esc(val)}" spellcheck="false"${fd.opt ? ' placeholder="(留白 = 預設)"' : ''}><div class="h" data-h="${fd.key}"></div></div>`;
+    });
+    if (t.pts) {
+      h += `<div class="wv-pts"><div class="wv-pth"><span>#</span><span>時間 (s)</span><span>${kind === 'I' ? '電流 (A)' : '電壓 (V)'}</span><span></span></div>` +
+        st.pts.map((p, i) => `<div class="wv-ptr"><span>${i + 1}</span><input data-pt="${i}" data-c="0" value="${esc(p[0])}" spellcheck="false"><input data-pt="${i}" data-c="1" value="${esc(p[1])}" spellcheck="false"><button type="button" class="wv-x" data-del="${i}" title="刪除這一點">✕</button></div>`).join('') +
+        `<div class="wv-pta"><button type="button" class="wv-btn wv-add">＋ 加一點</button><button type="button" class="wv-btn wv-sort">依時間排序</button></div><div class="wv-note">預覽圖上: 拖曳圓點調整、雙擊空白處加點、雙擊圓點刪除</div></div>`;
+    }
+    box.innerHTML = h;
+    box.querySelectorAll('[data-k]').forEach(el => el.addEventListener('input', () => { st.f[el.dataset.k] = el.value; update(); }));
+    const b = box.querySelector('[data-bits]'); if (b) b.addEventListener('input', () => { st.bits = b.value; update(); });
+    const r = box.querySelector('.wv-raw'); if (r) r.addEventListener('input', () => { st.raw = r.value; update(); });
+    box.querySelectorAll('[data-pt]').forEach(el => el.addEventListener('input', () => { st.pts[+el.dataset.pt][+el.dataset.c] = el.value; update(); }));
+    box.querySelectorAll('[data-del]').forEach(el => el.onclick = () => { if (st.pts.length > 2) { st.pts.splice(+el.dataset.del, 1); drawForm(); update(); } });
+    const add = box.querySelector('.wv-add');
+    if (add) add.onclick = () => {
+      const l = st.pts[st.pts.length - 1] || ['0', '0'], p = st.pts[st.pts.length - 2];
+      const dt = p && isFinite(num(l[0]) - num(p[0])) ? num(l[0]) - num(p[0]) : 1e-9;
+      st.pts.push([eng(num(l[0]) + dt, 4), l[1]]); drawForm(); update();
+    };
+    const so = box.querySelector('.wv-sort');
+    if (so) so.onclick = () => { st.pts.sort((a, b) => num(a[0]) - num(b[0])); drawForm(); update(); };
+    drawOpts();
+  }
+  function drawOpts() {
+    const box = q('.wv-opts'), dcT = st.tpl === 'dc';
+    box.innerHTML = `<div class="wv-ft">其他設定</div>` +
+      (dcT ? '' : `<label class="wv-ck"><input type="checkbox" data-o="useDC"${st.useDC ? ' checked' : ''}> DC 值 (給 .op / .dc 用)</label><div class="wv-f wv-sub"${st.useDC ? '' : ' hidden'}><label>DC</label><input data-s="dc" value="${esc(st.dc)}"><div class="h"></div></div>`) +
+      `<label class="wv-ck"><input type="checkbox" data-o="useAC"${st.useAC ? ' checked' : ''}> AC 小訊號 (給 .ac 用)</label><div class="wv-sub"${st.useAC ? '' : ' hidden'}><div class="wv-f"><label>幅度</label><input data-s="acm" value="${esc(st.acm)}"><div class="h"></div></div><div class="wv-f"><label>相位 (°)</label><input data-s="acp" value="${esc(st.acp)}"><div class="h"></div></div></div>`;
+    box.querySelectorAll('[data-o]').forEach(el => el.onchange = () => { st[el.dataset.o] = el.checked; drawOpts(); update(); });
+    box.querySelectorAll('[data-s]').forEach(el => el.addEventListener('input', () => { st[el.dataset.s] = el.value; update(); }));
+  }
+  function update() {
+    res = compute(st, kind, st.view);
+    const t = TP[st.tpl];
+    t.fields.forEach(fd => {
+      const el = root.querySelector(`[data-h="${fd.key}"]`), inp = root.querySelector(`[data-k="${fd.key}"]`);
+      if (!el) return;
+      const [h, cls] = hintOf(fd, fv(st, fd.key, kind));
+      el.textContent = h; el.className = 'h' + (cls ? ' ' + cls : '');
+      inp.classList.toggle('bad', !fd.opt && blank(fv(st, fd.key, kind)));
+    });
+    root.querySelectorAll('[data-pt]').forEach(el => el.classList.toggle('bad', blank(el.value) || !isFinite(num(el.value)) && el.dataset.c === '0'));
+    const bh = q('.wv-bh');
+    if (bh) { const b = String(st.bits || '').replace(/^b/i, '').replace(/[\s_]/g, ''); bh.textContent = b ? `${b.length} 個位元` + (isFinite(num(fv(st, 'ts', kind))) ? `, 一輪 ${pretty(b.length * num(fv(st, 'ts', kind)))}s` : '') : ''; }
+    const cv = q('.wv-conv');
+    if (cv) { cv.innerHTML = res.canConvert ? `<button type="button" class="wv-btn">→ 轉成「${TP[res.canConvert.tpl].name}」用表單編輯</button>` : ''; const bb = cv.querySelector('button'); if (bb) bb.onclick = () => { st = Object.assign(res.canConvert, {view: ''}); drawTpl(); drawForm(); update(); }; }
+    drawPlot();
+    q('.wv-kind').innerHTML = res.ev ? (res.periodic ? `<span class="wv-tag">週期性</span>週期 ${pretty(res.per)}s · 頻率 ${pretty(1 / res.per)}Hz` : `<span class="wv-tag once">非週期</span>`) : '';
+    const vi = q('.wv-view'); if (document.activeElement !== vi) vi.value = st.view || ''; vi.placeholder = '自動 ' + pretty(res.auto, 3);
+    q('.wv-msg').innerHTML = res.err.map(e => `<div class="e">✕ ${esc(e)}</div>`).join('') + res.warn.map(w => `<div class="w">⚠ ${esc(w)}</div>`).join('');
+    const out = q('.wv-out');
+    if (out) out.innerHTML = `<div class="wv-oh"><b>HSPICE</b><span style="flex:1"></span><button type="button" class="wv-btn wv-cp">複製</button></div><pre>${esc(wrap((o.prefix ? o.prefix + ' ' : '') + res.text))}</pre>` +
+      (res.tran ? `<div class="wv-tr">建議模擬: <code>.tran ${eng(res.tran.step)} ${eng(res.tran.stop)}</code></div>` : '');
+    const cp = q('.wv-cp'); if (cp) cp.onclick = () => copy(wrap((o.prefix ? o.prefix + ' ' : '') + res.text), cp);
+    if (o.onChange) o.onChange(st, res);
+  }
+  function drawPlot() {
+    const P = plotSvg(res, kind, {points: !!TP[st.tpl].pts && res.ev && res.ev.pts});
+    svg.innerHTML = P.svg + '<g class="wv-hv"></g>';
+    map = P.map;
+  }
+  q('.wv-view').addEventListener('input', e => { st.view = e.target.value; update(); });
+  q('.wv-fit').onclick = () => { st.view = ''; update(); };
+  const pt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  const roundT = (t, span) => { const s = niceStep(span, 200); return Math.round(t / s) * s; };
+  svg.addEventListener('mousemove', e => {
+    const hv = svg.querySelector('.wv-hv');
+    if (!map || !res.ev) { ro.textContent = ''; return; }
+    const [x, y] = pt(e);
+    if (drag) {
+      const P = st.pts, i = drag.i, span = map.t1 - map.t0;
+      let t = roundT(map.x2t(x) - res.ev.TD, span), v = map.y2v(y);
+      const prev = i > 0 ? num(P[i - 1][0]) : -Infinity, next = i < P.length - 1 ? num(P[i + 1][0]) : Infinity, minDt = span / 1000;
+      t = Math.max(prev + minDt, Math.min(next - minDt, t)); if (i === 0 && num(P[0][0]) === 0) t = 0;
+      const vs = niceStep(map.hi - map.lo, 100); v = Math.round(v / vs) * vs;
+      P[i] = [eng(Math.max(t, 0), 4), eng(v, 4)];
+      res = compute(st, kind, st.view = st.view || eng(map.t1, 4)); drawPlot();
+      root.querySelectorAll(`[data-pt="${i}"]`).forEach(el => { el.value = P[i][+el.dataset.c]; });
+      ro.textContent = `第 ${i + 1} 點: t = ${pretty(num(P[i][0]))}s, ${pretty(num(P[i][1]))}${kind === 'I' ? 'A' : 'V'}`;
+      return;
+    }
+    if (x < map.ML || x > map.ML + map.pw) { hv.innerHTML = ''; ro.textContent = ''; return; }
+    const t = map.x2t(x), v = res.ev.f(t);
+    hv.innerHTML = `<line x1="${x}" y1="${map.MT}" x2="${x}" y2="${map.MT + map.ph}" stroke="#94a3b8" stroke-dasharray="2 3"/><circle cx="${x}" cy="${map.Y(v)}" r="3.5" fill="#2563eb"/>`;
+    ro.textContent = `t = ${pretty(t)}s   ${kind === 'I' ? 'i' : 'v'} = ${pretty(v)}${kind === 'I' ? 'A' : 'V'}`;
+  });
+  svg.addEventListener('mouseleave', () => { if (!drag) { const hv = svg.querySelector('.wv-hv'); if (hv) hv.innerHTML = ''; ro.textContent = ''; } });
+  svg.addEventListener('mousedown', e => {
+    const c = e.target.closest('.wv-pt');
+    if (c) { drag = {i: +c.dataset.i}; e.preventDefault(); }
+  });
+  window.addEventListener('mouseup', () => { if (drag) { drag = null; drawForm(); update(); } });
+  svg.addEventListener('dblclick', e => {
+    if (!TP[st.tpl].pts || !map || !res.ev) return;
+    const c = e.target.closest('.wv-pt');
+    if (c) { if (st.pts.length > 2) st.pts.splice(+c.dataset.i, 1); }
+    else {
+      const [x, y] = pt(e); if (x < map.ML || x > map.ML + map.pw) return;
+      const span = map.t1 - map.t0, t = roundT(map.x2t(x) - res.ev.TD, span), vs = niceStep(map.hi - map.lo, 100), v = Math.round(map.y2v(y) / vs) * vs;
+      if (st.pts.some(p => Math.abs(num(p[0]) - t) < span / 1000)) return;
+      st.view = st.view || eng(map.t1, 4);
+      st.pts.push([eng(t, 4), eng(v, 4)]); st.pts.sort((a, b) => num(a[0]) - num(b[0]));
+    }
+    drawForm(); update();
+  });
+  drawTpl(); drawForm(); update();
+  return {
+    get state() { return clone(st); },
+    get result() { return res; },
+    value: () => res.text,
+    setKind(k) { kind = k === 'I' ? 'I' : 'V'; drawForm(); update(); },
+    load(v) { const p = parse(v, kind); st = p || Object.assign(fresh(kind, 'custom'), {raw: String(v || '')}); drawTpl(); drawForm(); update(); return !!p; },
+    setState(s) { st = clone(s); drawTpl(); drawForm(); update(); },
+    setPrefix(p) { o.prefix = p; update(); },
+  };
+}
+function copy(text, btn) {
+  const done = () => { if (btn) { const t = btn.textContent; btn.textContent = '已複製 ✓'; setTimeout(() => { btn.textContent = t; }, 1200); } };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  function fb() { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); done(); }
+}
+// 對話框 (畫圖頁用)
+function dialog(o) {
+  const ov = document.createElement('div');
+  ov.className = 'wv-modal';
+  ov.innerHTML = `<div class="wv-dlg"><div class="wv-dh">⏱ 波形編輯 <span class="wv-dn">${esc(o.title || '')}</span><span style="flex:1"></span><button type="button" class="wv-btn wv-close" title="Esc">✕</button></div><div class="wv-db"></div><div class="wv-df"><span class="wv-dm"></span><span style="flex:1"></span><button type="button" class="wv-btn wv-cancel">取消</button><button type="button" class="wv-btn pri wv-ok">套用到元件</button></div></div>`;
+  document.body.appendChild(ov);
+  const u = ui(ov.querySelector('.wv-db'), {kind: o.kind, value: o.value, prefix: o.prefix, onChange: (s, r) => {
+    const ok = ov.querySelector('.wv-ok'); if (ok) ok.disabled = !!r.err.length;
+    const m = ov.querySelector('.wv-dm'); if (m) m.textContent = r.err.length ? '有錯誤, 修正後才能套用' : '';
+  }});
+  const close = () => { ov.remove(); document.removeEventListener('keydown', key, true); };
+  const key = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else e.stopPropagation(); };
+  document.addEventListener('keydown', key, true);
+  ov.querySelector('.wv-close').onclick = close; ov.querySelector('.wv-cancel').onclick = close;
+  ov.querySelector('.wv-ok').onclick = () => { if (u.result.err.length) return; o.onApply(u.value()); close(); };
+  ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  const first = ov.querySelector('.wv-form input'); if (first) first.focus();
+  return u;
+}
+return {num, eng, pretty, parse, build, value, compute, wrap, fresh, ui, dialog, copy, TPL, evaluator};
+})();</script>
 <script>
-const LIB = [{"key": "nmos", "label": "NMOS", "kind": "M", "pol": "n", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"20,20 13.5526,22.7259 13.5526,17.2741\"/>", "pins": [[25, -40, "d", "u"], [-40, 0, "g", "l"], [25, 40, "s", "d"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "nch", "w": "1u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "pmos", "label": "PMOS", "kind": "M", "pol": "p", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"11,-20 17.4474,-22.7259 17.4474,-17.2741\"/>", "pins": [[25, 40, "d", "d"], [-40, 0, "g", "l"], [25, -40, "s", "u"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "pch", "w": "2u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "res", "label": "電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap", "label": "電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"-5\" x2=\"15\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"5\" x2=\"15\" y2=\"5\"/><line class=\"s\" x1=\"0\" y1=\"5\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [20, -6, "start"], "props": {"value": "1p"}}, {"key": "res_s", "label": "小電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-20 0,-13 5,-10.8333 -5,-6.5 5,-2.16667 -5,2.16667 5,6.5 -5,10.8333 0,13 0,20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap_s", "label": "小電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-20\" x2=\"0\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"-3.5\" x2=\"10\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"3.5\" x2=\"10\" y2=\"3.5\"/><line class=\"s\" x1=\"0\" y1=\"3.5\" x2=\"0\" y2=\"20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1p"}}, {"key": "ind", "label": "電感 L", "kind": "L", "pol": "", "prefix": "L", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-24\"/><path class=\"s\" d=\"M0,-24 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12\"/><line class=\"s\" x1=\"0\" y1=\"24\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1n"}}, {"key": "vdc", "label": "直流電壓源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><text class=\"tp\" x=\"0\" y=\"-5\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"14\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 1.8"}}, {"key": "vsig", "label": "訊號源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><path class=\"s\" d=\"M-9,0 q4.5,-9 9,0 t9,0\"/><text class=\"tp\" x=\"0\" y=\"-8\" text-anchor=\"middle\">+<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "PULSE(0 1.8 0 50p 50p 1n 2n)"}}, {"key": "idc", "label": "電流源 I", "kind": "I", "pol": "", "prefix": "I", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"0\" y1=\"-12\" x2=\"0\" y2=\"10\"/><polygon class=\"f\" points=\"0,12 -2.72593,5.55257 2.72593,5.55257\"/>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 10u"}}, {"key": "dio", "label": "二極體 D", "kind": "D", "pol": "", "prefix": "D", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-10\"/><polygon class=\"s\" points=\"-12,-10 12,-10 0,10\"/><line class=\"s\" x1=\"-12\" y1=\"10\" x2=\"12\" y2=\"10\"/><line class=\"s\" x1=\"0\" y1=\"10\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "a", "u"], [0, 40, "k", "d"]], "box": [-20, -40, 20, 40], "lab": [18, -6, "start"], "props": {"model": "dmod"}}, {"key": "npn", "label": "NPN", "kind": "Q", "pol": "n", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"18,24 11.0496,23.1679 13.7545,18.4344\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "npn"}}, {"key": "pnp", "label": "PNP", "kind": "Q", "pol": "p", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"-6,10 0.946876,10.8608 -1.77754,15.5831\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "pnp"}}, {"key": "vcvs", "label": "相依電壓源 E", "kind": "E", "pol": "", "prefix": "E", "svg": "<polygon class=\"s\" points=\"0,-20 18,0 0,20 -18,0\"/><line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"-40\" y1=\"-15\" x2=\"-28\" y2=\"-15\"/><line class=\"s\" x1=\"-40\" y1=\"15\" x2=\"-28\" y2=\"15\"/><text class=\"tv\" x=\"-30\" y=\"-18\" text-anchor=\"middle\">+<\/text><text class=\"tv\" x=\"-30\" y=\"25\" text-anchor=\"middle\">−<\/text><text class=\"tp\" x=\"0\" y=\"-4\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"12\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "+", "u"], [0, 40, "-", "d"], [-40, -15, "c+", "l"], [-40, 15, "c-", "l"]], "box": [-40, -40, 40, 40], "lab": [22, -6, "start"], "props": {"value": "2"}}, {"key": "opamp", "label": "運算放大器", "kind": "E", "pol": "", "prefix": "E", "svg": "<polygon class=\"s\" points=\"-30,-38 -30,38 36,0\"/><line class=\"s\" x1=\"-50\" y1=\"-15\" x2=\"-30\" y2=\"-15\"/><line class=\"s\" x1=\"-50\" y1=\"15\" x2=\"-30\" y2=\"15\"/><line class=\"s\" x1=\"36\" y1=\"0\" x2=\"50\" y2=\"0\"/><text class=\"tp\" x=\"-24\" y=\"-11\" text-anchor=\"start\">−<\/text><text class=\"tp\" x=\"-24\" y=\"19\" text-anchor=\"start\">+<\/text>", "pins": [[50, 0, "o", "r"], [-50, 15, "p", "l"], [-50, -15, "n", "l"]], "box": [-50, -40, 50, 40], "lab": [0, -42, "middle"], "props": {"value": "1e5"}}, {"key": "vdd", "label": "電源 VDD", "kind": "P", "prefix": "", "pins": [[0, 0, "n", "d"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-10\"/><line class=\"w pwb\" x1=\"-11\" y1=\"-10\" x2=\"11\" y2=\"-10\"/>", "box": [-12, -30, 12, 2], "lab": [13.0, -13.0, "middle"], "props": {"name": "vdd", "volt": "1.8"}}, {"key": "gnd", "label": "地 GND", "kind": "G", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\"/><line class=\"w pw\" x1=\"10\" y1=\"8\" x2=\"-10\" y2=\"8\"/><line class=\"w pw\" x1=\"6.5\" y1=\"12\" x2=\"-6.5\" y2=\"12\"/><line class=\"w pw\" x1=\"3\" y1=\"16\" x2=\"-3\" y2=\"16\"/>", "box": [-12, -2, 12, 22], "lab": [14, 20, "start"], "props": {"name": "0"}}, {"key": "port", "label": "輸入/輸出 port", "kind": "T", "prefix": "", "pins": [[0, 0, "n", "r"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"3.2\" fill=\"white\" stroke=\"#111\" stroke-width=\"1.3\"/>", "box": [-7, -7, 7, 7], "lab": [-8, 0, "end"], "props": {"name": "a", "dir": "in"}}, {"key": "label", "label": "net 名稱", "kind": "N", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"1.6\" fill=\"#111\"/>", "box": [-3, -16, 36, 3], "lab": [3, -5, "start"], "props": {"name": "net1"}}];
+const LIB = [{"key": "nmos", "label": "NMOS", "kind": "M", "pol": "n", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"20,20 13.5526,22.7259 13.5526,17.2741\"/>", "pins": [[25, -40, "d", "u"], [-40, 0, "g", "l"], [25, 40, "s", "d"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "nch", "w": "1u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "pmos", "label": "PMOS", "kind": "M", "pol": "p", "prefix": "M", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"11,-20 17.4474,-22.7259 17.4474,-17.2741\"/>", "pins": [[25, 40, "d", "d"], [-40, 0, "g", "l"], [25, -40, "s", "u"]], "box": [-40, -40, 40, 40], "lab": [32, 5, "start"], "props": {"model": "pch", "w": "2u", "l": "0.18u", "bulk": "", "extra": ""}}, {"key": "res", "label": "電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap", "label": "電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"-5\" x2=\"15\" y2=\"-5\"/><line class=\"sb\" x1=\"-15\" y1=\"5\" x2=\"15\" y2=\"5\"/><line class=\"s\" x1=\"0\" y1=\"5\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [20, -6, "start"], "props": {"value": "1p"}}, {"key": "res_s", "label": "小電阻 R", "kind": "R", "pol": "", "prefix": "R", "svg": "<polyline class=\"s\" points=\"0,-20 0,-13 5,-10.8333 -5,-6.5 5,-2.16667 -5,2.16667 5,6.5 -5,10.8333 0,13 0,20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1k"}}, {"key": "cap_s", "label": "小電容 C", "kind": "C", "pol": "", "prefix": "C", "svg": "<line class=\"s\" x1=\"0\" y1=\"-20\" x2=\"0\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"-3.5\" x2=\"10\" y2=\"-3.5\"/><line class=\"sb\" x1=\"-10\" y1=\"3.5\" x2=\"10\" y2=\"3.5\"/><line class=\"s\" x1=\"0\" y1=\"3.5\" x2=\"0\" y2=\"20\"/>", "pins": [[0, -20, "1", "u"], [0, 20, "2", "d"]], "box": [-14, -20, 14, 20], "lab": [14, -6, "start"], "props": {"value": "1p"}}, {"key": "ind", "label": "電感 L", "kind": "L", "pol": "", "prefix": "L", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-24\"/><path class=\"s\" d=\"M0,-24 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12\"/><line class=\"s\" x1=\"0\" y1=\"24\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "1", "u"], [0, 40, "2", "d"]], "box": [-20, -40, 20, 40], "lab": [14, -6, "start"], "props": {"value": "1n"}}, {"key": "vdc", "label": "直流電壓源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><text class=\"tp\" x=\"0\" y=\"-5\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"14\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 1.8"}}, {"key": "vsig", "label": "訊號源", "kind": "V", "pol": "", "prefix": "V", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><path class=\"s\" d=\"M-9,0 q4.5,-9 9,0 t9,0\"/><text class=\"tp\" x=\"0\" y=\"-8\" text-anchor=\"middle\">+<\/text>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "PULSE(0 1.8 0 50p 50p 1n 2n)"}}, {"key": "idc", "label": "電流源 I", "kind": "I", "pol": "", "prefix": "I", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"0\" y1=\"-12\" x2=\"0\" y2=\"10\"/><polygon class=\"f\" points=\"0,12 -2.72593,5.55257 2.72593,5.55257\"/>", "pins": [[0, -40, "p", "u"], [0, 40, "n", "d"]], "box": [-22, -40, 22, 40], "lab": [25, -6, "start"], "props": {"value": "DC 10u"}}, {"key": "dio", "label": "二極體 D", "kind": "D", "pol": "", "prefix": "D", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-10\"/><polygon class=\"s\" points=\"-12,-10 12,-10 0,10\"/><line class=\"s\" x1=\"-12\" y1=\"10\" x2=\"12\" y2=\"10\"/><line class=\"s\" x1=\"0\" y1=\"10\" x2=\"0\" y2=\"40\"/>", "pins": [[0, -40, "a", "u"], [0, 40, "k", "d"]], "box": [-20, -40, 20, 40], "lab": [18, -6, "start"], "props": {"model": "dmod"}}, {"key": "npn", "label": "NPN", "kind": "Q", "pol": "n", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"18,24 11.0496,23.1679 13.7545,18.4344\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "npn"}}, {"key": "pnp", "label": "PNP", "kind": "Q", "pol": "p", "prefix": "Q", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-10\" y2=\"0\"/><line class=\"sb\" x1=\"-10\" y1=\"-18\" x2=\"-10\" y2=\"18\"/><line class=\"s\" x1=\"-10\" y1=\"-8\" x2=\"20\" y2=\"-25\"/><line class=\"s\" x1=\"20\" y1=\"-25\" x2=\"20\" y2=\"-40\"/><line class=\"s\" x1=\"-10\" y1=\"8\" x2=\"20\" y2=\"25\"/><line class=\"s\" x1=\"20\" y1=\"25\" x2=\"20\" y2=\"40\"/><polygon class=\"f\" points=\"-6,10 0.946876,10.8608 -1.77754,15.5831\"/>", "pins": [[20, -40, "c", "u"], [-40, 0, "b", "l"], [20, 40, "e", "d"]], "box": [-40, -40, 40, 40], "lab": [-12, -30, "end"], "props": {"model": "pnp"}}, {"key": "vcvs", "label": "相依電壓源 E", "kind": "E", "pol": "", "prefix": "E", "svg": "<polygon class=\"s\" points=\"0,-20 18,0 0,20 -18,0\"/><line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"-40\" y1=\"-15\" x2=\"-28\" y2=\"-15\"/><line class=\"s\" x1=\"-40\" y1=\"15\" x2=\"-28\" y2=\"15\"/><text class=\"tv\" x=\"-30\" y=\"-18\" text-anchor=\"middle\">+<\/text><text class=\"tv\" x=\"-30\" y=\"25\" text-anchor=\"middle\">−<\/text><text class=\"tp\" x=\"0\" y=\"-4\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"12\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "+", "u"], [0, 40, "-", "d"], [-40, -15, "c+", "l"], [-40, 15, "c-", "l"]], "box": [-40, -40, 40, 40], "lab": [22, -6, "start"], "props": {"value": "2"}}, {"key": "vccs", "label": "相依電流源 G", "kind": "Gm", "pol": "", "prefix": "G", "svg": "<polygon class=\"s\" points=\"0,-20 18,0 0,20 -18,0\"/><line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"-40\" y1=\"-15\" x2=\"-28\" y2=\"-15\"/><line class=\"s\" x1=\"-40\" y1=\"15\" x2=\"-28\" y2=\"15\"/><text class=\"tv\" x=\"-30\" y=\"-18\" text-anchor=\"middle\">+<\/text><text class=\"tv\" x=\"-30\" y=\"25\" text-anchor=\"middle\">−<\/text><line class=\"s\" x1=\"0\" y1=\"-10\" x2=\"0\" y2=\"8\"/><polygon class=\"f\" points=\"0,11 -2.33651,5.47363 2.33651,5.47363\"/>", "pins": [[0, -40, "+", "u"], [0, 40, "-", "d"], [-40, -15, "c+", "l"], [-40, 15, "c-", "l"]], "box": [-40, -40, 40, 40], "lab": [22, -6, "start"], "props": {"value": "1m"}}, {"key": "cccs", "label": "電流控制電流源 F", "kind": "F", "pol": "", "prefix": "F", "svg": "<polygon class=\"s\" points=\"0,-20 18,0 0,20 -18,0\"/><line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><line class=\"s\" x1=\"0\" y1=\"-10\" x2=\"0\" y2=\"8\"/><polygon class=\"f\" points=\"0,11 -2.33651,5.47363 2.33651,5.47363\"/>", "pins": [[0, -40, "+", "u"], [0, 40, "-", "d"]], "box": [-22, -40, 22, 40], "lab": [22, -6, "start"], "props": {"vc": "Vsense", "value": "2"}}, {"key": "ccvs", "label": "電流控制電壓源 H", "kind": "H", "pol": "", "prefix": "H", "svg": "<polygon class=\"s\" points=\"0,-20 18,0 0,20 -18,0\"/><line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><text class=\"tp\" x=\"0\" y=\"-4\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"12\" text-anchor=\"middle\">−<\/text>", "pins": [[0, -40, "+", "u"], [0, 40, "-", "d"]], "box": [-22, -40, 22, 40], "lab": [22, -6, "start"], "props": {"vc": "Vsense", "value": "1k"}}, {"key": "opamp", "label": "運算放大器", "kind": "E", "pol": "", "prefix": "E", "svg": "<polygon class=\"s\" points=\"-30,-38 -30,38 36,0\"/><line class=\"s\" x1=\"-50\" y1=\"-15\" x2=\"-30\" y2=\"-15\"/><line class=\"s\" x1=\"-50\" y1=\"15\" x2=\"-30\" y2=\"15\"/><line class=\"s\" x1=\"36\" y1=\"0\" x2=\"50\" y2=\"0\"/><text class=\"tp\" x=\"-24\" y=\"-11\" text-anchor=\"start\">−<\/text><text class=\"tp\" x=\"-24\" y=\"19\" text-anchor=\"start\">+<\/text>", "pins": [[50, 0, "o", "r"], [-50, 15, "p", "l"], [-50, -15, "n", "l"]], "box": [-50, -40, 50, 40], "lab": [0, -42, "middle"], "props": {"value": "1e5"}}, {"key": "vdd", "label": "電源 VDD", "kind": "P", "prefix": "", "pins": [[0, 0, "n", "d"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-10\"/><line class=\"w pwb\" x1=\"-11\" y1=\"-10\" x2=\"11\" y2=\"-10\"/>", "box": [-12, -30, 12, 2], "lab": [13.0, -13.0, "middle"], "props": {"name": "vdd", "volt": "1.8"}}, {"key": "gnd", "label": "地 GND", "kind": "G", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<line class=\"w pw\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"8\"/><line class=\"w pw\" x1=\"10\" y1=\"8\" x2=\"-10\" y2=\"8\"/><line class=\"w pw\" x1=\"6.5\" y1=\"12\" x2=\"-6.5\" y2=\"12\"/><line class=\"w pw\" x1=\"3\" y1=\"16\" x2=\"-3\" y2=\"16\"/>", "box": [-12, -2, 12, 22], "lab": [14, 20, "start"], "props": {"name": "0"}}, {"key": "port", "label": "輸入/輸出 port", "kind": "T", "prefix": "", "pins": [[0, 0, "n", "r"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"3.2\" fill=\"white\" stroke=\"#111\" stroke-width=\"1.3\"/>", "box": [-7, -7, 7, 7], "lab": [-8, 0, "end"], "props": {"name": "a", "dir": "in"}}, {"key": "label", "label": "net 名稱", "kind": "N", "prefix": "", "pins": [[0, 0, "n", "u"]], "svg": "<circle cx=\"0\" cy=\"0\" r=\"1.6\" fill=\"#111\"/>", "box": [-3, -16, 36, 3], "lab": [3, -5, "start"], "props": {"name": "net1"}}];
 const BOOK = 'razavi';
 const CSS = `
 .s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -492,7 +1293,7 @@ function buildNetlist() {
     names.add(n.toLowerCase());
     P[i].forEach(pp => { const r = f(K(pp.x, pp.y)); if (cnt.get(r) === 1 && !hasW.has(r)) warn.push(`${n} 的 ${pp.n} 沒有接線`); });
     const N = P[i].map(pp => netOf(pp.x, pp.y));
-    if (N.length === 2 && N[0] === N[1] && 'RCLDVI'.includes(L.kind)) warn.push(`${n} 兩端接在同一個 net (${N[0]}), 被線短路了`);
+    if (N.length === 2 && N[0] === N[1] && 'RCLDVIFH'.includes(L.kind)) warn.push(`${n} 兩端接在同一個 net (${N[0]}), 被線短路了`);
     if (L.kind === 'M') {
       let b = san(q.bulk);
       if (!b) { b = L.pol === 'p' ? (vddNames[0] || 'vdd') : gndName; if (L.pol === 'p' && !vddNames.length) warn.push(`${n} (PMOS) 的 bulk 預設接 vdd, 但圖上沒有 VDD`); }
@@ -501,7 +1302,13 @@ function buildNetlist() {
     } else if (L.kind === 'Q') lines.push(`${n} ${N[0]} ${N[1]} ${N[2]} ${san(q.model)}`);
     else if (L.kind === 'D') lines.push(`${n} ${N[0]} ${N[1]} ${san(q.model)}`);
     else if (L.key === 'opamp') lines.push(`${n} ${N[0]} ${gndName} ${N[1]} ${N[2]} ${String(q.value).trim()}`);
-    else if (L.kind === 'X') lines.push(`${n} ${L.order.map(o => typeof o === 'number' ? N[o] : o).join(' ')} ${String(q.tail || '').trim()}`.trim());
+    else if ('FH'.includes(L.kind)) {
+      const vc = san(q.vc);
+      if (!vc) warn.push(`${n} 沒有填控制電流的電壓源`);
+      else if (!S.parts.some(o => lib(o).kind === 'V' && ('v' + san(o.p.name).replace(/^v/i, '')).toLowerCase() === vc.toLowerCase()))
+        warn.push(`${n} 的控制電壓源 ${vc} 不在圖上 (請放一顆名為 ${vc} 的電壓源, 例如 0V 的量測源)`);
+      lines.push(`${n} ${N[0]} ${N[1]} ${vc || 'Vx'} ${String(q.value).trim()}`);
+    } else if (L.kind === 'X') lines.push(`${n} ${L.order.map(o => typeof o === 'number' ? N[o] : o).join(' ')} ${String(q.tail || '').trim()}`.trim());
     else lines.push(`${n} ${N.join(' ')} ${String(q.value).trim()}`);
   });
   for (const [r, c] of cnt) if (c === 1 && hasW.has(r) && !(nm.get(r) && nm.get(r).pri > 0) && !alias.has(r)) warn.push(`線只接到一個 pin: ${who.get(r)}`);
@@ -878,10 +1685,20 @@ const FIELDS = {
   Q: [['name', '名稱'], ['model', 'model']], D: [['name', '名稱'], ['model', 'model']],
   R: [['name', '名稱'], ['value', '阻值']], C: [['name', '名稱'], ['value', '電容值']], L: [['name', '名稱'], ['value', '電感值']],
   V: [['name', '名稱'], ['value', '值 (DC / PULSE / SIN …)']], I: [['name', '名稱'], ['value', '值 (DC …)']],
-  E: [['name', '名稱'], ['value', '增益']], X: [['name', '名稱'], ['tail', 'node 之後的內容 (subckt 名 / model / 參數)']],
+  E: [['name', '名稱'], ['value', '增益']], Gm: [['name', '名稱'], ['value', '轉導 gm (A/V)']],
+  F: [['name', '名稱'], ['vc', '控制電流的電壓源 (量它的電流)'], ['value', '電流增益']],
+  H: [['name', '名稱'], ['vc', '控制電流的電壓源 (量它的電流)'], ['value', '轉阻 (V/A)']], X: [['name', '名稱'], ['tail', 'node 之後的內容 (subckt 名 / model / 參數)']],
   P: [['name', '電源名稱'], ['volt', '電壓 (頂層自動加電源)']], G: [['name', '名稱 (0 = 全域地)']],
   T: [['name', 'port 名稱'], ['dir', '方向']], N: [['name', 'net 名稱']],
 };
+function waveSum(v, kind) {      // 屬性欄: 目前波形的一句話摘要
+  try {
+    const r = Wave.compute(Wave.parse(v, kind) || Object.assign(Wave.fresh(kind, 'custom'), {raw: String(v || '')}), kind);
+    if (r.err.length) return '⚠ 設定有問題';
+    if (!r.ev) return '';
+    return r.periodic ? `週期 ${Wave.pretty(r.per)}s · ${Wave.pretty(1 / r.per)}Hz` : (/^DC /.test(r.text) && !/[A-Z]{3}\(/.test(r.text) ? '直流' : '非週期');
+  } catch (e) { return ''; }
+}
 function showProps() {
   const box = $('props');
   updBtns();
@@ -892,8 +1709,12 @@ function showProps() {
   const sz = SIZE[p.key] ? `<div class="row"><span>大小</span><div class="grp"><button data-sz="0" class="${p.key.endsWith('_s') ? '' : 'on'}">標準</button><button data-sz="1" class="${p.key.endsWith('_s') ? 'on' : ''}">小</button></div><span style="width:auto;color:var(--mute)">S 鍵切換</span></div>` : '';
   box.innerHTML = `<div class="row"><span>種類</span><b>${esc(L.label)}</b></div>` + sz + FIELDS[L.kind].map(([k, lab]) => k === 'dir'
     ? `<div class="row"><span>${lab}</span><select data-k="dir">${[['in', '輸入'], ['out', '輸出'], ['inout', '雙向']].map(([v, t]) => `<option value="${v}"${p.p.dir === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>`
-    : `<div class="row"><span>${lab}</span><input data-k="${k}" value="${esc(p.p[k] == null ? '' : p.p[k])}" spellcheck="false"></div>`).join('');
+    : `<div class="row"><span>${lab}</span><input data-k="${k}" value="${esc(p.p[k] == null ? '' : p.p[k])}" spellcheck="false"></div>` +
+      (k === 'value' && 'VI'.includes(L.kind) ? `<div class="wvrow"><span style="width:auto"></span><button id="b-wave" title="用圖形介面設定 PULSE / SIN / PWL / PAT … 波形">⏱ 波形編輯…</button><span class="wvsum">${waveSum(p.p.value, L.kind)}</span></div>` : '')).join('');
   box.querySelectorAll('[data-sz]').forEach(b => b.onclick = () => doSize([i], b.dataset.sz === '1'));
+  const wb = $('b-wave');
+  if (wb) wb.onclick = () => Wave.dialog({kind: L.kind, value: p.p.value, title: p.p.name || L.prefix, prefix: (p.p.name || L.prefix) + ' n+ n-',
+    onApply: v => { push(); p.p.value = v; save(); render(); updateNetlist(); showProps(); flash('已套用波形到 ' + (p.p.name || L.prefix)); }});
   box.querySelectorAll('[data-k]').forEach(el => {
     el.addEventListener('focus', () => { el._u = false; });
     const upd = () => { if (!el._u) { push(); el._u = true; } p.p[el.dataset.k] = el.value; save(); render(); updateNetlist(); updBtns(); };
@@ -961,7 +1782,7 @@ const palBtn = l => {
   return `<button data-key="${l.key}" title="${esc(l.label)}"><svg viewBox="${vb.join(' ')}">${l.svg}${extra}</svg>${esc(l.label)}</button>`;
 };
 const PALG = [['電晶體', ['nmos', 'pmos', 'npn', 'pnp']], ['被動元件', ['res', 'cap', 'res_s', 'cap_s', 'ind', 'dio']],
-  ['電源 / 放大器', ['vdc', 'vsig', 'idc', 'vcvs', 'opamp']], ['連接', ['vdd', 'gnd', 'port', 'label']]];
+  ['電源 / 放大器', ['vdc', 'vsig', 'idc', 'vcvs', 'vccs', 'cccs', 'ccvs', 'opamp']], ['連接', ['vdd', 'gnd', 'port', 'label']]];
 { const used = new Set(PALG.flatMap(g => g[1])), rest = LIB.filter(l => !used.has(l.key)).map(l => l.key);
   $('pal').innerHTML = PALG.concat(rest.length ? [['其他', rest]] : []).map(([t, ks]) =>
     `<h4>${t}</h4><div class="gr">${ks.filter(k => LK[k]).map(k => palBtn(LK[k])).join('')}</div>`).join(''); }

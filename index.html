@@ -45,6 +45,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 30px}
 <p>HSPICE netlist ⇄ textbook-style schematics · one Python file · standard library only</p>
 <div class="btns">
 <a class="pri" href="hspice_draw.html">✎ Open the drawing page (schematic → netlist)</a>
+<a href="hspice_wave.html">⏱ Waveform generator</a>
 <a href="examples/textbook/gallery.html">Gallery (Sedra/Smith)</a>
 <a href="examples/textbook/gallery_razavi.html">Gallery (Razavi)</a>
 <a href="hspice2sch.py" download>⬇ Download hspice2sch.py</a>
@@ -52,7 +53,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:0 0 30px}
 </div></div></header>
 <nav class="toc"><div class="in">
 <a href="#what">Features</a><a href="#install">Install</a><a href="#cli">Command line</a><a href="#spyder">Spyder</a>
-<a href="#styles">Two styles</a><a href="#edit">Layout editor</a><a href="#draw">Drawing page</a><a href="#syntax">Syntax</a><a href="#faq">FAQ</a><a href="index_zh.html" style="margin-left:auto">中文</a>
+<a href="#styles">Two styles</a><a href="#edit">Layout editor</a><a href="#draw">Drawing page</a><a href="#wave">Waveforms</a><a href="#syntax">Syntax</a><a href="#faq">FAQ</a><a href="index_zh.html" style="margin-left:auto">中文</a>
 </div></nav>
 <main>
 
@@ -261,7 +262,7 @@ M5 tail vb vss vss nch w=4u l=1u
 </ul></section>
 
 <section id="draw"><h2>Drawing page (<a href="hspice_draw.html">hspice_draw.html</a>)</h2>
-<p>The part library on the left is grouped into transistors, passives, sources/amplifiers (DC, signal, current source, VCVS <code>E</code>, op-amp) and connections. Place parts, draw wires, and the netlist on the right updates as you go; copy it or download a <code>.sp</code>. (The page's own labels are in Traditional Chinese.)</p>
+<p>The part library on the left is grouped into transistors, passives, sources/amplifiers (DC, signal, current source, dependent sources <code>E G F H</code>, op-amp) and connections. Place parts, draw wires, and the netlist on the right updates as you go; copy it or download a <code>.sp</code>. (The page's own labels are in Traditional Chinese.)</p>
 <h3>Keyboard shortcuts</h3>
 <table><tr><th style="width:34%">Key</th><th>Action</th></tr>
 <tr><td>Click a part → click the canvas</td><td>Place it (keeps placing; <kbd>Esc</kbd> to stop)</td></tr>
@@ -287,6 +288,20 @@ M5 tail vb vss vss nch w=4u l=1u
 </ul>
 <div class="note">The drawing is kept in your browser. To keep it or move it to another computer, use “存檔 JSON” (Save JSON) and later “開啟 JSON” (Open JSON).</div>
 </section>
+
+<section id="wave"><h2>Waveform generator (<a href="hspice_wave.html">hspice_wave.html</a>)</h2>
+<p>Set up source waveforms with forms and a live preview, then copy the HSPICE source lines. Open it with <code>python3 hspice2sch.py --wave</code>, <code>wave()</code> in Spyder, the “⏱ 波形產生器” panel button, or the “⏱ 波形編輯…” button next to any V / I source on the drawing page.</p>
+<table><tr><th style="width:34%">Group</th><th>Waveforms → HSPICE</th></tr>
+<tr><td>Periodic</td><td>square / clock (frequency + duty cycle → <code>PULSE</code>), sine (<code>SIN</code>), triangle and sawtooth (<code>PWL … R</code>), arbitrary periodic PWL, repeating bit pattern (<code>PAT … R=-1</code>), FM (<code>SFFM</code>), AM (<code>AM</code>)</td></tr>
+<tr><td>Non-periodic</td><td>DC, single pulse, step, ramp, exponential / RC (<code>EXP</code>), damped sine, arbitrary PWL, one-shot bit sequence</td></tr>
+<tr><td>Raw / custom</td><td>PULSE with its 7 raw parameters, or any text (kept as typed)</td></tr></table>
+<ul>
+<li>Numbers take HSPICE suffixes (f p n u m k meg g); the parsed value is shown under each field, with a warning for the <code>M</code> = milli trap.</li>
+<li>Optional DC value (for .op/.dc) and AC magnitude/phase (for .ac); a suggested <code>.tran</code> line; long lines wrapped with <code>+</code>.</li>
+<li>Arbitrary PWL: drag points on the preview, double-click to add or remove.</li>
+<li>Errors are caught before output: duty cycle impossible for the given edges, PWL times not increasing, repeat start not on a breakpoint, bad bit strings, and so on.</li>
+<li>“匯入現有電源…” (Import) turns existing <code>V</code>/<code>I</code> lines from a netlist back into editable waveforms.</li>
+</ul></section>
 
 <section id="syntax"><h2>Supported devices and syntax</h2>
 <table><tr><th style="width:34%">Device</th><th>Notes</th></tr>

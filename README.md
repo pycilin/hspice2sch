@@ -18,6 +18,7 @@ python3 hspice2sch.py input.sp --edit           # drag-and-drop layout editor
 python3 hspice2sch.py input.sp --book razavi    # Razavi style
 python3 hspice2sch.py --draw                    # drawing page: place parts, draw wires -> HSPICE netlist
 python3 hspice2sch.py input.sp --draw           # load an existing circuit into the drawing page
+python3 hspice2sch.py --wave                    # waveform generator -> HSPICE source lines
 python3 hspice2sch.py                           # no arguments -> tkinter control panel
 ```
 
@@ -28,6 +29,7 @@ from hspice2sch import convert, draw
 convert('C:/work/nand2.sp')             # make the schematic and open it in a browser
 convert('C:/work/nand2.sp', edit=True)  # make the layout editor page
 draw()                                  # schematic -> netlist
+wave()                                  # waveform generator
 ```
 
 Devices: R C L D V I M Q J E G F H X (subckt instance)
@@ -35,10 +37,17 @@ Syntax: title line, `*` comments, `$` inline comments, `+` continuation, `.subck
 
 ## Drawing page (hspice_draw.html)
 
-- Place MOSFETs, BJTs, R/C/L, sources and op-amps from the library on the left; drag, rotate (R; E = 45°), mirror, and draw wires (Space cycles horizontal-first / vertical-first / 45° diagonal).
+- Place MOSFETs, BJTs, R/C/L, sources, dependent sources (E G F H) and op-amps from the library on the left; drag, rotate (R; E = 45°), mirror, and draw wires (Space cycles horizontal-first / vertical-first / 45° diagonal).
 - Junction dots only where 3 or more branches meet; a part dropped on a wire cuts it and sits in series.
 - The HSPICE netlist (.subckt or top level) on the right updates live and can be copied or downloaded.
 - The page's own labels are in Traditional Chinese; see the help page for an English key list.
+
+## Waveform generator (hspice_wave.html)
+
+- Periodic: square/clock (frequency + duty → PULSE), sine, triangle, sawtooth, arbitrary periodic PWL, repeating bit pattern (PAT), FM (SFFM), AM.
+- Non-periodic: DC, single pulse, step, ramp, exponential (EXP), damped sine, arbitrary PWL, one-shot bit sequence; or raw PULSE / custom text.
+- Live preview with pulse dimensions, draggable PWL points, unit checks (M = milli warning), DC/AC options, suggested `.tran`, `+` line wrapping, and import of existing V/I lines.
+- Also available as a dialog from any V/I source on the drawing page.
 
 ## Examples
 
