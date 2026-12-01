@@ -1,61 +1,278 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>編輯: 08_ring_oscillator.sp</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>排版編輯: 08_ring_oscillator.sp</title>
 <style>
-body{font-family:-apple-system,Segoe UI,sans-serif;margin:0;background:#f3f4f6;color:#222}
-#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:8px 12px;
-     display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
-#bar b{font-size:14px;margin-right:6px}
-#bar button,#bar select{font-size:12px;padding:4px 9px;border:1px solid #c8ccd4;border-radius:6px;background:#fff;cursor:pointer}
-#bar button:hover{background:#eef3ff}
+/* hspice2sch 共用: 深色頁首、語言切換 */
+.i18n-tg{display:inline-flex;border:1px solid #46536b;border-radius:7px;overflow:hidden;flex:none}
+.i18n-tg button{border:none!important;background:transparent!important;color:#aeb8c9!important;padding:4px 10px!important;font:600 12px -apple-system,"Segoe UI",sans-serif!important;cursor:pointer;margin:0!important;border-radius:0!important;height:auto!important;box-shadow:none!important}
+.i18n-tg button.on{background:#2563eb!important;color:#fff!important}
+.i18n-tg button:not(.on):hover{color:#fff!important;background:#2f3a4d!important}
+.hs-top{display:flex;align-items:center;gap:12px;background:#1f2633;color:#fff;padding:10px 18px;font:13px -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif}
+.hs-top .logo{font-weight:700;font-size:15px;letter-spacing:.3px;white-space:nowrap}
+.hs-top .logo b{color:#8fb4ff}
+.hs-top .logo i{font-style:normal;font-weight:500;color:#dfe5ef}
+.hs-top .sub{color:#aeb8c9;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-top .sp{flex:1}
+.hs-top a,.hs-top .hb{background:#2f3a4d;border:1px solid #46536b;color:#e6ebf3;border-radius:6px;padding:5px 12px;font-size:12.5px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.hs-top a:hover,.hs-top .hb:hover{filter:brightness(1.15)}
+:root{--ink:#1d2433;--sub:#5b6475;--mute:#8a93a3;--line:#dde1e8;--acc:#2563eb}
+*{box-sizing:border-box}
+body{font:13px/1.4 -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#eef0f4;color:var(--ink)}
+.hs-top select{background:#2f3a4d;color:#e6ebf3;border:1px solid #46536b;border-radius:6px;padding:4px 8px;font:12.5px inherit;max-width:260px}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:7px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+#bar button,#bar select{font:12.5px -apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;padding:5px 10px;border:1px solid #d5dae3;border-radius:7px;background:#fff;color:#34405a;cursor:pointer;white-space:nowrap}
+#bar button:hover{background:#f3f6fb}
 #bar button:disabled{opacity:.4;cursor:default}
-#bar label{font-size:12px;color:#444;margin-left:4px}
-.sep{width:1px;height:20px;background:#ddd;margin:0 4px}
-#help{font-size:12px;color:#666;padding:6px 14px;line-height:1.7}
-#help kbd{background:#fff;border:1px solid #ccc;border-radius:3px;padding:0 4px;font-size:11px}
-#wrap{overflow:auto;padding:0 14px 30px}
-#cv{background:#fff;border:1px solid #ddd;display:block;user-select:none;touch-action:none}
-#info{color:#1f6feb;font-size:12px;min-width:120px}
-#ed{position:fixed;z-index:20;font-size:13px;padding:2px 4px;border:1px solid #1f6feb;border-radius:3px;outline:none;display:none;width:120px}
+.grp{display:inline-flex;border:1px solid #d5dae3;border-radius:7px;overflow:hidden;background:#fff}
+#bar .grp button{border:none;border-radius:0;border-right:1px solid #e6e9ef}
+#bar .grp button:last-child{border-right:none}
+#bar label{font-size:12px;color:var(--sub);display:inline-flex;align-items:center;gap:4px}
+#bar #b-todraw{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+#bar #b-todraw:hover{filter:brightness(1.08)}
+#help{display:none;position:fixed;top:52px;right:16px;width:min(580px,94vw);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:12px 16px;z-index:40;font-size:12.5px;line-height:1.75;color:#34405a}
+#help.on{display:block}
+#help b{color:var(--ink)}
+#help kbd{background:#fff;border:1px solid #c9ced8;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:11px ui-monospace,Menlo,Consolas,monospace}
+#wrap{overflow:auto;padding:14px 16px 30px}
+#cv{background:#fff;border:1px solid var(--line);border-radius:8px;display:block;user-select:none;touch-action:none;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+#info{color:var(--acc);font-size:12px;min-width:120px}
+.flexsp{flex:1}
+#ed{position:fixed;z-index:20;font-size:13px;padding:2px 4px;border:1px solid var(--acc);border-radius:3px;outline:none;display:none;width:120px}
 </style></head><body>
-<div id="bar"><b>08_ring_oscillator.sp</b>
-<select id="circ"></select>
-<span class="sep"></span>
-<button id="b-rot" title="R">旋轉 ⟳</button>
-<button id="b-flip" title="F">鏡像 ⇋</button>
-<button id="b-undo" title="⌘/Ctrl+Z">復原 ↶</button>
-<button id="b-redo" title="⌘/Ctrl+Shift+Z">重做 ↷</button>
-<span class="sep"></span>
-<button id="b-text" title="Enter / 雙擊">改文字</button>
-<button id="b-shape" title="S">端點樣式</button>
-<button id="b-io" title="I">輸入/輸出</button>
-<button id="b-add" title="L">加 Label</button>
-<button id="b-split" title="G">輸入: 各自標示 / 連線</button>
-<button id="b-del" title="Delete">刪除 / 線改回自動</button>
-<span class="sep"></span>
+<div class="hs-top"><span class="logo"><b>hspice2sch</b> <i>· 排版編輯</i></span><span class="sub">08_ring_oscillator.sp</span><select id="circ" title="電路"></select><span class="sp"></span>
+<button class="hb" id="b-help">? 說明</button><span class="i18n-tg" data-noi18n title="中文 / English"><button type="button" data-l="zh">中</button><button type="button" data-l="en">EN</button></span></div>
+<div id="bar">
+<div class="grp"><button id="b-rot" title="R">旋轉 ⟳</button><button id="b-flip" title="F">鏡像 ⇋</button><button id="b-undo" title="⌘/Ctrl+Z">復原 ↶</button><button id="b-redo" title="⌘/Ctrl+Shift+Z">重做 ↷</button></div>
+<div class="grp"><button id="b-text" title="Enter / 雙擊">改文字</button><button id="b-shape" title="S">端點樣式</button><button id="b-io" title="I">輸入/輸出</button><button id="b-add" title="L">加 Label</button><button id="b-split" title="G">輸入: 各自標示 / 連線</button><button id="b-del" title="Delete">刪除 / 線改回自動</button></div>
 <select id="allshape" title="所有 I/O 端點樣式">
  <option value="">全部 I/O 樣式…</option><option value="o">○ 圓圈</option><option value="flag">▷ 箭頭標籤</option><option value="text">文字</option>
 </select>
-<button id="b-autow">全部線自動繞</button>
-<button id="b-reset">重設排版</button>
-<span class="sep"></span>
-<button id="b-zo">−</button><button id="b-zi">+</button>
+<div class="grp"><button id="b-autow">全部線自動繞</button><button id="b-reset">重設排版</button></div>
+<div class="grp"><button id="b-zo" title="縮小">−</button><button id="b-zi" title="放大">+</button></div>
 <label><input type="checkbox" id="o-grid" checked>格點</label>
 <label><input type="checkbox" id="o-nodes" checked>內部節點名</label>
-<span class="sep"></span>
-<button id="b-svg">匯出 SVG</button>
-<button id="b-todraw" title="把目前的電路 (含排版與連線) 搬到畫圖頁: 可以加元件、改連線, 再產生 HSPICE netlist" style="border-color:#1f6feb;color:#1f6feb">→ 畫圖頁 (改電路)</button>
-<button id="b-json">匯出排版 JSON</button>
-<button id="b-load">匯入排版 JSON</button>
+<span id="info"></span><span class="flexsp"></span>
+<div class="grp"><button id="b-svg">匯出 SVG</button><button id="b-json">匯出排版 JSON</button><button id="b-load">匯入排版 JSON</button></div>
+<button id="b-todraw" title="把目前的電路 (含排版與連線) 搬到畫圖頁: 可以加元件、改連線, 再產生 HSPICE netlist">→ 畫圖頁 (改電路)</button>
 <input type="file" id="f-load" accept=".json,application/json" style="display:none">
-<span id="info"></span>
 </div>
 <div id="help">
-<b>元件</b>：拖曳移動，<kbd>R</kbd> 旋轉 (<kbd>Shift</kbd>+<kbd>R</kbd> 反轉)、<kbd>F</kbd> 鏡像，雙擊名稱可改字。
-<b>連線</b>：拖曳線段可平移 (拖靠近元件的那段會自動加轉折)，<kbd>Delete</kbd> 讓該線改回自動繞。
-<b>VDD/VSS</b>：可拖曳 (自動拉線)，<kbd>F</kbd> 換方向、<kbd>Delete</kbd> 回原位。
+<b>元件</b>：拖曳移動，<kbd>R</kbd> 旋轉 (<kbd>Shift</kbd>+<kbd>R</kbd> 反轉)、<kbd>F</kbd> 鏡像，雙擊名稱可改字。<br>
+<b>連線</b>：拖曳線段可平移 (拖靠近元件的那段會自動加轉折)，<kbd>Delete</kbd> 讓該線改回自動繞。<br>
+<b>VDD/VSS</b>：可拖曳 (自動拉線)，<kbd>F</kbd> 換方向、<kbd>Delete</kbd> 回原位。<br>
 <b>I/O label</b>：拖曳 ○ 或文字移動，雙擊或 <kbd>Enter</kbd> 改文字、<kbd>S</kbd> 換樣式 (○ / ▷ 標籤 / 文字)、<kbd>I</kbd> 切換輸入/輸出、<kbd>F</kbd> 換方向；
-選取線或端點後按 <kbd>L</kbd> 新增 label (可 <kbd>Delete</kbd>)、<kbd>G</kbd> 切換輸入「每個 gate 各自標示 / 用線連起來」。
-方向鍵微調、<kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> 復原。排版自動存在這台電腦的瀏覽器。</div>
+選取線或端點後按 <kbd>L</kbd> 新增 label (可 <kbd>Delete</kbd>)、<kbd>G</kbd> 切換輸入「每個 gate 各自標示 / 用線連起來」。<br>
+方向鍵微調、<kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> 復原。排版自動存在這台電腦的瀏覽器。<br>
+<b>→ 畫圖頁</b>：把電路搬到畫圖頁, 可以加元件、改連線, 再產生 HSPICE netlist。</div>
 <div id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif"></svg></div>
+<script>/* ===== hspice2sch 介面語言 (中文 / English) =====
+   頁面照常用中文寫; 選 English 時, 載入後 (以及之後動態產生的文字) 依字典換成英文。
+   畫布 (#cv)、<pre>、輸入框內容 (使用者資料) 不翻譯。 */
+const I18N = (() => {
+'use strict';
+const KEY = 'hspice2sch:lang';
+let lang = '';
+try { lang = localStorage.getItem(KEY) || ''; } catch (e) {}
+if (lang !== 'zh' && lang !== 'en') lang = 'zh' === 'en' ? 'en' : 'zh';
+const CJK = /[　-〿㐀-鿿＀-￯]/;
+
+// ---------------------------------------------------------------- 字典 (整句 / 片語)
+const D = {
+// 共用
+'說明': 'Help', '? 說明': '? Help', '操作說明': 'How to use', '語言': 'Language', '中文': '中文',
+'複製': 'Copy', '刪除': 'Delete', '取消': 'Cancel', '名稱': 'Name', '設定': 'Settings', '自動': 'Auto', '其他': 'Other',
+'已複製': 'Copied', '已複製 ✓': 'Copied ✓', '已複製到剪貼簿': 'Copied to clipboard', '格點': 'Grid', '縮小': 'Zoom out', '放大': 'Zoom in',
+'復原': 'Undo', '重做': 'Redo', '旋轉': 'Rotate', '鏡像': 'Mirror', '輸入': 'Input', '輸出': 'Output', '雙向': 'Bidirectional', '方向': 'Direction',
+'個元件': 'parts', '條線': 'wires', '錯誤': 'Error', '週期': 'Period', '週期性': 'Periodic', '非週期': 'Non-periodic', '直流': 'DC',
+'Sedra/Smith 風格': 'Sedra/Smith style', 'Razavi 風格': 'Razavi style', '風格': 'style',
+// 畫圖頁: 標題 / 工具列
+'畫電路 → HSPICE netlist': 'Draw circuit → HSPICE netlist', '· 畫電路 → HSPICE netlist': '· Draw circuit → HSPICE netlist',
+'⬚ 選取': '⬚ Select', '✎ 畫線': '✎ Wire', '⟳ 旋轉': '⟳ Rotate', '⇋ 鏡像': '⇋ Mirror', '⧉ 複製': '⧉ Duplicate', '✕ 刪除': '✕ Delete',
+'↶ 復原': '↶ Undo', '↷ 重做': '↷ Redo', '標 W/L 與值': 'Show W/L & values', '開啟 JSON': 'Open JSON', '存檔 JSON': 'Save JSON',
+'匯出 SVG': 'Export SVG', '全部清除': 'Clear all', '清除整張圖': 'Clear the whole drawing',
+'E 或 Shift+R: 每按一次轉 45° (兩腳元件)': 'E or Shift+R: rotate 45° per press (two-pin parts)',
+// 畫圖頁: 側欄
+'元件屬性': 'Part properties', '(點選一個元件)': '(select a part)', 'Netlist 設定': 'Netlist settings', '電路名稱': 'Circuit name',
+'輸出形式': 'Output form', '.subckt (port 當成腳位)': '.subckt (ports become pins)', '頂層電路 (可直接模擬)': 'Top level (ready to simulate)',
+'腳位順序': 'Pin order', '空白 = 自動 (輸入, 輸出, 電源)': 'blank = auto (inputs, outputs, supplies)',
+'VDD / 非 0 的地也列為 .subckt 腳位': 'Also list VDD / non-0 grounds as .subckt pins', '頂層: VDD 沒接電壓源時自動加上': 'Top level: add a VDD source automatically',
+'其他指令 (.lib / .model / .tran …, 放在最後)': 'Other statements (.lib / .model / .tran …, placed at the end)',
+'⤓ 下載 .sp': '⤓ Download .sp', '下載 .sp': 'Download .sp', '種類': 'Type', '大小': 'Size', '標準': 'Standard', '小': 'Small', 'S 鍵切換': 'S key toggles',
+'阻值': 'Resistance', '電容值': 'Capacitance', '電感值': 'Inductance', '值 (DC / PULSE / SIN …)': 'Value (DC / PULSE / SIN …)', '值 (DC …)': 'Value (DC …)',
+'增益': 'Gain', '轉導 gm (A/V)': 'Transconductance gm (A/V)', '控制電流的電壓源 (量它的電流)': 'Controlling V source (its current is sensed)',
+'電流增益': 'Current gain', '轉阻 (V/A)': 'Transresistance (V/A)', 'node 之後的內容 (subckt 名 / model / 參數)': 'Text after the nodes (subckt / model / params)',
+'電源名稱': 'Supply name', '電壓 (頂層自動加電源)': 'Voltage (top level adds a source)', '名稱 (0 = 全域地)': 'Name (0 = global ground)',
+'port 名稱': 'Port name', 'net 名稱': 'Net name', 'bulk (空白=自動)': 'bulk (blank = auto)', '其他 (m=2 …)': 'Other (m=2 …)',
+'⏱ 波形編輯…': '⏱ Edit waveform…', '用圖形介面設定 PULSE / SIN / PWL / PAT … 波形': 'Set up PULSE / SIN / PWL / PAT … waveforms graphically',
+'⚠ 設定有問題': '⚠ Settings have errors',
+// 畫圖頁: 元件庫
+'電晶體': 'Transistors', '被動元件': 'Passives', '電源 / 放大器': 'Sources / amplifiers', '連接': 'Connections',
+'電阻 R': 'Resistor R', '電容 C': 'Capacitor C', '小電阻 R': 'Small resistor R', '小電容 C': 'Small capacitor C', '電感 L': 'Inductor L',
+'直流電壓源': 'DC voltage source', '訊號源': 'Signal source', '電流源 I': 'Current source I', '二極體 D': 'Diode D',
+'相依電壓源 E': 'VCVS E', '相依電流源 G': 'VCCS G', '電流控制電流源 F': 'CCCS F', '電流控制電壓源 H': 'CCVS H', '運算放大器': 'Op-amp',
+'電源 VDD': 'Supply VDD', '地 GND': 'Ground GND', '輸入/輸出 port': 'I/O port',
+// 畫圖頁: 狀態列 / 訊息
+'選取': 'Select', '畫線': 'Wire', '放置': 'Place', '先橫': 'H first', '先直': 'V first', '45° 斜線': '45° diagonal',
+'點轉折點或終點': 'click corners or the end point', '空白鍵切換 先橫 / 先直 / 45°': 'Space cycles H-first / V-first / 45°',
+'雙擊 / Esc 結束': 'double-click / Esc to finish', '點起點 (pin、線或空白處)': 'click a start point (pin, wire or empty space)',
+'點一下放置': 'click to place', 'R 旋轉': 'R rotate', 'E 轉 45°': 'E rotate 45°', 'F 鏡像': 'F mirror', 'Esc 結束': 'Esc to stop',
+'拖曳移動': 'drag to move', 'Delete 刪除': 'Delete removes', '點選或框選': 'click or box-select', '拖曳名稱文字可移動位置': 'drag a name label to move it',
+'已選': 'Selected', '只有電阻 / 電容可調大小': 'Only resistors / capacitors can change size',
+'只有兩腳元件 (R / C / L / D / 電源) 可轉 45°': 'Only two-pin parts (R / C / L / D / sources) rotate by 45°',
+'元件底下有接點, 線沒有剪 (請先移開或改接)': 'A junction is under the part, so the wire was not cut (move it or rewire first)',
+'已下載': 'Downloaded', '已開啟': 'Opened', '已匯入': 'Imported', '已套用波形到': 'Waveform applied to',
+'不是這個畫圖頁存的 JSON 檔': 'This is not a JSON file saved by this drawing page',
+'清除畫布上全部元件和線? (可用「復原」救回)': 'Clear every part and wire on the canvas? (Undo brings them back)',
+'.subckt 沒有任何腳位: 請放「輸入/輸出 port」': '.subckt has no pins: place an "I/O port"',
+// 編輯頁
+'旋轉 ⟳': 'Rotate ⟳', '鏡像 ⇋': 'Mirror ⇋', '復原 ↶': 'Undo ↶', '重做 ↷': 'Redo ↷', '改文字': 'Edit text', '端點樣式': 'Terminal style',
+'輸入/輸出': 'Input/Output', '加 Label': 'Add label', '輸入: 各自標示 / 連線': 'Inputs: separate labels / wired', '刪除 / 線改回自動': 'Delete / reset wire to auto',
+'所有 I/O 端點樣式': 'Style of all I/O terminals', '全部 I/O 樣式…': 'All I/O styles…', '○ 圓圈': '○ Circle', '▷ 箭頭標籤': '▷ Arrow flag', '文字': 'Text',
+'全部線自動繞': 'Auto-route all wires', '重設排版': 'Reset layout', '內部節點名': 'Internal node names', '→ 畫圖頁 (改電路)': '→ Drawing page (edit circuit)',
+'把目前的電路 (含排版與連線) 搬到畫圖頁: 可以加元件、改連線, 再產生 HSPICE netlist': 'Move this circuit (layout and wiring included) to the drawing page to add parts, rewire and generate an HSPICE netlist',
+'匯出排版 JSON': 'Export layout JSON', '匯入排版 JSON': 'Import layout JSON', 'Enter / 雙擊': 'Enter / double-click',
+'元件: ': 'Part: ', '名稱: ': 'Name: ', '電源符號: ': 'Supply symbol: ', '連線: ': 'Wire: ', '節點: ': 'Node: ',
+'(已移動, Delete 回原位)': '(moved, Delete resets)', '(手動)': '(manual)', '(自動)': '(auto)', 'JSON 格式錯誤: ': 'Bad JSON: ',
+'改用 net 名稱標示 (避免線碰在一起造成短路):': 'Labelled by net name instead (to avoid wires touching and shorting):',
+'瀏覽器擋住了新分頁: 已下載 JSON, 請在畫圖頁按「開啟 (JSON)」': 'The browser blocked the new tab: the JSON was downloaded — use "Open JSON" on the drawing page',
+'排版編輯': 'Layout editor', '個電路': 'circuits',
+// 電路圖頁 / 範例集
+'電路圖': 'Schematic', '個範例, 由 hspice2sch.py 自動產生': 'examples, generated by hspice2sch.py', '✎ 拖曳編輯排版': '✎ Drag to edit layout',
+'→ 改看 Razavi 風格': '→ Razavi style', '→ 改看 Sedra/Smith 風格': '→ Sedra/Smith style', '課本電路範例': 'Textbook circuit examples',
+// 波形
+'波形產生器 → HSPICE': 'Waveform generator → HSPICE', '· 波形產生器 → HSPICE': '· Waveform generator → HSPICE', '週期性 / 非週期波形, 即時預覽': 'periodic / non-periodic waveforms, live preview',
+'匯入現有電源…': 'Import sources…', '匯入現有電源': 'Import existing sources', '電源清單': 'Sources', '＋ 電壓源 V': '＋ Voltage V', '＋ 電流源 I': '＋ Current I',
+'正端 n+': 'n+', '負端 n−': 'n−', '電壓 V': 'Voltage V', '電流 I': 'Current I', '全部電源的 HSPICE 程式碼': 'HSPICE code for all sources', '加上建議的 .tran': 'Add the suggested .tran',
+'貼上 netlist 裡的電源行 (V 或 I 開頭, 可含 + 續行), 每一行會變成一個電源。': 'Paste source lines from a netlist (starting with V or I; + continuation lines are fine). Each line becomes a source.',
+'取代目前清單': 'Replace current list', '匯入': 'Import', '至少保留一個電源': 'Keep at least one source', '沒有找到 V 或 I 開頭的電源行': 'No lines starting with V or I were found',
+'⏱ 波形編輯': '⏱ Waveform editor', '套用到元件': 'Apply to part', '有錯誤, 修正後才能套用': 'Fix the errors before applying',
+'原始 / 自訂': 'Raw / custom', '方波 / 時脈': 'Square / clock', '正弦波': 'Sine', '三角波': 'Triangle', '鋸齒波': 'Sawtooth', '任意週期 PWL': 'Periodic PWL',
+'位元圖樣 (重複)': 'Bit pattern (repeat)', 'FM 調頻': 'FM', 'AM 調幅': 'AM', '直流 DC': 'DC', '單一脈衝': 'Single pulse', '步階': 'Step', '斜坡': 'Ramp',
+'指數 (RC 充放電)': 'Exponential (RC)', '阻尼正弦': 'Damped sine', '任意 PWL': 'Arbitrary PWL', '位元序列 (一次)': 'Bit sequence (once)', 'PULSE 原始參數': 'PULSE raw parameters', '自訂文字': 'Custom text',
+'低準位': 'Low level', '高準位': 'High level', '延遲 td': 'Delay td', '頻率': 'Frequency', '責任週期': 'Duty cycle', '上升時間 tr': 'Rise time tr', '下降時間 tf': 'Fall time tf',
+'偏移 (中心)': 'Offset (center)', '振幅 (峰值)': 'Amplitude (peak)', '相位': 'Phase', '回落時間': 'Fall-back time', '從哪個時間點重複': 'Repeat from time',
+'每個位元時間': 'Bit time', '從第幾個位元重複': 'Repeat from bit #', '重複次數 (-1 = 無限)': 'Repeat count (-1 = forever)', '偏移': 'Offset', '振幅': 'Amplitude',
+'載波頻率': 'Carrier frequency', '調變指數': 'Modulation index', '訊號頻率': 'Signal frequency', '偏移常數': 'Offset constant', '調變頻率': 'Modulation frequency',
+'數值': 'Value', '脈寬 pw': 'Pulse width pw', '起始值': 'Start value', '最終值': 'Final value', '開始時間': 'Start time', '上升時間': 'Rise time', '結束時間': 'End time',
+'初始值': 'Initial value', '目標值': 'Target value', '上升開始 td1': 'Rise start td1', '上升時間常數 τ1': 'Rise time constant τ1', '下降開始 td2': 'Fall start td2', '下降時間常數 τ2': 'Fall time constant τ2',
+'阻尼係數 θ': 'Damping θ', 'v1 初始值': 'v1 initial', 'v2 脈衝值': 'v2 pulsed', 'tr 上升': 'tr rise', 'tf 下降': 'tf fall', 'pw 脈寬': 'pw width', 'per 週期': 'per period', '位元': 'Bits',
+'責任週期以 50% 準位量測: (pw + (tr+tf)/2) / per': 'Duty cycle is measured at the 50% level: (pw + (tr+tf)/2) / per', '用 PWL 加 R (重複) 產生': 'Made with PWL + R (repeat)',
+'一個週期的轉折點, 跑完最後一點後從「重複起點」再來一次 (R=)': 'Corner points of one period; after the last point it restarts from the "repeat from" time (R=)',
+'PULSE(v1 v2 td tr tf pw per); pw / per 留白 = HSPICE 預設 (到模擬結束, 只有一個脈衝)': 'PULSE(v1 v2 td tr tf pw per); blank pw / per = HSPICE default (single pulse until the end)',
+'(留白 = 預設)': '(blank = default)', '其他設定': 'More settings', 'DC 值 (給 .op / .dc 用)': 'DC value (for .op / .dc)', 'AC 小訊號 (給 .ac 用)': 'AC small signal (for .ac)', '幅度': 'Magnitude', '相位 (°)': 'Phase (°)',
+'＋ 加一點': '＋ Add point', '依時間排序': 'Sort by time', '刪除這一點': 'Delete this point', '預覽圖上: 拖曳圓點調整、雙擊空白處加點、雙擊圓點刪除': 'On the preview: drag points, double-click empty space to add, double-click a point to delete',
+'時間 (s)': 'Time (s)', '電壓 (V)': 'Voltage (V)', '電流 (A)': 'Current (A)', '顯示到': 'Show until', '建議模擬:': 'Suggested:', '請先修正下面的錯誤': 'Fix the errors below first',
+'無法預覽 (含參數或看不懂的語法)': 'No preview (parameters or unknown syntax)', '欄位裡有參數名稱或運算式: 會原樣輸出, 但無法預覽': 'Fields contain parameter names or expressions: output as typed, but no preview',
+'看不懂這段文字, 會原樣輸出, 但無法預覽 (可能含參數或 HSPICE 其他語法)': 'Could not read this text; it is output as typed, without preview (it may use parameters or other HSPICE syntax)',
+'不是數字: 會原樣輸出 (當成參數 / 運算式)': 'Not a number: output as typed (treated as a parameter / expression)', '勾了 DC 值但沒有填': 'DC value is ticked but empty',
+'只會有一個脈衝 (沒有填週期 per, HSPICE 會把週期當成整個模擬時間)': 'Only one pulse (no period per given, so HSPICE uses the whole simulation time)',
+'沒有週期 per: 只有一個脈衝': 'No period per: single pulse', 'PULSE 的參數是照位置排的: 中間的參數不能空白 (後面的才可以省略)': 'PULSE parameters are positional: only trailing ones may be left blank',
+'v1、v2 一定要填': 'v1 and v2 are required', '週期 per 要大於 0': 'Period per must be > 0', '責任週期要在 0% 和 100% 之間': 'Duty cycle must be between 0% and 100%',
+'上升+下降時間超過半個週期, 波形會很像三角波': 'Rise + fall time exceeds half a period; the waveform will look triangular',
+'阻尼係數 θ = 0 時就是一般正弦波': 'With damping θ = 0 this is a plain sine', '上升時間要大於 0 (PWL 的時間點必須遞增)': 'Rise time must be > 0 (PWL times must increase)',
+'結束時間要比開始時間晚': 'End time must be after start time', '下降開始 td2 要比上升開始 td1 晚': 'Fall start td2 must be after rise start td1', 'PWL 至少要兩個點': 'PWL needs at least two points',
+'重複起點要比最後一點早': 'Repeat start must be before the last point', '請輸入位元, 例如 10110010': 'Enter bits, e.g. 10110010',
+'位元只能用 0、1 (也可用 m = 中間準位、z = 高阻抗)': 'Bits can only be 0, 1 (or m = mid level, z = high impedance)', '重複次數要 ≥ 1, 或 -1 代表無限': 'Repeat count must be ≥ 1, or -1 for forever',
+'z (高阻抗) 在預覽裡畫成中間準位': 'z (high impedance) is drawn at mid level in the preview', '請輸入電源的值, 例如 PULSE(0 1.8 0 50p 50p 1n 2n)': 'Enter a source value, e.g. PULSE(0 1.8 0 50p 50p 1n 2n)',
+'有欄位沒填': 'Some fields are empty', '要填數字才算得出波形': 'must be numbers to compute the waveform', '大於': 'greater than', '不小於': 'at least',
+'例如 PULSE(0 1.8 0 50p 50p 1n 2n)': 'e.g. PULSE(0 1.8 0 50p 50p 1n 2n)', '電源波形 (由 hspice2sch 波形產生器產生)': 'source waveforms (generated by hspice2sch waveform generator)',
+'(由 hspice2sch 畫圖產生)': '(generated by hspice2sch drawing page)', '(還沒有元件)': '(no parts yet)', '個位元': 'bits', '一輪': 'one cycle',
+'不是數字 (會原樣輸出)': 'is not a number (output as typed)', 'DC 值': 'DC value', 'AC 設定': 'AC setting',
+};
+// 動態訊息 (先套這些, 再做片語替換)
+const P = [
+  [/(\S+) 的 (\S+) 沒有接線/g, '$1: pin $2 is not connected'],
+  [/(\S+) 兩端接在同一個 net \(([^)]*)\), 被線短路了/g, '$1: both ends on the same net ($2) — shorted by a wire'],
+  [/(\S+) \(PMOS\) 的 bulk 預設接 vdd, 但圖上沒有 VDD/g, '$1 (PMOS): bulk defaults to vdd, but there is no VDD on the drawing'],
+  [/(\S+) 沒有填控制電流的電壓源/g, '$1: no controlling voltage source given'],
+  [/(\S+) 的控制電壓源 (\S+) 不在圖上 \(請放一顆名為 \S+ 的電壓源, 例如 0V 的量測源\)/g, '$1: controlling source $2 is not on the drawing (add a voltage source named $2, e.g. a 0 V sense source)'],
+  [/線只接到一個 pin: (\S+)/g, 'Wire connects to only one pin: $1'],
+  [/名稱重複: (\S+) 改成 (\S+)/g, 'Duplicate name: $1 renamed to $2'],
+  [/同一條線同時叫 (\S+) 和 (\S+) \(用 (\S+)\)/g, 'One net has two names, $1 and $2 (using $3)'],
+  [/腳位 (\S+) 在圖上找不到/g, 'Pin $1 is not on the drawing'],
+  [/port (\S+) 不在指定的腳位順序裡, 加在最後/g, 'port $1 is not in the given pin order; added at the end'],
+  [/已選 (\d+) 個元件 (\d+) 條線/g, 'Selected $1 parts, $2 wires'],
+  [/已選 (\d+) 個元件/g, 'Selected $1 parts'],
+  [/(\d+) 個元件 · (\d+) 條線/g, '$1 parts · $2 wires'],
+  [/(\d+) 個元件/g, '$1 parts'],
+  [/第 (\d+) 點: t = /g, 'Point $1: t = '],
+  [/第 (\d+) 點沒填完/g, 'Point $1 is incomplete'],
+  [/第 (\d+) 點的時間 \(([^)]*)\) 沒有比前一點晚: PWL 時間必須遞增/g, 'Point $1 time ($2) is not after the previous one: PWL times must increase'],
+  [/重複起點 (\S+) 必須剛好是其中一個點的時間 \(HSPICE 規定\)/g, 'Repeat start $1 must equal one of the point times (HSPICE rule)'],
+  [/「從第幾個位元重複」要在 1 到 (\d+) 之間/g, '"Repeat from bit #" must be between 1 and $1'],
+  [/責任週期 ([\d.]+)% 太小: 上升\+下降時間 (\S+) 佔掉太多 \(週期 (\S+)\)/g, 'Duty cycle $1% is too small: rise + fall time $2 takes too much of the period ($3)'],
+  [/責任週期 ([\d.]+)% 太大: 高準位加上升\/下降時間超過一個週期/g, 'Duty cycle $1% is too large: high time plus rise/fall exceeds one period'],
+  [/tr \+ pw \+ tf \((\S+)\) 比週期 per \((\S+)\) 長/g, 'tr + pw + tf ($1) is longer than the period per ($2)'],
+  [/回落時間要比週期 \((\S+)\) 短/g, 'Fall-back time must be shorter than the period ($1)'],
+  [/(\S+) 要大於 0/g, '$1 must be > 0'], [/(\S+) 要不小於 0/g, '$1 must be ≥ 0'],
+  [/= (\S+) — 注意: M 是 milli \(10⁻³\), 百萬要寫 meg/g, '= $1 — note: M means milli (10⁻³); write meg for mega'],
+  [/= (\S+) — 注意: a 是 atto \(10⁻¹⁸\)/g, '= $1 — note: a means atto (10⁻¹⁸)'],
+  [/\(週期 ([-\d.]+\S*)\)/g, '(period $1)'],
+  [/週期 ([-\d.]+\S*) · 頻率 ([-\d.]+\S*)/g, 'Period $1 · frequency $2'], [/週期 ([-\d.]+\S*)/g, 'Period $1'],
+  [/(\d+) 個位元, 一輪 (\S+)/g, '$1 bits, one cycle $2'], [/(\d+) 個位元/g, '$1 bits'],
+  [/→ 轉成「([^」]+)」用表單編輯/g, (m, a) => `→ Convert to "${tr(a)}" form`],
+  [/建議 \.tran: 步階取所有電源裡最細的 \((\S+)\), 結束時間取最長的 \((\S+)\)。可自行調整。/g, 'Suggested .tran: the finest step of all sources ($1) and the longest end time ($2). Adjust as needed.'],
+  [/匯入 (\d+) 個電源, 略過 (\d+) 行/g, 'Imported $1 sources, skipped $2 lines'], [/匯入 (\d+) 個電源/g, 'Imported $1 sources'],
+  [/刪除 (\S+)\?/g, 'Delete $1?'], [/注意: 有 (\d+) 個電源的設定有錯誤/g, 'Note: $1 sources have errors'],
+  [/自動 ([-\d.]+\S*)/g, 'auto $1'],
+];
+const B = {};                   // 整塊 HTML (說明) 的英文版: selector -> html
+let FR = null;
+function tr(s) {
+  if (lang !== 'en' || !s || !CJK.test(s)) return s;
+  const t = s.trim();
+  if (Object.prototype.hasOwnProperty.call(D, t)) return s.replace(t, D[t]);
+  const pm = /^([⚠✕•·→✓\s]+)(.+)$/.exec(t);          // 前面有 ⚠ / ✕ 等符號
+  if (pm && Object.prototype.hasOwnProperty.call(D, pm[2])) return s.replace(t, pm[1] + D[pm[2]]);
+  let o = s;
+  for (const [re, rep] of P) { re.lastIndex = 0; if (re.test(o)) { re.lastIndex = 0; o = o.replace(re, rep); } }
+  if (!CJK.test(o)) return o;
+  if (!FR) FR = new RegExp(Object.keys(D).filter(k => CJK.test(k)).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  o = o.replace(FR, m => D[m]);
+  return o.replace(/，/g, ', ').replace(/、/g, ', ').replace(/：/g, ': ').replace(/；/g, '; ').replace(/。/g, '. ').replace(/[「『]/g, '"').replace(/[」』]/g, '"');
+}
+const SKIP = '#cv, pre, textarea, script, style, [data-noi18n]';
+function el(e) {
+  if (e.closest && e.closest('#cv, pre, [data-noi18n]')) return;
+  ['title', 'placeholder', 'aria-label'].forEach(a => { const v = e.getAttribute && e.getAttribute(a); if (v && CJK.test(v)) { const w = tr(v); if (w !== v) e.setAttribute(a, w); } });
+}
+function walk(n) {
+  if (n.nodeType === 3) { const p = n.parentElement, v = n.nodeValue; if (p && !p.closest(SKIP) && CJK.test(v)) { const w = tr(v); if (w !== v) n.nodeValue = w; } return; }   // 只在有變時才寫, 避免觀察者無限循環
+  if (n.nodeType !== 1 || n.matches(SKIP)) return;
+  el(n);
+  for (let c = n.firstChild; c; c = c.nextSibling) walk(c);
+}
+function blocks() { for (const s in B) document.querySelectorAll(s).forEach(e => { if (!e._i18n) { e.innerHTML = B[s]; e._i18n = 1; } }); }
+function start() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+  document.querySelectorAll('.i18n-tg button').forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  if (lang !== 'en') return;
+  document.title = tr(document.title);
+  blocks(); walk(document.body);
+  new MutationObserver(rs => rs.forEach(r => {
+    const t = r.target, e = t.nodeType === 1 ? t : t.parentElement;
+    if (e && e.closest && e.closest('#cv')) return;
+    if (r.type === 'characterData') walk(t);
+    else if (r.type === 'attributes') el(t);
+    else r.addedNodes.forEach(walk);
+  })).observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder']});
+  const oa = window.alert, oc = window.confirm;
+  window.alert = m => oa.call(window, tr(String(m)));
+  window.confirm = m => oc.call(window, tr(String(m)));
+}
+function set(l) { try { localStorage.setItem(KEY, l); } catch (e) {} location.reload(); }
+const toggle = () => `<span class="i18n-tg" data-noi18n title="中文 / English"><button type="button" data-l="zh">中</button><button type="button" data-l="en">EN</button></span>`;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.i18n-tg button'); if (b && b.dataset.l !== lang) set(b.dataset.l); });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 0);
+return {t: tr, get lang() { return lang; }, set, toggle, block: (sel, html) => { B[sel] = html; }, D, P};
+})();</script>
+<script>I18N.block('#help', `<b>Parts</b>: drag to move, <kbd>R</kbd> rotate (<kbd>Shift</kbd>+<kbd>R</kbd> reverse), <kbd>F</kbd> mirror; double-click a name to edit it.<br>
+<b>Wires</b>: drag a segment to shift it (dragging the piece next to a part adds a bend); <kbd>Delete</kbd> resets that wire to auto-routing.<br>
+<b>VDD/VSS</b>: drag them (wires follow), <kbd>F</kbd> flips direction, <kbd>Delete</kbd> puts them back.<br>
+<b>I/O labels</b>: drag the ○ or the text; double-click or <kbd>Enter</kbd> to edit, <kbd>S</kbd> style (○ / ▷ flag / text), <kbd>I</kbd> input/output, <kbd>F</kbd> direction.
+Select a wire or terminal and press <kbd>L</kbd> to add a label (<kbd>Delete</kbd> removes it), <kbd>G</kbd> toggles inputs between “a label at every gate” and “wired together”.<br>
+Arrow keys nudge, <kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> undoes. The layout is saved in this computer's browser.<br>
+<b>→ Drawing page</b>: moves the circuit to the drawing page to add parts, rewire and generate an HSPICE netlist.`);
+(() => { const h = document.getElementById('help'); document.getElementById('b-help').onclick = e => { e.stopPropagation(); h.classList.toggle('on'); };
+  document.addEventListener('click', e => { if (!e.target.closest('#help')) h.classList.remove('on'); }); })();</script>
 <input id="ed" type="text">
 <script>
 const DATA = {"file": "08_ring_oscillator.sp", "circuits": [{"name": "inv", "title": ".subckt inv in out vdd vss", "devs": [{"draw": {"key": "pmos", "props": {"name": "MP", "model": "pch", "w": "2u", "l": "0.18u", "bulk": "vdd", "extra": ""}}, "name": "MP", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-8\" y2=\"0\"/><circle class=\"s\" cx=\"-4.5\" cy=\"0\" r=\"3.5\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"11,-20 17.4474,-22.7259 17.4474,-17.2741\"/>", "pins": [{"x": 25, "y": 40, "dir": "d", "net": "out", "gp": ""}, {"x": -40, "y": 0, "dir": "l", "net": "in", "gp": "p"}, {"x": 25, "y": -40, "dir": "u", "net": "vdd", "gp": ""}, null], "hw": 40, "hh": 40, "labs": [{"x": 32, "y": 5, "a": "start", "h": "<text class=\"tn\" x=\"0\" y=\"0\" text-anchor=\"start\">Q<tspan class=\"sub\" dy=\"3.5\">P<\/tspan><\/text>"}], "x": 70.0, "y": 115.0, "sx": 1, "rot": 0}, {"draw": {"key": "nmos", "props": {"name": "MN", "model": "nch", "w": "1u", "l": "0.18u", "bulk": "vss", "extra": ""}}, "name": "MN", "svg": "<line class=\"s\" x1=\"-40\" y1=\"0\" x2=\"-1\" y2=\"0\"/><line class=\"sb\" x1=\"-1\" y1=\"-20\" x2=\"-1\" y2=\"20\"/><line class=\"sb\" x1=\"5\" y1=\"-24\" x2=\"5\" y2=\"24\"/><line class=\"s\" x1=\"5\" y1=\"-20\" x2=\"25\" y2=\"-20\"/><line class=\"s\" x1=\"25\" y1=\"-20\" x2=\"25\" y2=\"-40\"/><line class=\"s\" x1=\"5\" y1=\"20\" x2=\"25\" y2=\"20\"/><line class=\"s\" x1=\"25\" y1=\"20\" x2=\"25\" y2=\"40\"/><polygon class=\"f\" points=\"20,20 13.5526,22.7259 13.5526,17.2741\"/>", "pins": [{"x": 25, "y": -40, "dir": "u", "net": "out", "gp": ""}, {"x": -40, "y": 0, "dir": "l", "net": "in", "gp": "n"}, {"x": 25, "y": 40, "dir": "d", "net": "vss", "gp": ""}, null], "hw": 40, "hh": 40, "labs": [{"x": 32, "y": 5, "a": "start", "h": "<text class=\"tn\" x=\"0\" y=\"0\" text-anchor=\"start\">Q<tspan class=\"sub\" dy=\"3.5\">N<\/tspan><\/text>"}], "x": 70.0, "y": 225.0, "sx": 1, "rot": 0}], "nets": {"out": {"p": "", "port": true, "disp": "out", "lab": "", "lbl": true}, "in": {"p": "", "port": true, "disp": "in", "lab": "", "lbl": true}, "vdd": {"p": "v", "port": true, "disp": "VDD", "lab": "V<tspan class=\"sub\" dy=\"3.5\">DD<\/tspan>", "lbl": true}, "vss": {"p": "g", "port": true, "disp": "VSS", "lab": "", "lbl": false}}, "ports": ["in", "out", "vdd", "vss"], "extra": []}, {"name": "TOP", "title": "TOP", "devs": [{"draw": {"key": "vdc", "props": {"name": "VDD", "value": "1.8"}}, "name": "VDD", "svg": "<line class=\"s\" x1=\"0\" y1=\"-40\" x2=\"0\" y2=\"-20\"/><circle class=\"s\" cx=\"0\" cy=\"0\" r=\"20\"/><line class=\"s\" x1=\"0\" y1=\"20\" x2=\"0\" y2=\"40\"/><text class=\"tp\" x=\"0\" y=\"-5\" text-anchor=\"middle\">+<\/text><text class=\"tp\" x=\"0\" y=\"14\" text-anchor=\"middle\">−<\/text>", "pins": [{"x": 0, "y": -40, "dir": "u", "net": "vdd", "gp": ""}, {"x": 0, "y": 40, "dir": "d", "net": "0", "gp": ""}], "hw": 22, "hh": 40, "labs": [{"x": 25, "y": -6, "a": "start", "h": "<text class=\"tn\" x=\"0\" y=\"0\" text-anchor=\"start\">V<tspan class=\"sub\" dy=\"3.5\">DD<\/tspan><\/text><text class=\"tv\" x=\"0\" y=\"12\" text-anchor=\"start\">1.8<\/text>"}], "x": 315.0, "y": 330.0, "sx": 1, "rot": 0}, {"draw": {"key": "raw", "props": {"name": "X1", "tail": "inv"}, "sym": {"kind": "X", "prefix": "X", "label": "X 元件 (inv)", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X1<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [[-40, 0.0, "in", "l"], [40, 0.0, "out", "r"], [0.0, -20.0, "vdd", "u"], [0.0, 20.0, "vss", "d"]], "box": [-40, -20.0, 40, 20.0], "lab": [44, -8.0, "start"], "order": [0, 1, 2, 3], "props": {}}}, "name": "X1", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X1<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [{"x": -40, "y": 0.0, "dir": "l", "net": "n1", "gp": ""}, {"x": 40, "y": 0.0, "dir": "r", "net": "n2", "gp": ""}, {"x": 0.0, "y": -20.0, "dir": "u", "net": "vdd", "gp": ""}, {"x": 0.0, "y": 20.0, "dir": "d", "net": "0", "gp": ""}], "hw": 40, "hh": 20.0, "labs": [], "x": 485.0, "y": 150.0, "sx": 1, "rot": 0}, {"draw": {"key": "raw", "props": {"name": "X2", "tail": "inv"}, "sym": {"kind": "X", "prefix": "X", "label": "X 元件 (inv)", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X2<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [[-40, 0.0, "in", "l"], [40, 0.0, "out", "r"], [0.0, -20.0, "vdd", "u"], [0.0, 20.0, "vss", "d"]], "box": [-40, -20.0, 40, 20.0], "lab": [44, -8.0, "start"], "order": [0, 1, 2, 3], "props": {}}}, "name": "X2", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X2<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [{"x": -40, "y": 0.0, "dir": "l", "net": "n2", "gp": ""}, {"x": 40, "y": 0.0, "dir": "r", "net": "n3", "gp": ""}, {"x": 0.0, "y": -20.0, "dir": "u", "net": "vdd", "gp": ""}, {"x": 0.0, "y": 20.0, "dir": "d", "net": "0", "gp": ""}], "hw": 40, "hh": 20.0, "labs": [], "x": 145.0, "y": 150.0, "sx": 1, "rot": 0}, {"draw": {"key": "raw", "props": {"name": "X3", "tail": "inv"}, "sym": {"kind": "X", "prefix": "X", "label": "X 元件 (inv)", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X3<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [[-40, 0.0, "in", "l"], [40, 0.0, "out", "r"], [0.0, -20.0, "vdd", "u"], [0.0, 20.0, "vss", "d"]], "box": [-40, -20.0, 40, 20.0], "lab": [44, -8.0, "start"], "order": [0, 1, 2, 3], "props": {}}}, "name": "X3", "svg": "<rect class=\"s box\" x=\"-40\" y=\"-20\" width=\"80\" height=\"40\"/><text class=\"tn\" x=\"44\" y=\"-24\" text-anchor=\"start\">X3<\/text><text class=\"tv\" x=\"44\" y=\"32\" text-anchor=\"start\">inv<\/text><text class=\"tpin\" x=\"-36\" y=\"3.5\" text-anchor=\"start\">in<\/text><text class=\"tpin\" x=\"36\" y=\"3.5\" text-anchor=\"end\">out<\/text><text class=\"tpin\" x=\"0\" y=\"-9\" text-anchor=\"middle\">vdd<\/text><text class=\"tpin\" x=\"0\" y=\"16\" text-anchor=\"middle\">vss<\/text>", "pins": [{"x": -40, "y": 0.0, "dir": "l", "net": "n3", "gp": ""}, {"x": 40, "y": 0.0, "dir": "r", "net": "n1", "gp": ""}, {"x": 0.0, "y": -20.0, "dir": "u", "net": "vdd", "gp": ""}, {"x": 0.0, "y": 20.0, "dir": "d", "net": "0", "gp": ""}], "hw": 40, "hh": 20.0, "labs": [], "x": 315.0, "y": 150.0, "sx": 1, "rot": 0}], "nets": {"vdd": {"p": "v", "port": false, "disp": "VDD", "lab": "V<tspan class=\"sub\" dy=\"3.5\">DD<\/tspan>", "lbl": true}, "0": {"p": "g", "port": false, "disp": "0", "lab": "", "lbl": false}, "n1": {"p": "", "port": false, "disp": "n1", "lab": "", "lbl": true}, "n2": {"p": "", "port": false, "disp": "n2", "lab": "", "lbl": true}, "n3": {"p": "", "port": false, "disp": "n3", "lab": "", "lbl": true}}, "ports": [], "extra": [".model nch nmos level=54", ".model pch pmos level=54", ".ic v(n1)=0", ".tran 10p 5n"]}], "draw": "hspice_draw.html"};

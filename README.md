@@ -5,6 +5,7 @@ Convert HSPICE netlists into textbook-style schematics (SVG / HTML), or draw a c
 - One file, `hspice2sch.py`, using only the Python standard library (Python 3.7+; tested on 3.9 and on Spyder 6 / Python 3.12). Nothing to install.
 - Two textbook styles: Sedra/Smith (`--book smith`, default) and Razavi (`--book razavi`).
 - All generated HTML is self-contained: no network or CDN needed.
+- Bilingual UI: every page has a 中 / EN switch (top right) and the control panel has 中文 / English; set the default with `LANG = 'en'` or `--lang en`.
 
 📖 **Help page**: [`index.html`](index.html) ([中文版](index_zh.html)). With GitHub Pages turned on it is at https://pycilin.github.io/hspice2sch/, where the drawing page and galleries also run live.
 
