@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="510" viewBox="0 0 630 510" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">TOP</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="510" y1="290" x2="510" y2="275"/>
+<line class="w" style="stroke:#111" x1="485" y1="190" x2="485" y2="205"/>
+<polyline class="w" style="stroke:#111" points="510,275 485,275 485,205"/>
+<line class="w pw" x1="145" y1="110" x2="145" y2="95"/>
+<line class="w pw" x1="145" y1="95" x2="145" y2="77"/><polygon class="f" points="145,77 148.115,84.3685 141.885,84.3685"/><text class="tpw" x="145" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="315" y1="110" x2="315" y2="95"/>
+<line class="w pw" x1="315" y1="95" x2="315" y2="77"/><polygon class="f" points="315,77 318.115,84.3685 311.885,84.3685"/><text class="tpw" x="315" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="485" y1="110" x2="485" y2="95"/>
+<line class="w pw" x1="485" y1="95" x2="485" y2="77"/><polygon class="f" points="485,77 488.115,84.3685 481.885,84.3685"/><text class="tpw" x="485" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="145" y1="190" x2="145" y2="205"/>
+<line class="w pw" x1="145" y1="205" x2="145" y2="213"/><line class="w pw" x1="155" y1="213" x2="135" y2="213"/><line class="w pw" x1="151.5" y1="217" x2="138.5" y2="217"/><line class="w pw" x1="148" y1="221" x2="142" y2="221"/>
+<line class="w pw" x1="340" y1="370" x2="340" y2="385"/>
+<line class="w pw" x1="340" y1="385" x2="340" y2="393"/><line class="w pw" x1="350" y1="393" x2="330" y2="393"/><line class="w pw" x1="346.5" y1="397" x2="333.5" y2="397"/><line class="w pw" x1="343" y1="401" x2="337" y2="401"/>
+<line class="w pw" x1="510" y1="370" x2="510" y2="385"/>
+<line class="w pw" x1="510" y1="385" x2="510" y2="393"/><line class="w pw" x1="520" y1="393" x2="500" y2="393"/><line class="w pw" x1="516.5" y1="397" x2="503.5" y2="397"/><line class="w pw" x1="513" y1="401" x2="507" y2="401"/>
+<line class="w" style="stroke:#111" x1="315" y1="190" x2="315" y2="205"/>
+<line class="w" style="stroke:#111" x1="340" y1="290" x2="340" y2="275"/>
+<line class="w" style="stroke:#111" x1="275" y1="330" x2="260" y2="330"/>
+<line class="w" style="stroke:#111" x1="445" y1="330" x2="430" y2="330"/>
+<polyline class="w" style="stroke:#111" points="315,205 340,205 340,275"/>
+<polyline class="w" style="stroke:#111" points="340,275 260,275 260,330"/>
+<polyline class="w" style="stroke:#111" points="340,275 430,275 430,330"/>
+<g transform="translate(145,150)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><text class="tp" x="0" y="-5" text-anchor="middle">+</text><text class="tp" x="0" y="14" text-anchor="middle">−</text><text class="tn" x="25" y="-6" text-anchor="start">V<tspan class="sub" dy="3.5">DD</tspan></text><text class="tv" x="25" y="6" text-anchor="start">1.8</text></g>
+<g transform="translate(315,150)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><line class="s" x1="0" y1="-12" x2="0" y2="10"/><polygon class="f" points="0,12 -2.72593,5.55257 2.72593,5.55257"/><text class="tn" x="25" y="-6" text-anchor="start">I<tspan class="sub" dy="3.5">REF</tspan></text><text class="tv" x="25" y="6" text-anchor="start">20u</text></g>
+<g transform="translate(315,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">1</tspan></text></g>
+<g transform="translate(485,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">2</tspan></text></g>
+<g transform="translate(485,150)"><polyline class="s" points="0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40"/><text class="tn" x="14" y="-6" text-anchor="start">R<tspan class="sub" dy="3.5">L</tspan></text><text class="tv" x="14" y="6" text-anchor="start">20k</text></g>
+<text class="tnode" x="514" y="271" text-anchor="start">out</text>
+<circle cx="340" cy="275" r="3" fill="#111"/>
+<text class="tnode" x="319" y="217" text-anchor="start">ref</text>
+</g></svg>

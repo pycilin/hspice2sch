@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="690" viewBox="0 0 630 690" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">.subckt opamp2 inp inn out vb vdd vss</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="105" y1="330" x2="90" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="330" x2="260" y2="330"/>
+<line class="w" style="stroke:#111" x1="275" y1="510" x2="260" y2="510"/>
+<line class="w" style="stroke:#111" x1="445" y1="510" x2="430" y2="510"/>
+<line class="w pw" x1="340" y1="550" x2="340" y2="565"/>
+<line class="w pw" x1="340" y1="565" x2="340" y2="573"/><line class="w pw" x1="350" y1="573" x2="330" y2="573"/><line class="w pw" x1="346.5" y1="577" x2="333.5" y2="577"/><line class="w pw" x1="343" y1="581" x2="337" y2="581"/>
+<line class="w pw" x1="510" y1="550" x2="510" y2="565"/>
+<line class="w pw" x1="510" y1="565" x2="510" y2="573"/><line class="w pw" x1="520" y1="573" x2="500" y2="573"/><line class="w pw" x1="516.5" y1="577" x2="503.5" y2="577"/><line class="w pw" x1="513" y1="581" x2="507" y2="581"/>
+<line class="w" style="stroke:#111" x1="170" y1="370" x2="170" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="370" x2="340" y2="385"/>
+<line class="w" style="stroke:#111" x1="340" y1="470" x2="340" y2="455"/>
+<polyline class="w" style="stroke:#111" points="170,385 340,385"/>
+<polyline class="w" style="stroke:#111" points="340,385 340,455"/>
+<line class="w pw" x1="170" y1="110" x2="170" y2="95"/>
+<line class="w pw" x1="170" y1="95" x2="170" y2="77"/><polygon class="f" points="170,77 173.115,84.3685 166.885,84.3685"/><text class="tpw" x="170" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="340" y1="110" x2="340" y2="95"/>
+<line class="w pw" x1="340" y1="95" x2="340" y2="77"/><polygon class="f" points="340,77 343.115,84.3685 336.885,84.3685"/><text class="tpw" x="340" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w pw" x1="510" y1="110" x2="510" y2="95"/>
+<line class="w pw" x1="510" y1="95" x2="510" y2="77"/><polygon class="f" points="510,77 513.115,84.3685 506.885,84.3685"/><text class="tpw" x="510" y="69" text-anchor="middle">V<tspan class="sub" dy="3.5">DD</tspan></text>
+<line class="w" style="stroke:#111" x1="510" y1="190" x2="510" y2="205"/>
+<line class="w" style="stroke:#111" x1="510" y1="470" x2="510" y2="455"/>
+<line class="w" style="stroke:#111" x1="485" y1="370" x2="485" y2="385"/>
+<polyline class="w" style="stroke:#111" points="510,205 510,385 485,385"/>
+<polyline class="w" style="stroke:#111" points="485,385 510,385 510,455"/>
+<line class="w" style="stroke:#111" x1="170" y1="290" x2="170" y2="275"/>
+<line class="w" style="stroke:#111" x1="170" y1="190" x2="170" y2="205"/>
+<line class="w" style="stroke:#111" x1="105" y1="150" x2="90" y2="150"/>
+<line class="w" style="stroke:#111" x1="275" y1="150" x2="260" y2="150"/>
+<polyline class="w" style="stroke:#111" points="170,275 170,205"/>
+<polyline class="w" style="stroke:#111" points="170,205 90,205 90,150"/>
+<polyline class="w" style="stroke:#111" points="170,205 260,205 260,150"/>
+<line class="w" style="stroke:#111" x1="340" y1="290" x2="340" y2="275"/>
+<line class="w" style="stroke:#111" x1="340" y1="190" x2="340" y2="205"/>
+<line class="w" style="stroke:#111" x1="445" y1="150" x2="430" y2="150"/>
+<line class="w" style="stroke:#111" x1="485" y1="290" x2="485" y2="275"/>
+<polyline class="w" style="stroke:#111" points="340,275 340,205"/>
+<polyline class="w" style="stroke:#111" points="340,275 485,275"/>
+<polyline class="w" style="stroke:#111" points="340,205 430,205 430,150"/>
+<g transform="translate(145,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">1</tspan></text></g>
+<g transform="translate(315,330)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">2</tspan></text></g>
+<g transform="translate(145,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">3</tspan></text></g>
+<g transform="translate(315,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">4</tspan></text></g>
+<g transform="translate(315,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">5</tspan></text></g>
+<g transform="translate(485,150)"><line class="s" x1="-40" y1="0" x2="-8" y2="0"/><circle class="s" cx="-4.5" cy="0" r="3.5"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="11,-20 17.4474,-22.7259 17.4474,-17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">6</tspan></text></g>
+<g transform="translate(485,510)"><line class="s" x1="-40" y1="0" x2="-1" y2="0"/><line class="sb" x1="-1" y1="-20" x2="-1" y2="20"/><line class="sb" x1="5" y1="-24" x2="5" y2="24"/><line class="s" x1="5" y1="-20" x2="25" y2="-20"/><line class="s" x1="25" y1="-20" x2="25" y2="-40"/><line class="s" x1="5" y1="20" x2="25" y2="20"/><line class="s" x1="25" y1="20" x2="25" y2="40"/><polygon class="f" points="20,20 13.5526,22.7259 13.5526,17.2741"/><text class="tn" x="32" y="5" text-anchor="start">Q<tspan class="sub" dy="3.5">7</tspan></text></g>
+<g transform="translate(485,330)"><line class="s" x1="0" y1="-40" x2="0" y2="-5"/><line class="sb" x1="-15" y1="-5" x2="15" y2="-5"/><line class="sb" x1="-15" y1="5" x2="15" y2="5"/><line class="s" x1="0" y1="5" x2="0" y2="40"/><text class="tn" x="20" y="-6" text-anchor="start">C<tspan class="sub" dy="3.5">C</tspan></text><text class="tv" x="20" y="6" text-anchor="start">1p</text></g>
+<line class="w" style="stroke:#111" x1="90" y1="330" x2="76" y2="330"/><circle cx="76" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="69" y="335" text-anchor="end">inn</text>
+<line class="w" style="stroke:#111" x1="260" y1="330" x2="246" y2="330"/><circle cx="246" cy="330" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="335" text-anchor="end">inp</text>
+<line class="w" style="stroke:#111" x1="260" y1="510" x2="246" y2="510"/><circle cx="246" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="239" y="515" text-anchor="end">vb</text>
+<line class="w" style="stroke:#111" x1="430" y1="510" x2="416" y2="510"/><circle cx="416" cy="510" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="409" y="515" text-anchor="end">vb</text>
+<circle cx="340" cy="385" r="3" fill="#111"/>
+<text class="tnode" x="174" y="397" text-anchor="start">tail</text>
+<circle cx="485" cy="385" r="3" fill="#111"/>
+<circle cx="510" cy="205" r="3" fill="#111"/>
+<line class="w" style="stroke:#111" x1="510" y1="205" x2="524" y2="205"/><circle cx="524" cy="205" r="3.2" fill="white" stroke="#111" stroke-width="1.3"/><text class="tport" x="531" y="210" text-anchor="start">out</text>
+<circle cx="170" cy="205" r="3" fill="#111"/>
+<text class="tnode" x="174" y="271" text-anchor="start">x</text>
+<circle cx="340" cy="275" r="3" fill="#111"/>
+<circle cx="340" cy="205" r="3" fill="#111"/>
+<text class="tnode" x="344" y="271" text-anchor="start">y</text>
+</g></svg>

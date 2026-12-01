@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="510" viewBox="0 0 460 510" font-family="Helvetica, Arial, sans-serif">
+<style>
+.s{stroke:#222;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sb{stroke:#222;stroke-width:2.6;fill:none;stroke-linecap:round}
+.box{fill:white;stroke:#111}
+.dash{stroke-dasharray:3 2}
+.f{fill:#222;stroke:#222;stroke-width:1}
+.w{stroke-width:1.4;fill:none;stroke-linejoin:round}
+.pw{stroke:#111;stroke-width:1.5}
+.pw2{stroke:#111;stroke-width:2.2}
+.t{font-size:10px;fill:#222}
+.tn{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.sub{font-size:72%}
+.tv{font-size:9.5px;fill:#555}
+.tp{font-size:12px;fill:#222}
+.tpin{font-size:10px;fill:#111}
+.tnet{font-size:11px;fill:#111}
+.tport{font-size:15px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.tnode{font-size:13px;font-style:italic;fill:#444;font-family:'Times New Roman',Times,serif}
+.tpw{font-size:14px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.texpr{font-size:18px;fill:#111;font-family:'Times New Roman',Times,serif;font-style:italic}
+.ttl{font-size:14px;font-weight:bold;fill:#333}
+.pwb{stroke:#111;stroke-width:2.8;stroke-linecap:butt}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text class="ttl" x="12" y="22" text-anchor="start">TOP</text>
+<g transform="translate(0,30)">
+<line class="w" style="stroke:#111" x1="145" y1="110" x2="145" y2="95"/>
+<line class="w" style="stroke:#111" x1="315" y1="110" x2="315" y2="95"/>
+<polyline class="w" style="stroke:#111" points="145,95 315,95"/>
+<line class="w pw" x1="145" y1="190" x2="145" y2="205"/>
+<line class="w pw" x1="145" y1="205" x2="145" y2="213"/><line class="w pw" x1="155" y1="213" x2="135" y2="213"/><line class="w pw" x1="151.5" y1="217" x2="138.5" y2="217"/><line class="w pw" x1="148" y1="221" x2="142" y2="221"/>
+<line class="w pw" x1="95" y1="345" x2="80" y2="345"/>
+<line class="w pw" x1="80" y1="345" x2="72" y2="345"/><line class="w pw" x1="72" y1="355" x2="72" y2="335"/><line class="w pw" x1="68" y1="351.5" x2="68" y2="338.5"/><line class="w pw" x1="64" y1="348" x2="64" y2="342"/>
+<line class="w" style="stroke:#111" x1="315" y1="370" x2="315" y2="385"/>
+<line class="w" style="stroke:#111" x1="195" y1="330" x2="210" y2="330"/>
+<polyline class="w" style="stroke:#111" points="315,385 210,385 210,330"/>
+<line class="w" style="stroke:#111" x1="315" y1="190" x2="315" y2="205"/>
+<line class="w" style="stroke:#111" x1="315" y1="290" x2="315" y2="275"/>
+<line class="w" style="stroke:#111" x1="95" y1="315" x2="80" y2="315"/>
+<polyline class="w" style="stroke:#111" points="315,205 315,275"/>
+<polyline class="w" style="stroke:#111" points="315,275 80,275 80,315"/>
+<g transform="translate(145,150)"><line class="s" x1="0" y1="-40" x2="0" y2="-20"/><circle class="s" cx="0" cy="0" r="20"/><line class="s" x1="0" y1="20" x2="0" y2="40"/><path class="s" d="M-9,0 q4.5,-9 9,0 t9,0"/><text class="tp" x="0" y="-8" text-anchor="middle">+</text><text class="tn" x="25" y="-6" text-anchor="start">V<tspan class="sub" dy="3.5">IN</tspan></text><text class="tv" x="25" y="6" text-anchor="start">SIN(0 0.1 1k)</text></g>
+<g transform="translate(315,150)"><polyline class="s" points="0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40"/><text class="tn" x="14" y="-6" text-anchor="start">R<tspan class="sub" dy="3.5">IN</tspan></text><text class="tv" x="14" y="6" text-anchor="start">1k</text></g>
+<g transform="translate(315,330)"><polyline class="s" points="0,-40 0,-25 7,-20.8333 -7,-12.5 7,-4.16667 -7,4.16667 7,12.5 -7,20.8333 0,25 0,40"/><text class="tn" x="14" y="-6" text-anchor="start">R<tspan class="sub" dy="3.5">F</tspan></text><text class="tv" x="14" y="6" text-anchor="start">10k</text></g>
+<g transform="translate(145,330)"><polygon class="s" points="-30,-38 -30,38 36,0"/><line class="s" x1="-50" y1="-15" x2="-30" y2="-15"/><line class="s" x1="-50" y1="15" x2="-30" y2="15"/><line class="s" x1="36" y1="0" x2="50" y2="0"/><text class="tp" x="-24" y="-11" text-anchor="start">−</text><text class="tp" x="-24" y="19" text-anchor="start">+</text><text class="tn" x="0" y="-42" text-anchor="middle">E<tspan class="sub" dy="3.5">OP</tspan></text><text class="tv" x="0" y="52" text-anchor="middle">A=1e5</text></g>
+<text class="tnode" x="149" y="91" text-anchor="start">in</text>
+<text class="tnode" x="319" y="397" text-anchor="start">out</text>
+<circle cx="315" cy="275" r="3" fill="#111"/>
+<text class="tnode" x="319" y="217" text-anchor="start">inm</text>
+</g></svg>
